@@ -2,15 +2,19 @@
 <html lang="ru">
 <head>
 <!-- ═══════════ TELEGRAM REDIRECT ═══════════ -->
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-  (function() {
-    try {
-      var tg = window.Telegram && window.Telegram.WebApp;
-      if (tg && tg.initData && tg.initData.length > 0) {
-        window.location.replace('/app/' + window.location.search + window.location.hash);
-      }
-    } catch (e) {}
+  // Route only Telegram launches. The Mini App loads the SDK after navigation.
+  (() => {
+    const { pathname, search, hash } = window.location;
+    if (pathname !== '/' && pathname !== '/index.html') return;
+    const launch = [search.slice(1), hash.slice(1).replace(/^\?/, '')].some(part => {
+      const params = new URLSearchParams(part);
+      return ['tgWebAppData', 'tgWebAppVersion', 'tgWebAppPlatform', 'tgWebAppStartParam']
+        .some(key => params.has(key));
+    });
+    if (launch || window.Telegram?.WebApp?.initData) {
+      window.location.replace('/app/' + search + hash);
+    }
   })();
 </script>
 <meta charset="UTF-8" />
@@ -166,7 +170,7 @@
           "name": "Как начать зарабатывать на TonForce?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1) Установите Tonkeeper или Wallet в Telegram. 2) Купите минимум 6 TON через биржу. 3) Откройте Telegram бот @tonforce_bot. 4) Подключите кошелёк и активируйте первый уровень за 5 TON (минимум 5.2 TON с учётом газа)."
+            "text": "1) Установите Tonkeeper или Wallet в Telegram. 2) Купите минимум 6 TON через биржу. 3) Откройте Telegram бот @tonforce_bot. 4) Подключите кошелёк и активируйте первый уровень за 5 TON (к отправке 5,2 TON с запасом 0,2 TON)."
           }
         },
         {
@@ -190,7 +194,7 @@
           "name": "Какие комиссии у TonForce?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Только газовая комиссия сети TON (~0.2 TON сверх цены уровня покрывает газ и storage fee). Платформа не берёт собственных комиссий — выплаты идут напрямую рефереру через смарт-контракт."
+            "text": "Из 5,2 TON к отправке 5 TON — цена первого уровня и 0,2 TON — запас. Фактическая комиссия сети может отличаться."
           }
         },
         {
@@ -274,7 +278,7 @@
               "@type": "HowToStep",
               "position": 3,
               "name": "Активируйте первый уровень",
-              "text": "Внесите 5.2 TON в смарт-контракт (5 TON цена уровня + 0.2 TON на газ). Платёж идёт напрямую вашему рефереру через блокчейн.",
+              "text": "Цена первого уровня — 5 TON. Приложение отправляет 5,2 TON, включая запас 0,2 TON. Фактическая комиссия сети может отличаться.",
               "url": "https://tonforce.app/#how"
             },
             {
@@ -1357,7 +1361,7 @@ footer a:hover { color: var(--accent-1); }
       <ul>
         <li><strong>Деньги нельзя украсть</strong> — они идут напрямую от участника к участнику через блокчейн</li>
         <li><strong>Никто не может отменить транзакцию</strong> — все операции необратимы и публично проверяемы</li>
-        <li><strong>Нет скрытых комиссий</strong> — 100% оплаты уходит вашему рефереру, кроме небольшой газовой комиссии сети ~0.2 TON</li>
+        <li>Цена первого уровня — 5 TON. Приложение отправляет 5,2 TON, включая запас 0,2 TON. Фактическая комиссия сети может отличаться.</li>
         <li><strong>Полная анонимность</strong> — для участия нужен только криптокошелёк, никаких документов</li>
         <li><strong>Доступность 24/7</strong> — смарт-контракт работает круглосуточно без выходных</li>
         <li><strong>Цены захардкожены</strong> — стоимость уровней зафиксирована в коде и не может быть изменена владельцем</li>
@@ -1494,7 +1498,7 @@ footer a:hover { color: var(--accent-1); }
       <article class="how-step reveal">
         <div class="step-num">03</div>
         <h3 class="step-title">Активируйте уровень</h3>
-        <p class="step-text">Внесите 5.2 TON в смарт-контракт (5 TON + 0.2 на газ). Платёж идёт напрямую вашему рефереру.</p>
+        <p class="step-text">Цена первого уровня — 5 TON. Приложение отправляет 5,2 TON, включая запас 0,2 TON. Фактическая комиссия сети может отличаться.</p>
       </article>
       <article class="how-step reveal">
         <div class="step-num">04</div>
@@ -1707,7 +1711,7 @@ footer a:hover { color: var(--accent-1); }
         <div class="faq-a"><div class="faq-a-inner">
           1) Установите кошелёк (Tonkeeper или Wallet в Telegram). 2) Купите минимум 6 TON через биржу
           (Binance, Bybit, OKX) или Wallet. 3) Откройте <a href="https://t.me/tonforce_bot">@tonforce_bot</a>.
-          4) Подключите кошелёк и активируйте первый уровень за 5.2 TON (5 TON + 0.2 на газ и выплаты).
+          4) Подключите кошелёк и активируйте первый уровень за 5 TON. К отправке 5,2 TON с запасом 0,2 TON.
         </div></div>
       </div>
       <div class="faq-item">
@@ -1757,9 +1761,7 @@ footer a:hover { color: var(--accent-1); }
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">Какие комиссии?</div>
         <div class="faq-a"><div class="faq-a-inner">
-          Только газовая комиссия сети TON — ~0.2 TON сверх цены уровня. Этот запас покрывает газ для
-          выплат по дереву и оставляет ~0.05 TON в контракте на storage fee. Платформа не берёт собственных
-          комиссий — выплаты идут напрямую рефереру.
+          Цена первого уровня — 5 TON. Приложение отправляет 5,2 TON, включая запас 0,2 TON. Фактическая комиссия сети может отличаться.
         </div></div>
       </div>
       <div class="faq-item">
