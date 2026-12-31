@@ -1,7 +1,5 @@
 {
   "url": "https://tonforce.app/app/",
   "name": "TonForce",
-  "iconUrl": "https://tonforce.app/tonforce-icon.png",
-  "termsOfUseUrl": "https://tonforce.app/terms",
-  "privacyPolicyUrl": "https://tonforce.app/privacy"
+  "iconUrl": "https://tonforce.app/tonforce-icon.png"
 }
