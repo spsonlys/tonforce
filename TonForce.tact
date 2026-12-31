@@ -41,15 +41,15 @@ contract TonForce with Deployable {
     currUserID: Int as uint32 = 0;
 
     // Прайс уровней в nanoTON
-    // Level 1: 0.1 TON (тест), x3 каждый уровень
-    price1: Int as coins = ton("0.1");
-    price2: Int as coins = ton("0.3");
-    price3: Int as coins = ton("0.9");
-    price4: Int as coins = ton("2.7");
-    price5: Int as coins = ton("8.1");
-    price6: Int as coins = ton("24.3");
-    price7: Int as coins = ton("72.9");
-    price8: Int as coins = ton("218.7");
+    // getLevelPriceFor: 5 TON за первый уровень, далее ×3. Сверены цены, байткод не проверен.
+    price1: Int as coins = ton("5");
+    price2: Int as coins = ton("15");
+    price3: Int as coins = ton("45");
+    price4: Int as coins = ton("135");
+    price5: Int as coins = ton("405");
+    price6: Int as coins = ton("1215");
+    price7: Int as coins = ton("3645");
+    price8: Int as coins = ton("10935");
 
     REFERRER_LIMIT: Int = 3;
     PERIOD_LENGTH: Int = 365 * 24 * 60 * 60; // 365 дней в секундах
