@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-production-7d6ce.up.railway.app https://toncenter.com https://bridge.tonapi.io https://tonbridge.telegram.org https://walletbot.me/tonconnect-bridge/bridge/ https://tonconnectbridge.mytonwallet.org https://connect.tonhubapi.com https://raw.githubusercontent.com/ton-blockchain/wallets-list/main/wallets-v2.json https://raw.githubusercontent.com/ton-connect/wallets-list/main/wallets-v2.json; frame-src https://t.me;" />
 <title>TonForce</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -10,16 +10,16 @@
 <script src="https://unpkg.com/@tonconnect/ui@2.0.6/dist/tonconnect-ui.min.js"></script>
 <style>
 :root {
- --bg: #07101f;
+ --bg: #09101b;
  --bg-soft: #0b1426;
- --panel: rgba(12, 22, 42, 0.82);
+ --panel: #101d30;
  --panel-2: rgba(15, 27, 50, 0.92);
- --border: rgba(123, 169, 255, 0.14);
+ --border: #283a51;
  --border-strong: rgba(89, 193, 255, 0.28);
  --text: #f4f8ff;
- --muted: #8e9ab3;
- --muted-2: #66738d;
- --cyan: #48cfff;
+ --muted: #b6c6da;
+ --muted-2: #a7b8cd;
+ --cyan: #63caff;
  --cyan-2: #1e9bff;
  --violet: #7c6dff;
  --gold: #ffc861;
@@ -30,398 +30,93 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
- margin: 0;
- font-family: Inter, Arial, sans-serif;
- background:
- radial-gradient(circle at top left, rgba(124,109,255,0.09), transparent 26%),
- radial-gradient(circle at top right, rgba(72,207,255,0.07), transparent 30%),
- linear-gradient(180deg, #040913 0%, #091120 52%, #060c18 100%);
- color: var(--text);
- min-height: 100vh;
- overflow-x: hidden;
- padding-bottom: 84px;
+  font: 15px/1.45 system-ui, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text);
+  padding: env(safe-area-inset-top) 0 calc(98px + env(safe-area-inset-bottom));
 }
-body::before {
- content: '';
- position: fixed; inset: 0;
- background:
- linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
- linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
- background-size: 34px 34px;
- mask-image: radial-gradient(circle at center, black 30%, transparent 75%);
- opacity: 0.6;
- z-index: -1;
- pointer-events: none;
-}
-.container {
- padding: 18px 16px;
- max-width: 600px;
- margin: 0 auto;
-}
-.header {
- display: flex;
- justify-content: space-between;
- align-items: flex-start;
- margin-bottom: 18px;
- gap: 12px;
-}
-.header-left {
- display: flex; align-items: center; gap: 12px;
-}
-.header-left img {
- width: 44px;
- height: 44px;
- object-fit: contain;
- border-radius: 14px;
- padding: 6px;
- background: linear-gradient(145deg, rgba(72,207,255,0.18), rgba(124,109,255,0.14));
- border: 1px solid rgba(132, 196, 255, 0.22);
- box-shadow:
-   inset 0 1px 0 rgba(255,255,255,0.1),
-   0 0 18px rgba(46, 160, 255, 0.45),
-   0 0 38px rgba(46, 160, 255, 0.22),
-   0 10px 24px rgba(24, 94, 255, 0.2);
- animation: logoGlow 3.6s ease-in-out infinite;
-}
-@keyframes logoGlow {
- 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 0 16px rgba(46,160,255,0.4), 0 0 34px rgba(46,160,255,0.18), 0 10px 24px rgba(24,94,255,0.2); }
- 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 0 26px rgba(46,160,255,0.6), 0 0 50px rgba(46,160,255,0.32), 0 10px 24px rgba(24,94,255,0.24); }
-}
-.header-title {
- font-size: 20px; font-weight: 700;
- letter-spacing: 0.01em;
-}
-.balance {
- font-size: 12px;
- color: var(--muted);
- margin-top: 4px;
-}
-.header-controls {
- display:flex; gap:8px; align-items:flex-end; flex-direction:column;
-}
-.lang-switch {
- display: flex; gap: 4px;
- background: rgba(255,255,255,0.04);
- border: 1px solid rgba(255,255,255,0.05);
- border-radius: 18px;
- padding: 4px;
- backdrop-filter: blur(18px);
-}
-.lang-btn {
- padding: 6px 8px;
- font-size: 10px;
- background: none; border: none;
- color: var(--muted);
- cursor: pointer;
- border-radius: 12px;
- font-weight: 700;
- transition: all .2s;
-}
-.lang-btn.active {
- background: linear-gradient(135deg, rgba(72,207,255,0.22), rgba(124,109,255,0.2));
- color: white;
- box-shadow: inset 0 0 0 1px rgba(122, 203, 255, 0.2);
-}
-.wallet-btn {
- background: linear-gradient(135deg, rgba(72,207,255,0.16), rgba(31,155,255,0.22));
- border: 1px solid rgba(95, 196, 255, 0.2);
- color: white;
- font-weight: 700;
- font-size: 12px;
- padding: 10px 14px;
- border-radius: 16px;
- cursor: pointer;
- box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
- transition: 0.25s;
- white-space: nowrap;
-}
-.wallet-btn:active { transform: scale(0.98); }
-.wallet-btn.connected {
- background: linear-gradient(135deg, rgba(68,225,166,0.18), rgba(72,207,255,0.18));
- border-color: rgba(68,225,166,0.24);
-}
-/* Статус подключения в шапке */
-.conn-status {
- display: inline-flex; align-items: center; gap: 7px;
- padding: 7px 12px;
- border-radius: 14px;
- font-size: 11px; font-weight: 700;
- white-space: nowrap;
- border: 1px solid rgba(255,255,255,0.08);
- background: rgba(255,255,255,0.04);
- transition: 0.25s;
- cursor: pointer;
- user-select: none;
-}
-.conn-status:active { transform: scale(0.96); }
-.conn-status .conn-dot {
- width: 8px; height: 8px; border-radius: 50%;
- flex-shrink: 0;
-}
-.conn-status.offline { color: #ff8aa0; border-color: rgba(255,95,134,0.25); background: rgba(255,95,134,0.08); }
-.conn-status.offline .conn-dot { background: #ff5f86; box-shadow: 0 0 8px rgba(255,95,134,0.7); }
-.conn-status.online { color: #7df0c4; border-color: rgba(68,225,166,0.3); background: rgba(68,225,166,0.1); }
-.conn-status.online .conn-dot { background: #44e1a6; box-shadow: 0 0 8px rgba(68,225,166,0.8); animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
-.card {
- position: relative;
- background: var(--panel);
- backdrop-filter: blur(22px);
- -webkit-backdrop-filter: blur(22px);
- border-radius: 24px;
- padding: 18px;
- margin-bottom: 12px;
- overflow: hidden;
- transition: 0.25s;
- border: 1px solid var(--border);
- box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-}
-.card.active {
- border-color: rgba(68,225,166,0.24);
- box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 16px 34px rgba(21, 150, 113, 0.12);
-}
-.card.locked {
- opacity: 0.54;
-}
-.level {
- font-size: 10px;
- color: var(--muted);
- letter-spacing: 0.14em;
- text-transform: uppercase;
-}
-.name {
- font-size: 18px;
- margin: 4px 0 6px;
- font-weight: 700;
-}
-.price {
- font-size: 26px;
- font-weight: 800;
- letter-spacing: -0.03em;
-}
-.cur-tag {
- font-size: 14px;
- font-weight: 700;
- opacity: 0.7;
- letter-spacing: 0;
-}
-.info {
- font-size: 13px;
- color: #dbe6fa;
- margin-top: 10px;
- line-height: 1.7;
-}
-.button {
- margin-top: 12px;
- padding: 12px 16px;
- text-align: center;
- border-radius: 14px;
- background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
- cursor: pointer;
- transition: 0.2s;
- font-weight: 700;
- font-size: 13px;
- border: none;
- color: white;
- width: 100%;
- box-shadow: 0 12px 26px rgba(31, 155, 255, 0.22);
-}
-.button:active { transform: scale(0.98); }
-.button.gold {
- background: linear-gradient(135deg, var(--gold), var(--gold-2));
- box-shadow: 0 12px 26px rgba(255, 170, 79, 0.18);
-}
-.button.secondary {
- background: rgba(255,255,255,0.04);
- border: 1px solid rgba(255,255,255,0.08);
- color: #deeeff;
- box-shadow: none;
-}
-.button:disabled {
- opacity: 0.4; cursor: not-allowed;
-}
-.lock-text {
- margin-top: 12px;
- font-size: 12px;
- opacity: 0.66;
- text-align: center;
- color: var(--muted);
+.container { width:min(100%, 600px); margin:auto; padding:14px clamp(12px,4vw,22px); }
+.container button, .bottom-nav button { font-family:inherit; cursor:pointer; touch-action:manipulation; }
+:focus-visible { outline:3px solid #95dfff; outline-offset:3px; }
+.header, .brand, .lang-switch, .wallet-row, .card-header-row, .level-main, .facts { display:flex; align-items:center; gap:10px; }
+.header, .wallet-row, .card-header-row, .level-main { justify-content:space-between; flex-wrap:wrap; }
+.header { padding-bottom:13px; margin-bottom:16px; border-bottom:1px solid var(--border); }
+.brand { font-weight:800; font-size:22px; letter-spacing:-.9px; gap:7px; }
+.lang-switch { gap:0; border:1px solid var(--border); border-radius:13px; padding:2px; }
+.lang-btn { min-height:44px; width:44px; font-size:13px; font-weight:700; border:0; border-radius:10px; color:var(--muted); background:none; }
+.lang-btn.active { color:var(--cyan); background:#18324b; }
+.card, .wallet-panel, .hero {
+  padding:16px; background:var(--panel); border:1px solid var(--border);
+  border-radius:18px; margin-bottom:12px; overflow-wrap:anywhere;
 }
 .hero {
- position: relative;
- background: linear-gradient(180deg, rgba(14,25,47,0.94), rgba(11,20,38,0.88));
- border-radius: 24px;
- padding: 18px 18px 16px;
- margin-bottom: 12px;
- overflow: hidden;
- box-shadow: var(--shadow);
- border: 1px solid rgba(104, 154, 255, 0.18);
+  background:radial-gradient(ellipse at 50% 52%, #16365b, transparent 65%), #101d30;
+  text-align:center; padding:22px 14px 16px;
 }
-.hero::after {
- content: "";
- position: absolute;
- inset: auto -50px -70px auto;
- width: 160px;
- height: 160px;
- background: radial-gradient(circle, rgba(72,207,255,0.2), transparent 65%);
+.hero small, .level, .stat-label { font-size:12px; font-weight:650; color:var(--muted); }
+.hero small, .level { color:var(--cyan); letter-spacing:1.2px; }
+.level { text-transform:uppercase; }
+.hero small { font-size:14px; letter-spacing:.4px; }
+#connStatus:not([hidden]) + #pageMatrix .hero svg { display:none; }
+#connStatus:not([hidden]) + #pageMatrix .facts { margin-top:12px; }
+@media (max-height:660px) {
+  .hero svg { height:106px; }
+  .hero { padding:14px 10px; }
+  .header { margin-bottom:10px; padding-bottom:8px; }
 }
-.hero-title {
- font-size: 10px;
- color: var(--cyan);
- letter-spacing: 0.18em;
- margin-bottom: 8px;
- text-transform: uppercase;
- font-weight: 700;
+.hero h1 { font-size:clamp(29px,8.4vw,38px); line-height:1.15; letter-spacing:-1.3px; margin:6px 0; }
+.hero svg { display:block; width:100%; height:clamp(128px,23vh,205px); margin:10px auto; }
+.hero p { font-size:15px; max-width:38ch; margin:auto; color:#cfdded; }
+.facts { border-top:1px solid var(--border); padding-top:14px; }
+.facts div { flex:1; color:var(--muted); font-size:13px; }
+.facts div+div { border-left:1px solid var(--border); }
+.facts strong { display:block; font-size:19px; color:var(--text); }
+.button, .quiet {
+  padding:12px 14px; min-height:48px; width:100%; border:0; border-radius:12px;
+  background:var(--cyan); color:#061526; font-weight:750; font-size:16px;
+  white-space:normal; overflow-wrap:anywhere;
 }
-.hero-sub {
- font-size: 23px;
- font-weight: 800;
- letter-spacing: -0.02em;
- line-height: 1.12;
- max-width: 320px;
- background: linear-gradient(135deg, #fff 0%, #c9defc 60%, #8fb6ff 100%);
- -webkit-background-clip: text;
- -webkit-text-fill-color: transparent;
- background-clip: text;
-}
-.hero-copy {
- margin-top: 12px;
- max-width: 320px;
- color: #b6c4dc;
- font-size: 13px;
- line-height: 1.6;
-}
-.hero-badges {
- display: flex;
- gap: 7px;
- flex-wrap: wrap;
- margin-top: 14px;
-}
-.hero-badge {
- padding: 7px 11px;
- border-radius: 999px;
- font-size: 10px;
- font-weight: 600;
- color: #d9ecff;
- background: rgba(255, 255, 255, 0.05);
- border: 1px solid rgba(132, 196, 255, 0.16);
- backdrop-filter: blur(10px);
- transition: 0.2s;
-}
-.hero-badge:hover {
- background: rgba(72, 207, 255, 0.10);
- border-color: rgba(72, 207, 255, 0.30);
- transform: translateY(-1px);
-}
-/* Плашка-пояснение про ребрендинг TON → Gram */
-.rebrand-note {
- display: flex; align-items: center; gap: 12px;
- background: linear-gradient(135deg, rgba(72,207,255,0.12), rgba(124,109,255,0.1));
- border: 1px solid rgba(72,207,255,0.28);
- border-radius: 18px;
- padding: 13px 15px;
- margin-bottom: 12px;
- box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-}
-.rebrand-icon {
- width: 36px; height: 36px; flex-shrink: 0;
- border-radius: 11px;
- background: rgba(72,207,255,0.16);
- display: flex; align-items: center; justify-content: center;
- color: var(--cyan);
- box-shadow: inset 0 0 0 1px rgba(72,207,255,0.3);
-}
-.rebrand-icon svg { width: 22px; height: 22px; }
-.rebrand-text {
- font-size: 12px; line-height: 1.4; color: #d4e7fb;
-}
-.rebrand-text b { color: #fff; font-weight: 800; }
-.stats {
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 10px;
- margin-bottom: 14px;
-}
-.stat {
- position: relative;
- background: var(--panel);
- border-radius: 18px;
- padding: 12px 10px;
- overflow: hidden;
- border: 1px solid var(--border);
- backdrop-filter: blur(20px);
- display: flex;
- flex-direction: column;
- align-items: flex-start;
- gap: 6px;
-}
-.stat-icon {
- width: 30px; height: 30px;
- border-radius: 10px;
- display: flex; align-items: center; justify-content: center;
- line-height: 1;
-}
-.stat-icon svg { width: 18px; height: 18px; }
-.stat-icon--users {
- background: linear-gradient(145deg, rgba(124,109,255,0.26), rgba(124,109,255,0.12));
- color: #b3a7ff;
- box-shadow: inset 0 0 0 1px rgba(124,109,255,0.28);
-}
-.stat-icon--level {
- background: linear-gradient(145deg, rgba(255,200,97,0.26), rgba(255,157,66,0.12));
- color: var(--gold);
- box-shadow: inset 0 0 0 1px rgba(255,200,97,0.3);
-}
-.stat-icon--refs {
- background: linear-gradient(145deg, rgba(68,225,166,0.24), rgba(68,225,166,0.1));
- color: var(--green);
- box-shadow: inset 0 0 0 1px rgba(68,225,166,0.3);
-}
-.stat-icon--income {
- background: linear-gradient(145deg, rgba(68,225,166,0.26), rgba(72,207,255,0.12));
- color: var(--green);
- box-shadow: inset 0 0 0 1px rgba(68,225,166,0.3);
-}
-/* Общий доход — крупная плашка под шапкой */
-.stat-value {
- font-size: 18px;
- font-weight: 800;
- letter-spacing: -0.02em;
- line-height: 1;
-}
-/* разделитель-черта между значением и лейблом */
-.stat::after {
- content: '';
- display: block;
- width: 28px;
- height: 2px;
- background: var(--muted-2);
- border-radius: 2px;
- opacity: 0.55;
-}
-.stat-label {
- font-size: 10px;
- color: var(--muted);
- letter-spacing: 0.12em;
- text-transform: uppercase;
- font-weight: 700;
-}
-.section-title {
- display: flex;
- align-items: center;
- justify-content: space-between;
- font-size: 11px;
- letter-spacing: 0.16em;
- color: var(--muted);
- text-transform: uppercase;
- margin: 18px 0 10px;
- padding-left: 2px;
-}
-.section-title .section-note {
- font-size: 11px;
- letter-spacing: 0;
- text-transform: none;
- color: var(--muted);
+.button.secondary, .quiet { background:#182d44; color:#c9e8ff; }
+.quiet { width:auto; font-size:14px; min-height:44px; padding:10px 12px; }
+.button:active, .quiet:active { filter:brightness(.87); }
+.button:disabled { color:#bfcede; background:#26384e; cursor:wait; }
+#connectPrompt .button { display:flex; align-items:center; justify-content:center; gap:10px; }
+.caption, .transfer-note, .expiry-row, .lock-text { font-size:14px; color:var(--muted); line-height:1.5; }
+.caption, .transfer-note { text-align:center; margin-top:10px; }
+#joinCard { background:none; border:0; padding:4px 2px; }
+
+
+.wallet-row[hidden] { display:none; }
+.wallet-panel { padding:14px 16px; }
+.connected-label { font-size:14px; color:var(--green); font-weight:650; }
+.connected-label::before { content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-right:7px; }
+#walletShort { font:700 18px/1.6 ui-monospace,Consolas,monospace; }
+.sync-row { display:flex; gap:10px; justify-content:space-between; align-items:center; margin-top:10px; border-top:1px solid var(--border); padding-top:10px; }
+#syncStatus { font-size:14px; color:var(--muted); }
+#syncStatus[data-state="sync_ok"] { color:var(--green); }
+#syncStatus[data-state="sync_failed"], #syncStatus[data-state="sync_expired"] { color:#ffd08a; }
+.stats { display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:7px; }
+.stat { min-width:0; padding:12px 5px; text-align:center; border-radius:14px; border:1px solid var(--border); background:var(--panel); }
+.stat-value { font-weight:750; font-size:20px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.stat-label { display:block; overflow-wrap:anywhere; }
+.section-title { display:flex; justify-content:space-between; align-items:center; font-size:17px; font-weight:750; margin:21px 0 12px; }
+.section-note { color:var(--muted); font-size:13px; }
+.card.active { border-color:#306658; }
+.tier-badge { font-weight:650; font-size:13px; padding:4px 10px; background:#1a344f; color:#a3daff; border-radius:30px; }
+.active .tier-badge { background:#123e38; color:#85f5cc; }
+.locked .tier-badge { background:#24334a; color:#d2ddee; }
+.level-main { margin:10px 0; }
+.name { font-size:22px; font-weight:750; letter-spacing:-.6px; }
+.price { font-size:20px; font-weight:750; font-variant-numeric:tabular-nums; }
+.cur-tag { font-size:14px; color:var(--cyan); }
+.info-grid { display:flex; justify-content:space-between; gap:8px; margin:12px 0; border-top:1px solid var(--border); padding-top:12px; color:var(--muted); font-size:13px; flex-wrap:wrap; }
+.info-grid strong { color:var(--text); font-size:14px; }
+.expiry-row time { color:#e4f3ff; }
+@media(max-width:360px){
+ .brand{font-size:19px;gap:5px}
+ .brand svg{width:26px}
+ .card,.wallet-panel{padding:12px}
+ .stat-label{font-size:11px}
+ .quiet{padding:8px;font-size:13px}
 }
 .input-group { margin-bottom: 14px; }
 .input-label {
@@ -934,25 +629,7 @@ body::before {
  stroke-linecap: round;
  stroke-linejoin: round;
 }
-.nav-item:active { transform: scale(0.94); }
-.nav-item.active {
- color: #ffffff;
- font-weight: 800;
-}
-.nav-item.active .nav-label { color: #ffffff; }
-.nav-item.active .nav-icon {
- color: #ffffff;
- background: linear-gradient(135deg, var(--cyan), #2f7bff);
- border-radius: 14px;
- box-shadow: 0 8px 22px rgba(40, 150, 255, 0.55), 0 0 0 1px rgba(122, 203, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.25);
- width: 46px; height: 34px;
- transform: translateY(-2px);
-}
-.nav-item.active .nav-icon svg {
- stroke-width: 2.2;
- width: 24px; height: 24px;
- filter: drop-shadow(0 0 8px rgba(150, 220, 255, 0.9));
-}
+
 /* Всплывающее меню "Ещё" */
 .nav-more-menu {
  position: fixed;
@@ -1037,249 +714,14 @@ body::before {
 }
 @media (max-width: 420px) {
  .ref-actions, .tree-summary { grid-template-columns: 1fr; }
- .hero-sub { font-size: 25px; }
- .stat { padding: 10px 8px; }
- .stat-value { font-size: 16px; }
- .stat-label { font-size: 9px; letter-spacing: 0.1em; }
+
  .tree-row.few { gap: 6px; }
  .tree-node { padding: 10px 5px; min-height: 96px; border-radius: 16px; }
  .tree-node .avatar, .tree-node-avatar { width: 38px; height: 38px; border-radius: 12px; }
  .tree-addr { font-size: 10px; letter-spacing: 0.2px; }
  .tree-node small { font-size: 8px; letter-spacing: 0.06em; }
  .tree-row.few .tree-mini-btn { font-size: 9px; height: 30px; }
- /* нижняя панель: помещаем 5-6 кнопок */
- .bottom-nav { padding: 5px 4px; gap: 0; }
- .nav-item { padding: 5px 1px 4px; font-size: 8px; letter-spacing: 0; }
- .nav-item .nav-icon { width: 20px; height: 20px; }
- .nav-item .nav-icon svg { width: 19px; height: 19px; }
- .nav-item.active .nav-icon { width: 38px; height: 28px; }
 }
-/* ═══════════════════════════════════════════════════════════════
-   TIER SYSTEM — финансовые тиры с цветовой дифференциацией
-   ═══════════════════════════════════════════════════════════════ */
-
-/* Header row: уровень слева + бейдж активности справа */
-.card-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 2px;
-}
-
-.tier-badge {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-.tier-badge-active {
-  background: rgba(68, 225, 166, 0.14);
-  color: var(--green);
-  border: 1px solid rgba(68, 225, 166, 0.32);
-}
-
-/* Info-grid в карточке */
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 10px 0;
-  padding: 10px 12px;
-  background: rgba(4, 10, 20, 0.42);
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-}
-.info-cell { display: flex; flex-direction: column; gap: 4px; }
-.info-cell-label {
-  font-size: 9px;
-  color: var(--muted);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.info-cell-value { font-size: 14px; font-weight: 800; color: var(--text); }
-.info-cell-value.income-up { color: var(--green); }
-
-.expiry-row {
-  display: inline-block;
-  background: rgba(68, 225, 166, 0.12);
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-  margin: 6px 0 10px 0;
-  border: 1px solid rgba(68, 225, 166, 0.22);
-}
-
-/* ─── ТИР 1: STARTER (базовый, без особых акцентов) ─── */
-.card.tier-starter .price { color: var(--text); }
-
-/* ─── ТИР 2: BRONZE ─── */
-.card.tier-bronze {
-  border-left: 3px solid #CD7F32;
-}
-.card.tier-bronze .price {
-  background: linear-gradient(135deg, #E0A66C, #CD7F32);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── ТИР 3: SILVER ─── */
-.card.tier-silver {
-  border-left: 3px solid #C0C0C0;
-  background: linear-gradient(135deg, rgba(192, 192, 192, 0.05) 0%, var(--panel) 60%);
-}
-.card.tier-silver .price {
-  background: linear-gradient(135deg, #EFEFEF, #B0B0B0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── ТИР 4: GOLD ─── */
-.card.tier-gold {
-  border-left: 3px solid var(--gold);
-  background: linear-gradient(135deg, rgba(255, 200, 97, 0.06) 0%, var(--panel) 60%);
-}
-.card.tier-gold .price {
-  background: linear-gradient(135deg, #FFD78A, var(--gold));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── ТИР 5: PLATINUM ─── */
-.card.tier-platinum {
-  border-left: 3px solid var(--cyan);
-  background: linear-gradient(135deg, rgba(72, 207, 255, 0.07) 0%, var(--panel) 60%);
-  position: relative;
-}
-.card.tier-platinum::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 80px; height: 80px;
-  background: radial-gradient(circle, rgba(72, 207, 255, 0.2) 0%, transparent 70%);
-  pointer-events: none;
-  border-top-right-radius: 24px;
-}
-.card.tier-platinum .price {
-  background: linear-gradient(135deg, #B0E5FF, var(--cyan));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── ТИР 6: DIAMOND ─── */
-.card.tier-diamond {
-  border-left: 3px solid var(--violet);
-  background: linear-gradient(135deg, rgba(124, 109, 255, 0.08) 0%, var(--panel) 60%);
-  position: relative;
-}
-.card.tier-diamond::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 100px; height: 100px;
-  background: radial-gradient(circle, rgba(124, 109, 255, 0.22) 0%, transparent 70%);
-  pointer-events: none;
-  border-top-right-radius: 24px;
-}
-.card.tier-diamond .price {
-  background: linear-gradient(135deg, #B6ACFF, var(--violet));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ─── ТИР 7: VIP ─── */
-.card.tier-vip {
-  border: 1px solid var(--gold);
-  background:
-    linear-gradient(135deg, rgba(255, 200, 97, 0.10) 0%, rgba(11, 20, 38, 0.88) 100%);
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 32px rgba(255, 170, 79, 0.12);
-}
-.card.tier-vip::after {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 120px; height: 120px;
-  background: radial-gradient(circle, rgba(255, 200, 97, 0.28) 0%, transparent 70%);
-  pointer-events: none;
-  border-top-right-radius: 24px;
-}
-.card.tier-vip .price {
-  background: linear-gradient(135deg, #FFE2A0, var(--gold) 60%, var(--gold-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.card.tier-vip .level { color: var(--gold); }
-.card.tier-vip .name { color: #FFE2A0; }
-
-/* ─── ТИР 8: BLACK (топ) ─── */
-.card.tier-black {
-  background:
-    linear-gradient(135deg, rgba(255, 200, 97, 0.06) 0%, rgba(0, 0, 0, 0.85) 50%),
-    linear-gradient(135deg, #16182d 0%, #06080f 100%);
-  border: 1px solid var(--gold);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 200, 97, 0.12);
-}
-.card.tier-black::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(255, 200, 97, 0.28) 0%, transparent 40%),
-    radial-gradient(circle at 10% 90%, rgba(124, 109, 255, 0.14) 0%, transparent 40%);
-  pointer-events: none;
-}
-.card.tier-black::after {
-  content: '⚜';
-  position: absolute;
-  top: 14px; right: 14px;
-  font-size: 22px;
-  color: var(--gold);
-  opacity: 0.5;
-  pointer-events: none;
-}
-.card.tier-black .price {
-  background: linear-gradient(135deg, #FFE2A0, var(--gold));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-size: 32px;
-}
-.card.tier-black .level { color: var(--gold); font-weight: 800; }
-.card.tier-black .name { color: #FFE2A0; }
-
-/* Active state поверх tier — пульсирующая зелёная точка в углу */
-.card.active::before {
-  content: '';
-  position: absolute;
-  top: 18px; right: 18px;
-  width: 8px; height: 8px;
-  background: var(--green);
-  border-radius: 50%;
-  box-shadow: 0 0 12px var(--green);
-  animation: pulse-dot 2s infinite;
-  z-index: 2;
-}
-.card.tier-black.active::before { display: none; } /* не дублируем с ⚜ */
-.card.tier-vip.active::before   { right: 50px; }   /* отступ чтобы не пересекать glow */
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.55; transform: scale(1.4); }
-}
-
-.card.locked {
-  opacity: 0.45;
-  filter: saturate(0.55);
-  pointer-events: none;
-}
-
 /* Tree-node wrapper для группировки ноды + кнопки TG */
 .tree-node-wrapper {
   display: flex;
@@ -1385,77 +827,102 @@ body::before {
 .tree-row.few .tree-mini-btn--copy { display: none; }
 .tree-row.few .tree-mini-btn--tg { width: 100%; }
 .tree-row.few .tree-mini-btn { font-size: 10px; padding: 0 6px; gap: 4px; }
-.transfer-note{display:block;font:500 12px/1.4 system-ui;letter-spacing:0;margin-top:6px;text-transform:none}
-.stat-value,.tree-summary-value,.admin-stat-val,.calc-result-value,.info-line .val,.price,.button,.income-up,#totalIncome{
-  max-width:100%;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;height:auto
+.bottom-nav {
+  background:#101d30; border:1px solid #32435b; box-shadow:none;
+  bottom:calc(8px + env(safe-area-inset-bottom)); left:6px; right:6px; margin:auto;
+  padding:5px 3px; border-radius:17px; width:auto; max-width:580px; gap:0;
 }
-.tree-summary-item,.stat-card,.level-card,.info-line>*{min-width:0}
-@media(max-width:440px){
-  .tree-summary-value,.stat-value,.admin-stat-val{font-size:clamp(13px,4vw,17px)}
-  .stat-label{letter-spacing:0;font-size:9px}
-  .calc-result-value{font-size:clamp(18px,6vw,26px)}
-}
+.bottom-nav .nav-item { min-height:56px; justify-content:center; color:var(--muted); font-size:clamp(10px,2.8vw,12px); padding:6px 0; }
+.nav-item.active { background:#1a3956; color:var(--cyan); }
+.bottom-nav .nav-item .nav-label { white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
+.toast, .toast.success, .toast.error { background:#233850; color:white; white-space:normal; font-size:14px; max-width:92vw; width:max-content; border-radius:14px; box-shadow:none; pointer-events:none; bottom:calc(90px + env(safe-area-inset-bottom)); }
+.toast.error { background:#702949; }
+.toast.success { background:#134b40; }
+.calc-row .input-field { min-height:44px; font-size:16px; }
+.calc-result, .tree-node, .admin-stat, .calc-row { background:#12243b; box-shadow:none; }
+.calc-result-value { font-size:clamp(20px,6vw,28px); }
+.lb-value, .history-amount { max-width:44%; overflow-wrap:anywhere; text-align:right; }
+.history-time,.lb-stat,.info-line,.calc-row-label,.tree-summary-label,.admin-stat-info,.calc-result-label { font-size:13px; letter-spacing:0; }
+.history-item, .lb-item { flex-wrap:wrap; }
+.tree-summary-value,.admin-stat-val,.calc-result-value,.info-line .val,#totalIncome { max-width:100%; white-space:normal; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.tree-summary-item,.info-line>*, .tree-row>* { min-width:0; }
+.tree-row.few .tree-mini-btn,.tree-mini-btn,.ft-tg,.copy-mini-btn { min-height:44px; box-shadow:none; }
+.tree-node small,.tree-row.few .tree-mini-btn { font-size:12px; }
+@media(prefers-reduced-motion:reduce){ .container *, .bottom-nav *, .toast { animation:none; transition:none; } }
 </style>
 </head>
 <body>
 
 <div class="container">
 
- <div class="header">
- <div class="header-left">
- <img src="data:image/png;base64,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" alt="TonForce" />
- <div>
- <div class="header-title">TonForce</div>
- <div class="balance" id="userInfo">⚡ <span data-i18n="not_connected">Не подключено</span></div>
- </div>
- </div>
- <div class="header-controls">
- <div class="lang-switch">
- <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')">RU</button>
- <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
- <button class="lang-btn" data-lang="ua" onclick="setLang('ua')">UA</button>
- </div>
- <div class="conn-status offline" id="connStatus" onclick="connectWallet()" role="button" title="Подключить / отключить кошелёк">
- <span class="conn-dot"></span>
- <span class="conn-text" data-i18n="not_connected">Не подключено</span>
- </div>
- </div>
- </div>
-
+ <header class="header">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><path fill="#63caff" d="M17 0 34 10 17 20 0 10ZM0 15 14 23V34L0 25ZM34 15 20 23V34L34 25Z"/></svg>TonForce</div>
+  <div class="lang-switch">
+   <button class="lang-btn active" data-lang="ru" onclick="setLang('ru')" aria-label="Русский">RU</button>
+   <button class="lang-btn" data-lang="en" onclick="setLang('en')" aria-label="English">EN</button>
+   <button class="lang-btn" data-lang="ua" onclick="setLang('ua')" aria-label="Українська">UA</button>
+  </div>
+ </header>
+ <section class="wallet-panel" id="connStatus" hidden>
+  <div class="wallet-row">
+   <div><div class="connected-label" data-i18n="connected"></div><div id="walletShort"></div></div>
+   <button class="quiet" onclick="connectWallet()" data-i18n="disconnect"></button>
+  </div>
+  <div class="sync-row">
+   <span id="syncStatus" role="status"></span>
+   <button id="retrySync" class="quiet" onclick="saveMyTelegramData()" data-i18n="retry" hidden></button>
+  </div>
+ </section>
  <div id="pageMatrix" class="page">
- <div class="hero" id="heroBlock">
- <div class="hero-title" data-i18n="welcome">TONFORCE • МАТРИЦА 3×8</div>
- <div class="hero-sub" data-i18n="hero_sub">Сила сети. Свобода дохода.</div>
- <div class="hero-copy" data-i18n="hero_copy">Матричная программа на блокчейне TON с 8 уровнями и автоматическим распределением выплат через смарт-контракт.</div>
- <div class="hero-badges">
- <div class="hero-badge" data-i18n="badge_matrix">⚡ Матрица 3×8</div>
- <div class="hero-badge" data-i18n="badge_days">📅 365 дней</div>
- <div class="hero-badge" data-i18n="badge_onchain">🔗 On-chain выплаты</div>
- </div>
- </div>
+  <div class="hero" id="heroBlock">
+   <small>Gram · GRAM</small>
+   <h1 data-i18n="welcome">Матрица 3×8</h1>
+   <p data-i18n="hero_copy"></p>
+   <svg viewBox="0 0 560 365" aria-hidden="true">
+<defs>
+ <linearGradient id="face" x2=".85" y2="1"><stop stop-color="#abf3ff"/><stop offset=".42" stop-color="#309efe"/><stop offset="1" stop-color="#1640b8"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#286bc3"/><stop offset=".5" stop-color="#9cffff"/><stop offset=".51" stop-color="#3c8afe"/><stop offset="1" stop-color="#15367c"/></linearGradient>
+ <g id="node">
+ <path d="M-50 0V14L0 44 50 14V0" fill="url(#edge)"/>
+ <path d="M-50 0 0-30 50 0 0 30Z" fill="url(#face)" stroke="#91eaff" stroke-width="1.5"/>
+ <path d="M-31 0 0-18 31 0 0 18Z" fill="#0f3d96" stroke="#afefff"/>
+ <path d="M0-13 5-4 21 0 5 4 0 13-5 4-21 0-5-4Z" fill="white"/>
+ </g>
+</defs>
+<g stroke="#377ec9" stroke-dasharray="4 7" fill="none" opacity=".62"><ellipse cx="280" cy="91" rx="113" ry="63"/><ellipse cx="280" cy="91" rx="142" ry="82"/></g>
+<g stroke="#65cfff" stroke-width="2" fill="none">
+ <path d="M280 100V226M280 130C280 178 92 145 92 221M280 130C280 178 468 145 468 221"/>
+ <g transform="translate(92 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
+ <g transform="translate(280 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
+ <g transform="translate(468 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
+</g>
+<use href="#node" transform="translate(280 82) scale(1.55)"/>
 
- <div class="rebrand-note" id="rebrandNote">
- <div class="rebrand-icon">
- <svg viewBox="0 0 56 56" fill="currentColor"><path d="M28 5C15.3 5 5 15.3 5 28s10.3 23 23 23 23-10.3 23-23S40.7 5 28 5zm-9.6 14.1h19.2c1.9 0 3.1 2.1 2.1 3.8L29.7 41.6c-.8 1.4-2.7 1.4-3.5 0L16.3 22.9c-1-1.7.2-3.8 2.1-3.8zm9.6 3.4h-7.1l7.1 12.6V22.5zm0 0v12.6l7.1-12.6H28z"/></svg>
- </div>
- <div class="rebrand-text" data-i18n="rebrand_note"><b>Gram (GRAM)</b> · TON Connect</div>
- </div>
-
+</svg>
+   <div class="facts">
+    <div><strong>5 GRAM</strong><span data-i18n="first_level"></span></div>
+    <div><strong data-i18n="year"></strong><span data-i18n="duration"></span></div>
+   </div>
+  </div>
+  <div class="wallet-row card" id="levelCheck" hidden>
+   <span id="checkText" role="status"></span>
+   <button id="retryCheck" class="quiet" onclick="loadUserData()" data-i18n="retry" hidden></button>
+  </div>
  <div class="stats hidden" id="statsBlock">
  <div class="stat">
- <div class="stat-icon stat-icon--users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8"/><path d="M16 5.2a3 3 0 0 1 0 5.6M20.5 19c0-2.6-1.7-4.3-4-4.7"/></svg></div>
+
  <div class="stat-value" id="statRefs">0</div>
- <div class="stat-label" data-i18n="active_partners_short">АКТИВНЫХ</div>
+ <div class="stat-label" data-i18n="active_partners_short">Рефералы</div>
  </div>
  <div class="stat">
- <div class="stat-icon stat-icon--level"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3.2l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></div>
+
  <div class="stat-value" id="statLevel">0</div>
- <div class="stat-label" data-i18n="my_level">УРОВЕНЬ</div>
+ <div class="stat-label" data-i18n="my_level">Уровни</div>
  </div>
  <div class="stat">
- <div class="stat-icon stat-icon--income"><svg viewBox="0 0 56 56" fill="currentColor" stroke="none"><path d="M28 5C15.3 5 5 15.3 5 28s10.3 23 23 23 23-10.3 23-23S40.7 5 28 5zm-9.6 14.1h19.2c1.9 0 3.1 2.1 2.1 3.8L29.7 41.6c-.8 1.4-2.7 1.4-3.5 0L16.3 22.9c-1-1.7.2-3.8 2.1-3.8zm9.6 3.4h-7.1l7.1 12.6V22.5zm0 0v12.6l7.1-12.6H28z"/></svg></div>
- <div class="stat-value" id="statIncome">0</div>
- <div class="stat-label" data-i18n="income_short">ДОХОД · GRAM</div>
+
+  <div class="stat-value" id="statIncome">0</div>
+  <div class="stat-label"><span data-i18n="income_short"></span> · GRAM</div>
  </div>
  </div>
 
@@ -1464,34 +931,33 @@ body::before {
  ✨ <span data-i18n="ref_link_used">ВЫ ПЕРЕШЛИ ПО РЕФЕРАЛЬНОЙ ССЫЛКЕ</span>
  </div>
 
- <div class="section-title"><span data-i18n="join">ПРИСОЕДИНИТЬСЯ</span><span class="section-note">Start your first node</span></div>
-
- <div class="card">
- <input id="refInput" type="hidden" value="1" />
- <div id="connectPrompt" style="text-align:center; padding:18px 0;">
- <div style="font-size:44px; margin-bottom:10px">🔌</div>
- <div style="font-size:14px; color:var(--muted); margin-bottom:16px" data-i18n="connect_first">
- Подключите кошелёк чтобы начать
- </div>
- <button class="button" onclick="connectWallet()">
- ⚡️ <span data-i18n="connect">CONNECT</span>
- </button>
- </div>
- <button class="button" id="regBtn" onclick="register()" style="display:none;">
- ⚡️ <span data-i18n="join_btn">АКТИВИРОВАТЬ ЗА</span> <span id="regBtnPrice">5</span> <span class="cur-suffix">GRAM</span>
- <small class="transfer-note" data-i18n="transfer_note">К отправке 5,2 GRAM, включая запас 0,2. Комиссия сети может отличаться.</small>
- </button>
+ <div id="joinCard">
+  <input id="refInput" type="hidden" value="1" />
+  <div id="connectPrompt">
+   <button class="button" onclick="connectWallet()">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M22 10h-5a2.5 2.5 0 0 0 0 5h5M4 5l13-3v3"/></svg>
+    <span data-i18n="connect">Подключить кошелёк</span>
+   </button>
+   <p class="caption" data-i18n="connect_first"></p>
+  </div>
+  <div id="activation" hidden>
+   <button class="button" id="regBtn" onclick="register()">
+    <span data-i18n="join_btn"></span> <span id="regBtnPrice">5</span> <span class="cur-suffix">GRAM</span>
+   </button>
+   <p class="transfer-note" data-i18n="transfer_note"></p>
+  </div>
  </div>
  </div>
 
  <div id="isRegistered" class="hidden">
- <div class="section-title"><span data-i18n="my_levels">МОИ УРОВНИ</span><span class="section-note">Upgrade your matrix</span></div>
+ <div class="section-title"><span data-i18n="my_levels">Мои уровни</span></div>
+ <p class="expiry-row" style="margin-bottom:12px" data-i18n="reserve"></p>
  <div id="levelsGrid"></div>
  </div>
  </div>
 
  <div id="pageTree" class="page hidden">
- <div class="section-title"><span data-i18n="ref_tree">ДЕРЕВО РЕФЕРАЛОВ</span><span class="section-note">Level 1 overview</span></div>
+ <div class="section-title"><span data-i18n="ref_tree">ДЕРЕВО РЕФЕРАЛОВ</span></div>
  <div class="card">
  <div class="tree">
  <div class="tree-shell">
@@ -1501,9 +967,9 @@ body::before {
  <div class="tree-row" id="treeRow"></div>
  </div>
  <div class="tree-summary">
- <div class="tree-summary-item"><div class="tree-summary-value" id="treeActiveRefs">0</div><div class="tree-summary-label">Active partners</div></div>
- <div class="tree-summary-item"><div class="tree-summary-value" id="treeOpenSlots">3</div><div class="tree-summary-label">Open slots</div></div>
- <div class="tree-summary-item"><div class="tree-summary-value" id="treeEarned">0 GRAM</div><div class="tree-summary-label">Earned</div></div>
+ <div class="tree-summary-item"><div class="tree-summary-value" id="treeActiveRefs">0</div><div class="tree-summary-label" data-i18n="active_partners_short">Рефералы</div></div>
+ <div class="tree-summary-item"><div class="tree-summary-value" id="treeOpenSlots">3</div><div class="tree-summary-label" data-i18n="free_slots">Свободно</div></div>
+ <div class="tree-summary-item"><div class="tree-summary-value" id="treeEarned">0 GRAM</div><div class="tree-summary-label" data-i18n="estimate">Расчётный доход</div></div>
  </div>
  <button class="button secondary full-tree-btn" id="fullTreeBtn" onclick="toggleFullTree()">
  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v1.5M12 8.5H6v1.5M12 8.5h6v1.5M6 14v3M18 14v3"/></svg>
@@ -1519,10 +985,10 @@ body::before {
  </div>
  </div>
 
- <div class="section-title"><span data-i18n="my_ref_link">МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА</span><span class="section-note">Share & grow</span></div>
+ <div class="section-title"><span data-i18n="my_ref_link">МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА</span></div>
  <div class="card">
  <div class="input-label" data-i18n="share_earn">ПОДЕЛИТЕСЬ И ЗАРАБАТЫВАЙТЕ</div>
- <div class="ref-link-box"><span id="refLink">—</span><button class="copy-mini-btn" onclick="copyRef()">⧉</button></div>
+ <div class="ref-link-box"><span id="refLink">—</span><button class="copy-mini-btn" aria-label="Copy" onclick="copyRef()">⧉</button></div>
  <div class="ref-actions">
  <button class="button" onclick="shareRefLink()">📨 <span data-i18n="share_link">ПОДЕЛИТЬСЯ</span></button>
  <button class="button secondary" onclick="copyRef()">📋 <span data-i18n="copy_link">СКОПИРОВАТЬ ССЫЛКУ</span></button>
@@ -1531,7 +997,7 @@ body::before {
  </div>
 
  <div id="pageLeaderboard" class="page hidden">
- <div class="section-title"><span data-i18n="top_refs">ТОП РЕФЕРЕРОВ</span><span class="section-note">Best performers</span></div>
+ <div class="section-title"><span data-i18n="top_refs">ТОП РЕФЕРЕРОВ</span></div>
  <div id="leaderboardList">
  <div class="empty-state">
  <div class="empty-state-icon">🏆</div>
@@ -1541,7 +1007,7 @@ body::before {
  </div>
 
  <div id="pageHistory" class="page hidden">
- <div class="section-title"><span data-i18n="my_history">ИСТОРИЯ ТРАНЗАКЦИЙ</span><span class="section-note">Latest activity</span></div>
+ <div class="section-title"><span data-i18n="my_history">ИСТОРИЯ ТРАНЗАКЦИЙ</span></div>
  <div id="historyList">
  <div class="empty-state">
  <div class="empty-state-icon">📜</div>
@@ -1552,14 +1018,14 @@ body::before {
 
  <div id="pageInfo" class="page hidden">
 
- <div class="section-title"><span data-i18n="calc_title">КАЛЬКУЛЯТОР ДОХОДА</span><span class="section-note">Estimate your upside</span></div>
+ <div class="section-title"><span data-i18n="calc_title">КАЛЬКУЛЯТОР ДОХОДА</span></div>
  <div class="card">
  <div class="calc-row">
- <label class="calc-row-label" data-i18n="refs_count">КОЛ-ВО РЕФЕРАЛОВ В МЕСЯЦ</label>
+ <label class="calc-row-label" for="calcRefs" data-i18n="refs_count">КОЛ-ВО РЕФЕРАЛОВ В МЕСЯЦ</label>
  <input class="input-field calc-row-input" id="calcRefs" type="number" value="3" min="1" max="100" oninput="calculateIncome()" />
  </div>
  <div class="calc-row">
- <label class="calc-row-label" data-i18n="active_levels">АКТИВНЫХ УРОВНЕЙ</label>
+ <label class="calc-row-label" for="calcLevels" data-i18n="active_levels">АКТИВНЫХ УРОВНЕЙ</label>
  <input class="input-field calc-row-input" id="calcLevels" type="number" value="3" min="1" max="8" oninput="calculateIncome()" />
  </div>
  <div class="calc-result">
@@ -1568,7 +1034,7 @@ body::before {
  </div>
  </div>
 
- <div class="section-title"><span data-i18n="how_works">КАК ЭТО РАБОТАЕТ</span><span class="section-note">Simple rules</span></div>
+ <div class="section-title"><span data-i18n="how_works">КАК ЭТО РАБОТАЕТ</span></div>
  <div class="card">
  <div style="font-size:13px; line-height:1.85; color:#d9e5fb;">
  <div data-i18n="rule_1">▸ Матрица 3×8 — каждый привлекает до 3 рефералов</div>
@@ -1579,12 +1045,12 @@ body::before {
  </div>
  </div>
 
- <div class="section-title"><span data-i18n="prices">ЦЕНЫ УРОВНЕЙ</span><span class="section-note">Node ladder</span></div>
+ <div class="section-title"><span data-i18n="prices">ЦЕНЫ УРОВНЕЙ</span></div>
  <div class="card" id="priceTable"></div>
  </div>
 
  <div id="pageAdmin" class="page hidden">
- <div class="section-title"><span data-i18n="admin">АДМИН ПАНЕЛЬ</span><span class="section-note">Owner insights</span></div>
+ <div class="section-title"><span data-i18n="admin">АДМИН ПАНЕЛЬ</span></div>
 
  <div class="card">
  <div class="admin-stat">
@@ -1616,7 +1082,7 @@ body::before {
  </div>
  </div>
 
- <div class="section-title"><span data-i18n="contract_addr">АДРЕС КОНТРАКТА</span><span class="section-note">Copy for payments</span></div>
+ <div class="section-title"><span data-i18n="contract_addr">АДРЕС КОНТРАКТА</span></div>
  <div class="card">
  <div style="font-size:11px; word-break:break-all; color:#cdefff; padding:10px 0; line-height:1.7;">
  EQD9w0u-1pXUF3YWHA8b5YRG_CdDhjlyZAJ37uoT1YvljZLb
@@ -1627,7 +1093,7 @@ body::before {
 
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <div class="bottom-nav hidden" id="bottomNav">
  <button class="nav-item active" data-page="matrix" onclick="showPage('matrix')">
@@ -1678,104 +1144,363 @@ const LEVELS = [
 // Возвращает локализованное имя уровня
 function getLevelName(lvlObj) {
   const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
-  const emoji = lvlObj.name.split(' ')[0]; // эмодзи в начале
-  if (lang === 'ru') return `${emoji} ${lvlObj.nameRu}`;
-  if (lang === 'ua') return `${emoji} ${lvlObj.nameUa}`;
-  return lvlObj.name;
+  return lang === 'ru' ? lvlObj.nameRu : lang === 'ua' ? lvlObj.nameUa : lvlObj.name.split(' ').slice(1).join(' ');
 }
 
 const I18N = {
- ru: {
- connect:'CONNECT', not_connected:'Не подключено', welcome:'TONFORCE • МАТРИЦА 3×8', hero_sub:'Сила сети. Свобода дохода.', hero_copy:'Матричная программа на блокчейне TON с 8 уровнями и автоматическим распределением выплат через смарт-контракт.', badge_matrix:'⚡ Матрица 3×8', badge_days:'📅 365 дней', badge_onchain:'🔗 On-chain выплаты',
- participants:'УЧАСТНИКОВ', my_level:'УРОВЕНЬ', referrals:'РЕФЕРАЛОВ', join:'ПРИСОЕДИНИТЬСЯ', total_income:'ОБЩИЙ ДОХОД', active_partners_short:'АКТИВНЫХ', income_short:'ДОХОД · GRAM',
- ref_id:'ID РЕФЕРЕРА', transfer_note:'К отправке 5,2 GRAM, включая запас 0,2. Комиссия сети может отличаться.', join_btn:'АКТИВИРОВАТЬ ЗА', my_levels:'МОИ УРОВНИ', ref_tree:'ДЕРЕВО РЕФЕРАЛОВ',
- my_ref_link:'МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА', share_earn:'ПОДЕЛИТЕСЬ И ЗАРАБАТЫВАЙТЕ', copy_link:'СКОПИРОВАТЬ ССЫЛКУ', share_link:'ПОДЕЛИТЬСЯ',
- top_refs:'ТОП РЕФЕРЕРОВ', lb_loading:'Загрузка...', my_history:'ИСТОРИЯ ТРАНЗАКЦИЙ',
- history_empty:'Подключите кошелёк', calc_title:'КАЛЬКУЛЯТОР ДОХОДА',
- refs_count:'КОЛ-ВО РЕФЕРАЛОВ В МЕСЯЦ', active_levels:'АКТИВНЫХ УРОВНЕЙ', potential_income:'ПОТЕНЦИАЛЬНЫЙ ДОХОД В МЕСЯЦ',
- how_works:'КАК ЭТО РАБОТАЕТ',
- rule_1:'▸ Матрица 3×8 — каждый привлекает до 3 рефералов', rule_2:'▸ 8 уровней с умножением цены ×3',
- rule_3:'▸ Уровень активен 365 дней', rule_4:'▸ Выплаты идут вверх по дереву автоматически',
- rule_5:'▸ Всё на TON блокчейне', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
- prices:'ЦЕНЫ УРОВНЕЙ', admin:'АДМИН ПАНЕЛЬ', total_users:'ВСЕГО УЧАСТНИКОВ', contract_balance:'БАЛАНС КОНТРАКТА',
- my_earnings:'МОЙ ЗАРАБОТОК', contract_addr:'АДРЕС КОНТРАКТА', copy_addr:'СКОПИРОВАТЬ АДРЕС',
- nav_matrix:'МАТРИЦА', nav_tree:'ДЕРЕВО', nav_top:'ТОП', nav_history:'ИСТОРИЯ', nav_info:'КАЛЬК', nav_admin:'АДМИН', nav_more:'ЕЩЁ', write_tg:'Написать в Telegram', tree_you_sub:'Вы', tree_partner:'Партнёр', tree_open_slot:'Свободно', invite_tg:'Пригласить', tree_active:'Активен', show_full_tree:'ПОКАЗАТЬ ВСЁ ДЕРЕВО', hide_full_tree:'СКРЫТЬ ДЕРЕВО', full_tree:'ВСЯ СТРУКТУРА', ft_loading:'Загрузка структуры...', ft_empty:'Пока нет партнёров в структуре', ft_error:'Не удалось загрузить дерево', ft_level:'Уровень', ft_people:'чел.', no_contact:'Контакт реферала пока неизвестен. Адрес скопирован. Он появится для связи после того, как реферал зайдёт в приложение.', no_contact_short:'Контакт неизвестен',
- ref_link_used:'ВЫ ПЕРЕШЛИ ПО РЕФЕРАЛЬНОЙ ССЫЛКЕ', auto_filled:'АВТОЗАПОЛНЕНО',
- wallet_connected:'Кошелёк подключён!', tx_sent:'Транзакция отправлена!', tx_error:'Ошибка транзакции',
- copied:'Скопировано!', need_wallet:'Сначала подключите кошелёк', days_left:'дн.',
- activate:'АКТИВИРОВАТЬ', extend:'ПРОДЛИТЬ', locked_text:'Купите предыдущий уровень',
- income:'ДОХОД', slots:'СЛОТОВ', received:'Получено', sent:'Отправлено',
- level:'УРОВЕНЬ', active:'АКТИВЕН', forever:'НАВСЕГДА',
- connect_first:'Подключите кошелёк чтобы начать'
- },
- en: {
- connect:'CONNECT', not_connected:'Not connected', welcome:'TONFORCE • 3×8 MATRIX', hero_sub:'Network. Power. Freedom.', hero_copy:'A matrix program on the TON blockchain with 8 levels and automatic payout distribution via smart contract.', badge_matrix:'⚡ Matrix 3×8', badge_days:'📅 365 days', badge_onchain:'🔗 On-chain payouts',
- participants:'PARTICIPANTS', my_level:'LEVEL', referrals:'REFERRALS', join:'JOIN', total_income:'TOTAL INCOME', active_partners_short:'ACTIVE', income_short:'INCOME · GRAM',
- ref_id:'REFERRER ID', transfer_note:'Sending 5.2 GRAM including a 0.2 reserve. Network fees may vary.', join_btn:'ACTIVATE FOR', my_levels:'MY LEVELS', ref_tree:'REFERRAL TREE',
- my_ref_link:'MY REFERRAL LINK', share_earn:'SHARE & EARN', copy_link:'COPY LINK', share_link:'SHARE',
- top_refs:'TOP REFERRERS', lb_loading:'Loading...', my_history:'TRANSACTION HISTORY',
- history_empty:'Connect wallet', calc_title:'INCOME CALCULATOR',
- refs_count:'REFERRALS PER MONTH', active_levels:'ACTIVE LEVELS', potential_income:'POTENTIAL MONTHLY INCOME',
- how_works:'HOW IT WORKS',
- rule_1:'▸ Matrix 3×8 — each invites up to 3 refs', rule_2:'▸ 8 levels with ×3 price multiplier',
- rule_3:'▸ Level active for 365 days', rule_4:'▸ Payouts flow up the tree automatically',
- rule_5:'▸ All on TON blockchain', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
- prices:'LEVEL PRICES', admin:'ADMIN PANEL', total_users:'TOTAL USERS', contract_balance:'CONTRACT BALANCE',
- my_earnings:'MY EARNINGS', contract_addr:'CONTRACT ADDRESS', copy_addr:'COPY ADDRESS',
- nav_matrix:'MATRIX', nav_tree:'TREE', nav_top:'TOP', nav_history:'HISTORY', nav_info:'CALC', nav_admin:'ADMIN', nav_more:'MORE', write_tg:'Message on Telegram', tree_you_sub:'You', tree_partner:'Partner', tree_open_slot:'Open slot', invite_tg:'Invite', tree_active:'Active', show_full_tree:'SHOW FULL TREE', hide_full_tree:'HIDE TREE', full_tree:'FULL STRUCTURE', ft_loading:'Loading structure...', ft_empty:'No partners in structure yet', ft_error:'Failed to load tree', ft_level:'Level', ft_people:'ppl', no_contact:'Referral contact is not available yet. Address copied. It will appear once the referral opens the app.', no_contact_short:'No contact yet',
- ref_link_used:'YOU JOINED VIA REFERRAL LINK', auto_filled:'AUTO-FILLED',
- wallet_connected:'Wallet connected!', tx_sent:'Transaction sent!', tx_error:'Transaction error',
- copied:'Copied!', need_wallet:'Connect wallet first', days_left:'days',
- activate:'ACTIVATE', extend:'EXTEND', locked_text:'Buy previous level',
- income:'INCOME', slots:'SLOTS', received:'Received', sent:'Sent',
- level:'LEVEL', active:'ACTIVE', forever:'FOREVER',
- connect_first:'Connect wallet to start'
- },
- ua: {
- connect:'CONNECT', not_connected:'Не підключено', welcome:'TONFORCE • МАТРИЦЯ 3×8', hero_sub:'Сила мережі. Свобода доходу.', hero_copy:'Матрична програма на блокчейні TON з 8 рівнями та автоматичним розподілом виплат через смарт-контракт.', badge_matrix:'⚡ Матриця 3×8', badge_days:'📅 365 днів', badge_onchain:'🔗 On-chain виплати',
- participants:'УЧАСНИКІВ', my_level:'РІВЕНЬ', referrals:'РЕФЕРАЛІВ', join:'ПРИЄДНАТИСЯ', total_income:'ЗАГАЛЬНИЙ ДОХІД', active_partners_short:'АКТИВНИХ', income_short:'ДОХІД · GRAM',
- ref_id:'ID РЕФЕРЕРА', transfer_note:'До відправлення 5,2 GRAM із запасом 0,2. Комісія мережі може відрізнятися.', join_btn:'АКТИВУВАТИ ЗА', my_levels:'МОЇ РІВНІ', ref_tree:'ДЕРЕВО РЕФЕРАЛІВ',
- my_ref_link:'МОЄ РЕФЕРАЛЬНЕ ПОСИЛАННЯ', share_earn:'ПОДІЛІТЬСЯ ТА ЗАРОБЛЯЙТЕ', copy_link:'СКОПІЮВАТИ', share_link:'ПОДІЛИТИСЯ',
- top_refs:'ТОП РЕФЕРЕРІВ', lb_loading:'Завантаження...', my_history:'ІСТОРІЯ ТРАНЗАКЦІЙ',
- history_empty:'Підключіть гаманець', calc_title:'КАЛЬКУЛЯТОР ДОХОДУ',
- refs_count:'РЕФЕРАЛІВ НА МІСЯЦЬ', active_levels:'АКТИВНИХ РІВНІВ', potential_income:'ПОТЕНЦІЙНИЙ ДОХІД ЗА МІСЯЦЬ',
- how_works:'ЯК ЦЕ ПРАЦЮЄ',
- rule_1:'▸ Матриця 3×8 — кожен запрошує до 3 рефералів', rule_2:'▸ 8 рівнів з множенням ціни ×3',
- rule_3:'▸ Рівень активний 365 днів', rule_4:'▸ Виплати йдуть вгору автоматично',
- rule_5:'▸ Все на TON блокчейні', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
- prices:'ЦІНИ РІВНІВ', admin:'АДМІН ПАНЕЛЬ', total_users:'ВСЬОГО УЧАСНИКІВ', contract_balance:'БАЛАНС КОНТРАКТУ',
- my_earnings:'МІЙ ЗАРОБІТОК', contract_addr:'АДРЕСА КОНТРАКТУ', copy_addr:'СКОПІЮВАТИ',
- nav_matrix:'МАТРИЦЯ', nav_tree:'ДЕРЕВО', nav_top:'ТОП', nav_history:'ІСТОРІЯ', nav_info:'КАЛЬК', nav_admin:'АДМІН', nav_more:'ЩЕ', write_tg:'Написати в Telegram', tree_you_sub:'Ви', tree_partner:'Партнер', tree_open_slot:'Вільно', invite_tg:'Запросити', tree_active:'Активний', show_full_tree:'ПОКАЗАТИ ВСЕ ДЕРЕВО', hide_full_tree:'СХОВАТИ ДЕРЕВО', full_tree:'УСЯ СТРУКТУРА', ft_loading:'Завантаження структури...', ft_empty:'Поки немає партнерів у структурі', ft_error:'Не вдалося завантажити дерево', ft_level:'Рівень', ft_people:'осіб', no_contact:'Контакт реферала поки невідомий. Адресу скопійовано. Він з’явиться після того, як реферал зайде в додаток.', no_contact_short:'Контакт невідомий',
- ref_link_used:'ВИ ПЕРЕЙШЛИ ЗА ПОСИЛАННЯМ', auto_filled:'АВТОЗАПОВНЕНО',
- wallet_connected:'Гаманець підключено!', tx_sent:'Транзакція надіслана!', tx_error:'Помилка',
- copied:'Скопійовано!', need_wallet:'Спочатку підключіть гаманець', days_left:'дн.',
- activate:'АКТИВУВАТИ', extend:'ПРОДОВЖИТИ', locked_text:'Купіть попередній рівень',
- income:'ДОХІД', slots:'СЛОТІВ', received:'Отримано', sent:'Надіслано',
- level:'РІВЕНЬ', active:'АКТИВНИЙ', forever:'НАЗАВЖДИ',
- connect_first:'Підключіть гаманець щоб почати'
- }
+  "ru": {
+    "connect": "Подключить кошелёк",
+    "not_connected": "Не подключено",
+    "welcome": "Матрица 3×8",
+    "hero_copy": "До трёх приглашённых у каждого участника. Выплаты зависят от платежей участников и не гарантированы.",
+    "participants": "УЧАСТНИКОВ",
+    "my_level": "Уровни",
+    "referrals": "РЕФЕРАЛОВ",
+    "join": "ПРИСОЕДИНИТЬСЯ",
+    "total_income": "ОБЩИЙ ДОХОД",
+    "active_partners_short": "Рефералы",
+    "income_short": "Оценка",
+    "ref_id": "ID РЕФЕРЕРА",
+    "transfer_note": "К отправке 5,2 GRAM, включая запас 0,2 GRAM. Комиссия сети может отличаться.",
+    "join_btn": "Активировать за",
+    "my_levels": "Мои уровни",
+    "ref_tree": "ДЕРЕВО РЕФЕРАЛОВ",
+    "my_ref_link": "МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА",
+    "share_earn": "ПОДЕЛИТЕСЬ И ЗАРАБАТЫВАЙТЕ",
+    "copy_link": "СКОПИРОВАТЬ ССЫЛКУ",
+    "share_link": "ПОДЕЛИТЬСЯ",
+    "top_refs": "ТОП РЕФЕРЕРОВ",
+    "lb_loading": "Загрузка...",
+    "my_history": "ИСТОРИЯ ТРАНЗАКЦИЙ",
+    "history_empty": "Подключите кошелёк",
+    "calc_title": "КАЛЬКУЛЯТОР ДОХОДА",
+    "refs_count": "КОЛ-ВО РЕФЕРАЛОВ В МЕСЯЦ",
+    "active_levels": "АКТИВНЫХ УРОВНЕЙ",
+    "potential_income": "ПОТЕНЦИАЛЬНЫЙ ДОХОД В МЕСЯЦ",
+    "how_works": "КАК ЭТО РАБОТАЕТ",
+    "rule_1": "▸ Матрица 3×8 — каждый привлекает до 3 рефералов",
+    "rule_2": "▸ 8 уровней с умножением цены ×3",
+    "rule_3": "▸ Уровень активен 365 дней",
+    "rule_4": "▸ Выплаты идут вверх по дереву автоматически",
+    "rule_5": "▸ Всё на TON блокчейне",
+    "prices": "ЦЕНЫ УРОВНЕЙ",
+    "admin": "АДМИН ПАНЕЛЬ",
+    "total_users": "ВСЕГО УЧАСТНИКОВ",
+    "contract_balance": "БАЛАНС КОНТРАКТА",
+    "my_earnings": "МОЙ ЗАРАБОТОК",
+    "contract_addr": "АДРЕС КОНТРАКТА",
+    "copy_addr": "СКОПИРОВАТЬ АДРЕС",
+    "nav_matrix": "Матрица",
+    "nav_tree": "Дерево",
+    "nav_top": "Топ",
+    "nav_history": "История",
+    "nav_info": "Расчёт",
+    "nav_admin": "АДМИН",
+    "nav_more": "ЕЩЁ",
+    "write_tg": "Написать в Telegram",
+    "tree_you_sub": "Вы",
+    "tree_partner": "Партнёр",
+    "tree_open_slot": "Свободно",
+    "invite_tg": "Пригласить",
+    "tree_active": "Активен",
+    "show_full_tree": "ПОКАЗАТЬ ВСЁ ДЕРЕВО",
+    "hide_full_tree": "СКРЫТЬ ДЕРЕВО",
+    "full_tree": "ВСЯ СТРУКТУРА",
+    "ft_loading": "Загрузка структуры...",
+    "ft_empty": "Пока нет партнёров в структуре",
+    "ft_error": "Не удалось загрузить дерево",
+    "ft_level": "Уровень",
+    "ft_people": "чел.",
+    "no_contact": "Контакт реферала пока неизвестен. Адрес скопирован. Он появится для связи после того, как реферал зайдёт в приложение.",
+    "no_contact_short": "Контакт неизвестен",
+    "ref_link_used": "ВЫ ПЕРЕШЛИ ПО РЕФЕРАЛЬНОЙ ССЫЛКЕ",
+    "auto_filled": "АВТОЗАПОЛНЕНО",
+    "wallet_connected": "Кошелёк подключён!",
+    "tx_sent": "Транзакция отправлена!",
+    "tx_error": "Ошибка транзакции",
+    "copied": "Скопировано!",
+    "need_wallet": "Сначала подключите кошелёк",
+    "days_left": "дн.",
+    "activate": "АКТИВИРОВАТЬ",
+    "extend": "ПРОДЛИТЬ",
+    "locked_text": "Откройте предыдущий уровень",
+    "income": "ДОХОД",
+    "slots": "Слотов",
+    "received": "Получено",
+    "sent": "Отправлено",
+    "level": "УРОВЕНЬ",
+    "active": "Активен",
+    "forever": "Без срока",
+    "connect_first": "Подключение через TON Connect не списывает средства.",
+    "first_level": "Первый уровень",
+    "duration": "Срок уровня",
+    "year": "365 дней",
+    "connected": "Кошелёк подключён",
+    "disconnect": "Отключить",
+    "sync_pending": "Telegram · Синхронизация…",
+    "sync_ok": "Telegram · Профиль синхронизирован",
+    "sync_failed": "Telegram · Синхронизация недоступна",
+    "sync_expired": "Telegram · Откройте приложение заново",
+    "sync_missing": "Telegram · Нет данных для синхронизации",
+    "retry": "Повторить",
+    "available": "Доступен",
+    "locked": "Закрыт",
+    "expired": "Истёк",
+    "until": "Действует до",
+    "ended": "Истёк",
+    "renew": "Продлить на 365 дней",
+    "activate_year": "Активировать на 365 дней",
+    "estimate": "Расчётный доход",
+    "free_slots": "Свободно",
+    "checking": "Проверяем уровни…",
+    "unavailable": "Не удалось загрузить уровни",
+    "sending": "К отправке",
+    "reserve": "Сумма включает запас 0,2 GRAM. Комиссия сети может отличаться.",
+    "sync_rejected": "Профиль Telegram не синхронизирован"
+  },
+  "en": {
+    "connect": "Connect wallet",
+    "not_connected": "Not connected",
+    "welcome": "3×8 matrix",
+    "hero_copy": "Up to three direct referrals per participant. Payouts depend on participant payments and are not guaranteed.",
+    "participants": "PARTICIPANTS",
+    "my_level": "Levels",
+    "referrals": "REFERRALS",
+    "join": "JOIN",
+    "total_income": "TOTAL INCOME",
+    "active_partners_short": "Referrals",
+    "income_short": "Estimate",
+    "ref_id": "REFERRER ID",
+    "transfer_note": "Sending 5.2 GRAM including a 0.2 GRAM reserve. Network fees may vary.",
+    "join_btn": "Activate for",
+    "my_levels": "My levels",
+    "ref_tree": "REFERRAL TREE",
+    "my_ref_link": "MY REFERRAL LINK",
+    "share_earn": "SHARE & EARN",
+    "copy_link": "COPY LINK",
+    "share_link": "SHARE",
+    "top_refs": "TOP REFERRERS",
+    "lb_loading": "Loading...",
+    "my_history": "TRANSACTION HISTORY",
+    "history_empty": "Connect wallet",
+    "calc_title": "INCOME CALCULATOR",
+    "refs_count": "REFERRALS PER MONTH",
+    "active_levels": "ACTIVE LEVELS",
+    "potential_income": "POTENTIAL MONTHLY INCOME",
+    "how_works": "HOW IT WORKS",
+    "rule_1": "▸ Matrix 3×8 — each invites up to 3 refs",
+    "rule_2": "▸ 8 levels with ×3 price multiplier",
+    "rule_3": "▸ Level active for 365 days",
+    "rule_4": "▸ Payouts flow up the tree automatically",
+    "rule_5": "▸ All on TON blockchain",
+    "prices": "LEVEL PRICES",
+    "admin": "ADMIN PANEL",
+    "total_users": "TOTAL USERS",
+    "contract_balance": "CONTRACT BALANCE",
+    "my_earnings": "MY EARNINGS",
+    "contract_addr": "CONTRACT ADDRESS",
+    "copy_addr": "COPY ADDRESS",
+    "nav_matrix": "Matrix",
+    "nav_tree": "Tree",
+    "nav_top": "Top",
+    "nav_history": "History",
+    "nav_info": "Calc",
+    "nav_admin": "ADMIN",
+    "nav_more": "MORE",
+    "write_tg": "Message on Telegram",
+    "tree_you_sub": "You",
+    "tree_partner": "Partner",
+    "tree_open_slot": "Open slot",
+    "invite_tg": "Invite",
+    "tree_active": "Active",
+    "show_full_tree": "SHOW FULL TREE",
+    "hide_full_tree": "HIDE TREE",
+    "full_tree": "FULL STRUCTURE",
+    "ft_loading": "Loading structure...",
+    "ft_empty": "No partners in structure yet",
+    "ft_error": "Failed to load tree",
+    "ft_level": "Level",
+    "ft_people": "ppl",
+    "no_contact": "Referral contact is not available yet. Address copied. It will appear once the referral opens the app.",
+    "no_contact_short": "No contact yet",
+    "ref_link_used": "YOU JOINED VIA REFERRAL LINK",
+    "auto_filled": "AUTO-FILLED",
+    "wallet_connected": "Wallet connected!",
+    "tx_sent": "Transaction sent!",
+    "tx_error": "Transaction error",
+    "copied": "Copied!",
+    "need_wallet": "Connect wallet first",
+    "days_left": "days",
+    "activate": "ACTIVATE",
+    "extend": "EXTEND",
+    "locked_text": "Activate the previous level",
+    "income": "INCOME",
+    "slots": "Slots",
+    "received": "Received",
+    "sent": "Sent",
+    "level": "LEVEL",
+    "active": "Active",
+    "forever": "No expiry",
+    "connect_first": "Connecting via TON Connect does not transfer funds.",
+    "first_level": "First level",
+    "duration": "Duration",
+    "year": "365 days",
+    "connected": "Wallet connected",
+    "disconnect": "Disconnect",
+    "sync_pending": "Telegram · Syncing profile…",
+    "sync_ok": "Telegram · Profile synced",
+    "sync_failed": "Telegram · Sync unavailable",
+    "sync_expired": "Telegram · Reopen the app",
+    "sync_missing": "Telegram · No sync data",
+    "retry": "Retry",
+    "available": "Available",
+    "locked": "Locked",
+    "expired": "Expired",
+    "until": "Active until",
+    "ended": "Expired on",
+    "renew": "Extend by 365 days",
+    "activate_year": "Activate for 365 days",
+    "estimate": "Estimated income",
+    "free_slots": "Open slots",
+    "checking": "Checking levels…",
+    "unavailable": "Could not load levels",
+    "sending": "Amount sent",
+    "reserve": "Includes a 0.2 GRAM reserve. Network fees may vary.",
+    "sync_rejected": "Telegram profile not synced"
+  },
+  "ua": {
+    "connect": "Підключити гаманець",
+    "not_connected": "Не підключено",
+    "welcome": "Матриця 3×8",
+    "hero_copy": "До трьох прямих запрошень на учасника. Виплати залежать від платежів учасників і не гарантовані.",
+    "participants": "УЧАСНИКІВ",
+    "my_level": "Рівні",
+    "referrals": "РЕФЕРАЛІВ",
+    "join": "ПРИЄДНАТИСЯ",
+    "total_income": "ЗАГАЛЬНИЙ ДОХІД",
+    "active_partners_short": "Реферали",
+    "income_short": "Оцінка",
+    "ref_id": "ID РЕФЕРЕРА",
+    "transfer_note": "До відправлення 5,2 GRAM із запасом 0,2 GRAM. Комісія мережі може відрізнятися.",
+    "join_btn": "Активувати за",
+    "my_levels": "Мої рівні",
+    "ref_tree": "ДЕРЕВО РЕФЕРАЛІВ",
+    "my_ref_link": "МОЄ РЕФЕРАЛЬНЕ ПОСИЛАННЯ",
+    "share_earn": "ПОДІЛІТЬСЯ ТА ЗАРОБЛЯЙТЕ",
+    "copy_link": "СКОПІЮВАТИ",
+    "share_link": "ПОДІЛИТИСЯ",
+    "top_refs": "ТОП РЕФЕРЕРІВ",
+    "lb_loading": "Завантаження...",
+    "my_history": "ІСТОРІЯ ТРАНЗАКЦІЙ",
+    "history_empty": "Підключіть гаманець",
+    "calc_title": "КАЛЬКУЛЯТОР ДОХОДУ",
+    "refs_count": "РЕФЕРАЛІВ НА МІСЯЦЬ",
+    "active_levels": "АКТИВНИХ РІВНІВ",
+    "potential_income": "ПОТЕНЦІЙНИЙ ДОХІД ЗА МІСЯЦЬ",
+    "how_works": "ЯК ЦЕ ПРАЦЮЄ",
+    "rule_1": "▸ Матриця 3×8 — кожен запрошує до 3 рефералів",
+    "rule_2": "▸ 8 рівнів з множенням ціни ×3",
+    "rule_3": "▸ Рівень активний 365 днів",
+    "rule_4": "▸ Виплати йдуть вгору автоматично",
+    "rule_5": "▸ Все на TON блокчейні",
+    "prices": "ЦІНИ РІВНІВ",
+    "admin": "АДМІН ПАНЕЛЬ",
+    "total_users": "ВСЬОГО УЧАСНИКІВ",
+    "contract_balance": "БАЛАНС КОНТРАКТУ",
+    "my_earnings": "МІЙ ЗАРОБІТОК",
+    "contract_addr": "АДРЕСА КОНТРАКТУ",
+    "copy_addr": "СКОПІЮВАТИ",
+    "nav_matrix": "Матриця",
+    "nav_tree": "Дерево",
+    "nav_top": "Топ",
+    "nav_history": "Історія",
+    "nav_info": "Кальк",
+    "nav_admin": "АДМІН",
+    "nav_more": "ЩЕ",
+    "write_tg": "Написати в Telegram",
+    "tree_you_sub": "Ви",
+    "tree_partner": "Партнер",
+    "tree_open_slot": "Вільно",
+    "invite_tg": "Запросити",
+    "tree_active": "Активний",
+    "show_full_tree": "ПОКАЗАТИ ВСЕ ДЕРЕВО",
+    "hide_full_tree": "СХОВАТИ ДЕРЕВО",
+    "full_tree": "УСЯ СТРУКТУРА",
+    "ft_loading": "Завантаження структури...",
+    "ft_empty": "Поки немає партнерів у структурі",
+    "ft_error": "Не вдалося завантажити дерево",
+    "ft_level": "Рівень",
+    "ft_people": "осіб",
+    "no_contact": "Контакт реферала поки невідомий. Адресу скопійовано. Він з’явиться після того, як реферал зайде в додаток.",
+    "no_contact_short": "Контакт невідомий",
+    "ref_link_used": "ВИ ПЕРЕЙШЛИ ЗА ПОСИЛАННЯМ",
+    "auto_filled": "АВТОЗАПОВНЕНО",
+    "wallet_connected": "Гаманець підключено!",
+    "tx_sent": "Транзакція надіслана!",
+    "tx_error": "Помилка",
+    "copied": "Скопійовано!",
+    "need_wallet": "Спочатку підключіть гаманець",
+    "days_left": "дн.",
+    "activate": "АКТИВУВАТИ",
+    "extend": "ПРОДОВЖИТИ",
+    "locked_text": "Активуйте попередній рівень",
+    "income": "ДОХІД",
+    "slots": "Місць",
+    "received": "Отримано",
+    "sent": "Надіслано",
+    "level": "РІВЕНЬ",
+    "active": "Активний",
+    "forever": "Без терміну",
+    "connect_first": "Підключення через TON Connect не списує кошти.",
+    "first_level": "Перший рівень",
+    "duration": "Термін рівня",
+    "year": "365 днів",
+    "connected": "Гаманець підключено",
+    "disconnect": "Відключити",
+    "sync_pending": "Telegram · Синхронізація…",
+    "sync_ok": "Telegram · Профіль синхронізовано",
+    "sync_failed": "Telegram · Синхронізація недоступна",
+    "sync_expired": "Telegram · Відкрийте застосунок знову",
+    "sync_missing": "Telegram · Немає даних для синхронізації",
+    "retry": "Повторити",
+    "available": "Доступний",
+    "locked": "Закритий",
+    "expired": "Минув",
+    "until": "Діє до",
+    "ended": "Термін минув",
+    "renew": "Продовжити на 365 днів",
+    "activate_year": "Активувати на 365 днів",
+    "estimate": "Розрахунковий дохід",
+    "free_slots": "Вільно",
+    "checking": "Перевіряємо рівні…",
+    "unavailable": "Не вдалося завантажити рівні",
+    "sending": "До відправлення",
+    "reserve": "Сума містить запас 0,2 GRAM. Комісія мережі може відрізнятися.",
+    "sync_rejected": "Профіль Telegram не синхронізовано"
+  }
 };
 
 let currentLang = localStorage.getItem('lang') || 'ru';
 function setLang(lang) {
  currentLang = lang;
  localStorage.setItem('lang', lang);
- document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+ document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
+ document.querySelectorAll('.lang-btn').forEach(b => {
+   b.classList.toggle('active', b.dataset.lang === lang);
+   b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+ });
  applyI18n();
 }
 function t(key) { return I18N[currentLang]?.[key] || key; }
-const I18N_HTML_KEYS = ['rebrand_note']; // эти переводы содержат HTML-разметку
+
 function applyI18n() {
  document.querySelectorAll('[data-i18n]').forEach(el => {
    const key = el.dataset.i18n;
    if (!I18N[currentLang]?.[key]) return;
-   // Не перезаписываем статус подключения если кошелёк подключён
-   if (el.closest('#connStatus') && walletAddress) return;
-   // Не перезаписываем userInfo если кошелёк подключён
-   if (el.closest('#userInfo') && walletAddress) return;
-   if (I18N_HTML_KEYS.includes(key)) el.innerHTML = I18N[currentLang][key];
-   else el.textContent = I18N[currentLang][key];
+   el.textContent = t(key);
  });
+ renderSyncStatus();
+ renderCheckStatus();
  if (userState.registered) renderLevels();
  renderPriceTable();
  updateRefLink();
@@ -1790,8 +1515,8 @@ function walletError() {
 try {
   tg?.ready();
   tg?.expand();
-  tg?.setHeaderColor('#07101f');
-  tg?.setBackgroundColor('#07101f');
+  tg?.setHeaderColor('#09101b');
+  tg?.setBackgroundColor('#09101b');
 } catch { /* Older Telegram clients may lack theme methods. */ }
 
 let tonConnectUI;
@@ -1806,14 +1531,31 @@ try {
   });
   tonConnectUI.connectionRestored.catch(walletError);
 } catch { walletError(); }
-// Обновляет статус-индикатор подключения в шапке
-function setConnStatus(online, label) {
- const el = document.getElementById('connStatus');
- if (!el) return;
- el.classList.toggle('online', !!online);
- el.classList.toggle('offline', !online);
- const txt = el.querySelector('.conn-text');
- if (txt) txt.textContent = online ? (label || t('connected') || 'Online') : (t('not_connected') || 'Offline');
+const OWNER_EXPIRY = 99999999999;
+let syncVersion = 0;
+let syncState = 'sync_missing';
+let checkState = '';
+function renderSyncStatus() {
+  const label = document.getElementById('syncStatus');
+  label.dataset.state = syncState;
+  label.textContent = t(syncState);
+  document.getElementById('retrySync').hidden = !['sync_failed', 'sync_rejected'].includes(syncState);
+}
+function renderCheckStatus() {
+  document.getElementById('levelCheck').hidden = !walletAddress || !checkState;
+  document.getElementById('checkText').textContent = checkState ? t(checkState) : '';
+  document.getElementById('retryCheck').hidden = checkState !== 'unavailable';
+}
+function setConnStatus(online) {
+  document.getElementById('connStatus').hidden = !online;
+  document.getElementById('walletShort').textContent = online ? shortenAddr(walletAddress) : '';
+  checkState = online ? 'checking' : '';
+  renderCheckStatus();
+  if (!online) {
+    syncVersion++;
+    syncState = 'sync_missing';
+    renderSyncStatus();
+  }
 }
 function updateNavigationVisibility() {
  const nav = document.getElementById('bottomNav');
@@ -1850,14 +1592,8 @@ tonConnectUI?.onStatusChange(wallet => {
  const statIncEl = document.getElementById('statIncome'); if (statIncEl) statIncEl.textContent = '0';
  const totIncEl = document.getElementById('totalIncome'); if (totIncEl) totIncEl.textContent = '0.00 ' + CUR_MINI;
 
+ setConnStatus(true);
  saveMyTelegramData();
- const myName = getUserDisplayName(walletAddress);
- const shortAddr = shortenAddr(walletAddress);
- // Статус-индикатор вверху справа → онлайн + короткий адрес
- setConnStatus(true, shortAddr);
- // Под лого — имя из Telegram (если есть) или адрес
- document.getElementById('userInfo').textContent = '⚡ ' + myName;
- showToast(t('wallet_connected'), 'success');
  if (walletAddress.toLowerCase() === OWNER_WALLET_RAW.toLowerCase()) {
    document.getElementById('navAdmin').classList.remove('hidden');
  } else {
@@ -1868,7 +1604,7 @@ tonConnectUI?.onStatusChange(wallet => {
  } else {
  walletAddress = null;
  setConnStatus(false);
- document.getElementById('userInfo').innerHTML = '⚡ ' + t('not_connected');
+
  document.getElementById('navAdmin').classList.add('hidden');
  userState = { registered: false, id: 0, referrerID: 0, referralCount: 0, levels: Array(8).fill(0) };
  resetFullTree();
@@ -1911,13 +1647,18 @@ function parseStackNum(res, idx = 0) { if (!res?.ok || !res.result?.stack?.[idx]
 async function loadUserData() {
  if (!walletAddress) return;
  const account = walletAddress;
+ if (!userState.registered) {
+   checkState = 'checking';
+   renderCheckStatus();
+   document.getElementById('activation').hidden = true;
+ }
  const totalRes = await callGet('getTotalUsers', []);
  if (account !== walletAddress) return;
  totalUsers = parseStackNum(totalRes) || 1;
  const statUsersEl = document.getElementById('statUsers'); if (statUsersEl) statUsersEl.textContent = totalUsers.toLocaleString();
  const adminUsersEl = document.getElementById('adminUsers'); if (adminUsersEl) adminUsersEl.textContent = totalUsers.toLocaleString();
  let isRegistered = false, userID = 0, refCount = 0, levels = Array(8).fill(0);
- if (walletAddress.toLowerCase() === OWNER_WALLET_RAW.toLowerCase()) { isRegistered = true; userID = 1; refCount = Math.max(0, totalUsers - 1); levels = Array(8).fill(99999999999); }
+ if (walletAddress.toLowerCase() === OWNER_WALLET_RAW.toLowerCase()) { isRegistered = true; userID = 1; refCount = Math.max(0, totalUsers - 1); levels = Array(8).fill(OWNER_EXPIRY); }
  else {
  try {
  const existsRes = await getMethodWithAddress('isUserExists', walletAddress);
@@ -1926,14 +1667,24 @@ async function loadUserData() {
  if (isRegistered) {
  userID = parseStackNum(await getMethodWithAddress('getUserID', walletAddress));
  refCount = parseStackNum(await getMethodWithAddress('getUserReferralCount', walletAddress));
- for (let lvl = 1; lvl <= 8; lvl++) levels[lvl - 1] = parseStackNum(await getMethodWithAddress('getLevelExpiredFor', walletAddress, [["num", String(lvl)]]));
+ for (let lvl = 1; lvl <= 8; lvl++) {
+   if (account !== walletAddress) return;
+   const result = await getMethodWithAddress('getLevelExpiredFor', account, [["num", String(lvl)]]);
+   if (!result?.ok || result.result?.exit_code !== 0 || !result.result.stack?.length) throw Error();
+   levels[lvl - 1] = parseStackNum(result);
+ }
  }
  } catch {
-   if (account === walletAddress) showToast(({ru:'Не удалось проверить регистрацию. Переподключите кошелёк.',ua:'Не вдалося перевірити реєстрацію. Повторіть підключення.'})[currentLang] || 'Registration check failed. Reconnect to retry.', 'error');
+   if (account === walletAddress) {
+     checkState = 'unavailable';
+     renderCheckStatus();
+   }
    return;
  }
  }
  if (account !== walletAddress) return;
+ checkState = '';
+ renderCheckStatus();
  document.getElementById('regBtn').disabled = false;
  userState.registered = isRegistered; userState.id = userID; userState.referralCount = refCount; userState.levels = levels;
  const activeLvl = levels.filter(e => e > Date.now() / 1000).length;
@@ -1941,11 +1692,11 @@ async function loadUserData() {
  userState.earnings = income;
  document.getElementById('statRefs').textContent = refCount;
  document.getElementById('statLevel').textContent = isRegistered ? String(activeLvl) : '0';
- const statIncomeEl = document.getElementById('statIncome'); if (statIncomeEl) statIncomeEl.textContent = formatTon(income);
+ const statIncomeEl = document.getElementById('statIncome'); if (statIncomeEl) statIncomeEl.textContent = formatGram(income);
  const totalIncomeEl = document.getElementById('totalIncome'); if (totalIncomeEl) totalIncomeEl.textContent = income.toFixed(2) + ' ' + CUR_MINI;
  document.getElementById('treeActiveRefs').textContent = refCount;
  document.getElementById('treeOpenSlots').textContent = Math.max(0, 3 - refCount);
- document.getElementById('treeEarned').textContent = formatTon(income) + ' ' + CUR_MINI;
+ document.getElementById('treeEarned').textContent = formatGram(income) + ' ' + CUR_MINI;
  updateRefLink(); renderTree(); renderDashboard();
 }
 // Оценка суммарного дохода: сумма income активных уровней × число рефералов (грубая оценка для UI)
@@ -1957,10 +1708,10 @@ function estimateIncome(refCount, activeLvl, isRegistered) {
  // примерная доля выплат вверх (упрощённо ~ цена уровня 1 за прямого реферала)
  return refCount * LEVELS[0].price * Math.max(1, activeLvl) * 0.6;
 }
-function formatTon(v) {
+function formatGram(v) {
  if (v >= 1000) return (v/1000).toFixed(1) + 'k';
  if (v >= 100) return Math.round(v).toString();
- return v.toFixed(v < 10 ? 1 : 0);
+ return v.toLocaleString(document.documentElement.lang, {maximumFractionDigits:1});
 }
 async function loadHistory() {
  if (!walletAddress) { document.getElementById('historyList').innerHTML = `<div class="empty-state"><div class="empty-state-icon">📜</div><div>${t('history_empty')}</div></div>`; return; }
@@ -1977,7 +1728,7 @@ async function loadHistory() {
  const badge = isIn
    ? `<span class="history-badge in">${t('received') || 'Получено'}</span>`
    : `<span class="history-badge out">${t('sent') || 'Отправлено'}</span>`;
- return `<div class="card"><div class="history-item"><div class="history-icon ${isIn ? 'in' : 'out'}">${isIn ? '↓' : '↑'}</div><div class="history-info"><div class="history-title">${isIn ? t('received') : t('sent')} ${badge}</div><div class="history-time">${timeStr}</div></div><div class="history-amount ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'}${value.toFixed(3)} ${CUR_MINI}</div></div></div>`;
+ return `<div class="card"><div class="history-item"><div class="history-icon ${isIn ? 'in' : 'out'}">${isIn ? '↓' : '↑'}</div><div class="history-info"><div class="history-title">${badge}</div><div class="history-time">${timeStr}</div></div><div class="history-amount ${isIn ? 'in' : 'out'}">${isIn ? '+' : '-'}${value.toFixed(3)} ${CUR_MINI}</div></div></div>`;
  }).join('');
  } catch(e) {}
 }
@@ -2058,7 +1809,8 @@ function renderDashboard() {
  const notReg = document.getElementById('notRegistered');
  const isReg = document.getElementById('isRegistered');
  const connectPrompt = document.getElementById('connectPrompt');
- const regBtn = document.getElementById('regBtn');
+ const activation = document.getElementById('activation');
+ activation.hidden = !walletAddress || !!checkState || userState.registered;
  const hero = document.getElementById('heroBlock');
  const statsBlock = document.getElementById('statsBlock');
 
@@ -2070,7 +1822,7 @@ function renderDashboard() {
    notReg.classList.remove('hidden');
    isReg.classList.add('hidden');
    if (connectPrompt) connectPrompt.style.display = 'block';
-   if (regBtn) regBtn.style.display = 'none';
+
    return;
  }
  // Кошелёк подключён — показываем статистику
@@ -2087,64 +1839,49 @@ function renderDashboard() {
    notReg.classList.remove('hidden');
    isReg.classList.add('hidden');
    if (connectPrompt) connectPrompt.style.display = 'none';
-   if (regBtn) regBtn.style.display = 'block';
+
  }
 }
+function formatExpiry(seconds) {
+  const date = new Date(seconds * 1000);
+  return date.toLocaleString(document.documentElement.lang, {
+    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+}
 function renderLevels() {
- const grid = document.getElementById('levelsGrid'); const now = Date.now() / 1000;
- grid.innerHTML = LEVELS.map((lvl, i) => {
- const {level, price, income, slots, tier} = lvl;
- const displayName = getLevelName(lvl);
- const expiry = userState.levels[i];
- const isActive = expiry > now;
- const canBuy = !isActive && (i === 0 || userState.levels[i - 1] > now);
- const isLocked = !isActive && !canBuy;
-
- const cardClass = `card tier-${tier}${isActive ? ' active' : isLocked ? ' locked' : ''}`;
-
- const activeBadge = isActive
-   ? `<span class="tier-badge tier-badge-active">✓ ${t('active') || 'ACTIVE'}</span>`
-   : '';
-
- let expiryTxt = '';
- if (isActive && expiry < 99999999) {
-   const days = Math.floor((expiry - now) / 86400);
-   expiryTxt = `<div class="expiry-row">⏱ ${days} ${t('days_left')}</div>`;
- } else if (isActive) {
-   expiryTxt = `<div class="expiry-row">∞ ${t('forever') || 'FOREVER'}</div>`;
- }
-
- let actionHtml = '';
- if (isActive) {
-   actionHtml = `<button class="button gold" onclick="buyLevel(${level})">+365 ${t('days_left')}</button>`;
- } else if (canBuy) {
-   actionHtml = `<button class="button" onclick="buyLevel(${level})">⚡ ${t('activate')} ${price} ${CUR_MINI}</button>`;
- } else {
-   actionHtml = `<div class="lock-text">🔒 ${t('locked_text')}</div>`;
- }
-
- return `
-   <div class="${cardClass}">
-     <div class="card-header-row">
-       <div class="level">${t('level') || 'LEVEL'} ${level}</div>
-       ${activeBadge}
-     </div>
-     <div class="name">${displayName}</div>
-     <div class="price">${price} <span class="cur-tag">${CUR}</span></div>
-     <div class="info-grid">
-       <div class="info-cell">
-         <div class="info-cell-label">${t('income') || 'INCOME'}</div>
-         <div class="info-cell-value income-up">${income} ${CUR_MINI}</div>
-       </div>
-       <div class="info-cell">
-         <div class="info-cell-label">${t('slots') || 'SLOTS'}</div>
-         <div class="info-cell-value">${slots}</div>
-       </div>
-     </div>
-     ${expiryTxt}
-     ${actionHtml}
-   </div>`;
- }).join('');
+  const now = Date.now() / 1000;
+  const fmt = new Intl.NumberFormat(document.documentElement.lang);
+  document.getElementById('levelsGrid').innerHTML = LEVELS.map((lvl, i) => {
+    const {level, price, income, slots} = lvl;
+    const expiry = userState.levels[i];
+    const active = expiry > now;
+    const locked = !active && i > 0 && userState.levels[i - 1] <= now;
+    const status = active ? 'active' : locked ? 'locked' : expiry > 0 ? 'expired' : 'available';
+    let term = t('year');
+    if (expiry === OWNER_EXPIRY && walletAddress?.toLowerCase() === OWNER_WALLET_RAW.toLowerCase()) {
+      term = t('forever');
+    } else if (expiry > 0) {
+      term = `${t(active ? 'until' : 'ended')} <time datetime="${new Date(expiry * 1000).toISOString()}">${formatExpiry(expiry)}</time>`;
+    }
+    return `<article class="card ${status}">
+      <div class="card-header-row">
+        <span class="level">${t('level')} ${level}</span>
+        <span class="tier-badge">${t(status)}</span>
+      </div>
+      <div class="level-main">
+        <h2 class="name">${getLevelName(lvl)}</h2>
+        <div class="price">${fmt.format(price)} <span class="cur-tag">${CUR}</span></div>
+      </div>
+      <div class="expiry-row">${term}</div>
+      <div class="info-grid">
+        <span>${t('estimate')} · <strong>${fmt.format(income)} ${CUR}</strong></span>
+        <span>${t('slots')} · <strong>${slots}</strong></span>
+      </div>
+      ${locked ? `<div class="lock-text">${t('locked_text')}</div>` :
+        `<button class="button ${active ? 'secondary' : ''}" onclick="buyLevel(${level})">${t(active ? 'renew' : 'activate_year')}</button>
+        <p class="caption">${t('sending')} · ${fmt.format(price + 0.2)} ${CUR}</p>`}
+    </article>`;
+  }).join('');
 }
 const MY_REFS_KEY = 'tonforce_my_refs_v1';
 function loadMyRefs() { try { return JSON.parse(localStorage.getItem(MY_REFS_KEY) || '{}'); } catch(e) { return {}; } }
@@ -2645,7 +2382,7 @@ async function register() { if (!walletAddress) { showToast(t('need_wallet'), 'e
 async function buyLevel(level) { if (!walletAddress) { showToast(t('need_wallet'), 'error'); return; } const price = LEVELS[level - 1].price; try { const cell = await buildCellLevel(0x03398cc8, level); await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{address: CONTRACT_ADDRESS, amount: String(Math.floor((price + 0.2) * 1e9)), payload: cell}] }); showToast(t('tx_sent'), 'success'); setTimeout(() => loadUserData(), 8000); setTimeout(() => loadUserData(), 16000); setTimeout(() => loadUserData(), 25000); } catch(e) { showToast(t('tx_error'), 'error'); } }
 async function buildCell(op, referrerID) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(referrerID, 32); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
 async function buildCellLevel(op, level) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(level, 8); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
-function showPage(name) { ['matrix', 'tree', 'leaderboard', 'history', 'info', 'admin'].forEach(p => { const page = document.getElementById('page' + capitalize(p)); if (page) page.classList.add('hidden'); }); document.getElementById('page' + capitalize(name)).classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); const directBtn = document.querySelector(`.nav-item[data-page="${name}"]`); if (directBtn) directBtn.classList.add('active'); if (name === 'leaderboard') renderLeaderboard(); if (name === 'history') loadHistory(); if (name === 'info') calculateIncome(); }
+function showPage(name) { ['matrix', 'tree', 'leaderboard', 'history', 'info', 'admin'].forEach(p => { const page = document.getElementById('page' + capitalize(p)); if (page) page.classList.add('hidden'); }); document.getElementById('page' + capitalize(name)).classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); const directBtn = document.querySelector(`.nav-item[data-page="${name}"]`); if (directBtn) directBtn.classList.add('active'); window.scrollTo(0, 0); if (name === 'leaderboard') renderLeaderboard(); if (name === 'history') loadHistory(); if (name === 'info') calculateIncome(); }
 function showToast(msg, type = '') { const el = document.getElementById('toast'); el.textContent = msg; el.className = `toast show ${type}`; clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800); }
 function shortenAddr(addr) {
   if (!addr) return '';
@@ -2689,27 +2426,38 @@ function avatarHtml(wallet, size, cls) {
   return `<span class="avatar no-photo ${klass}" style="width:${sz}px;height:${sz}px">${fallback}</span>`;
 }
 function saveMyTelegramData() {
-  if (!walletAddress || !tg?.initDataUnsafe?.user) return;
-  const user = tg.initDataUnsafe.user;
-  // Локально (для оффлайна)
-  rememberUserName(walletAddress, user);
-  // На бэкенд (чтобы был виден всем юзерам, не только в этом браузере)
-  if (tg.initData) void registerWithBackend(walletAddress, tg.initData);
+  if (!walletAddress) return;
+  const version = ++syncVersion;
+  syncState = tg?.initData ? 'sync_pending' : 'sync_missing';
+  renderSyncStatus();
+  if (tg?.initData) void registerWithBackend(walletAddress, tg.initData, version);
+  try {
+    if (tg?.initDataUnsafe?.user) rememberUserName(walletAddress, tg.initDataUnsafe.user);
+  } catch { /* Local profile storage is optional in a WebView. */ }
 }
 
-// This sync is optional and does not prove control of the address.
-async function registerWithBackend(wallet, initData) {
+// Sync is optional. A server acknowledgement does not prove control of the address.
+async function registerWithBackend(wallet, initData, version) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
+  let result = 'sync_failed';
   try {
     const response = await fetch(BOT_API_URL + '/api/register-user', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ wallet, initData }), signal: controller.signal, redirect: 'error'
     });
-    if (!response.ok || (await response.json()).ok !== true) throw Error();
+    if (response.status === 401) result = 'sync_expired';
+    else if (response.ok && (await response.json()).ok === true) result = 'sync_ok';
+    else if (response.status < 500) result = 'sync_rejected';
   } catch {
-    if (wallet === walletAddress) showToast(({ru:'Профиль Telegram не синхронизирован',ua:'Профіль Telegram не синхронізовано'})[currentLang] || 'Telegram profile was not synced');
-  } finally { clearTimeout(timeout); }
+    result = 'sync_failed';
+  } finally {
+    clearTimeout(timeout);
+    if (version === syncVersion && wallet === walletAddress) {
+      syncState = result;
+      renderSyncStatus();
+    }
+  }
 }
 async function syncNamesFromBackend() { if (!BOT_API_URL) return; try { const res = await fetch(BOT_API_URL.replace(/\/$/, '') + '/api/names', { method: 'GET' }); if (!res.ok) return; const remote = await res.json(); const local = loadNamesRegistry(); for (const [wallet, data] of Object.entries(remote)) { const existing = local[wallet]; if (!existing || (data.saved_at || 0) > (existing.saved_at || 0)) local[wallet] = { username: data.username || existing?.username || null, first_name: data.first_name || existing?.first_name || null, tg_id: data.tg_id || existing?.tg_id || null, photo_url: data.photo_url || existing?.photo_url || null, saved_at: data.saved_at || Date.now() }; } saveNamesRegistry(local); if (walletAddress) renderTree(); const lbPage = document.getElementById('pageLeaderboard'); if (lbPage && !lbPage.classList.contains('hidden')) renderLeaderboard(); } catch(e) {} }
 document.addEventListener('DOMContentLoaded', () => {
