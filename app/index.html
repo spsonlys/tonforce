@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-production-7d6ce.up.railway.app https://toncenter.com https://*.toncenter.com https://bridge.tonapi.io wss://bridge.tonapi.io; frame-src https://t.me;" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://web-production-7d6ce.up.railway.app https://toncenter.com https://bridge.tonapi.io https://tonbridge.telegram.org https://walletbot.me/tonconnect-bridge/bridge/ https://tonconnectbridge.mytonwallet.org https://raw.githubusercontent.com/ton-blockchain/wallets-list/main/wallets-v2.json https://raw.githubusercontent.com/ton-connect/wallets-list/main/wallets-v2.json; frame-src https://t.me;" />
 <title>TonForce</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://unpkg.com/tonweb@0.0.66/dist/tonweb.js"></script>
@@ -1385,6 +1385,16 @@ body::before {
 .tree-row.few .tree-mini-btn--copy { display: none; }
 .tree-row.few .tree-mini-btn--tg { width: 100%; }
 .tree-row.few .tree-mini-btn { font-size: 10px; padding: 0 6px; gap: 4px; }
+.transfer-note{display:block;font:500 12px/1.4 system-ui;letter-spacing:0;margin-top:6px;text-transform:none}
+.stat-value,.tree-summary-value,.admin-stat-val,.calc-result-value,.info-line .val,.price,.button,.income-up,#totalIncome{
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;height:auto
+}
+.tree-summary-item,.stat-card,.level-card,.info-line>*{min-width:0}
+@media(max-width:440px){
+  .tree-summary-value,.stat-value,.admin-stat-val{font-size:clamp(13px,4vw,17px)}
+  .stat-label{letter-spacing:0;font-size:9px}
+  .calc-result-value{font-size:clamp(18px,6vw,26px)}
+}
 </style>
 </head>
 <body>
@@ -1428,7 +1438,7 @@ body::before {
  <div class="rebrand-icon">
  <svg viewBox="0 0 56 56" fill="currentColor"><path d="M28 5C15.3 5 5 15.3 5 28s10.3 23 23 23 23-10.3 23-23S40.7 5 28 5zm-9.6 14.1h19.2c1.9 0 3.1 2.1 2.1 3.8L29.7 41.6c-.8 1.4-2.7 1.4-3.5 0L16.3 22.9c-1-1.7.2-3.8 2.1-3.8zm9.6 3.4h-7.1l7.1 12.6V22.5zm0 0v12.6l7.1-12.6H28z"/></svg>
  </div>
- <div class="rebrand-text" data-i18n="rebrand_note"><b>TON теперь называется Gram</b> — это та же монета. Все суммы в приложении одинаковы, ничего делать не нужно.</div>
+ <div class="rebrand-text" data-i18n="rebrand_note"><b>Gram (GRAM)</b> · TON Connect</div>
  </div>
 
  <div class="stats hidden" id="statsBlock">
@@ -1445,7 +1455,7 @@ body::before {
  <div class="stat">
  <div class="stat-icon stat-icon--income"><svg viewBox="0 0 56 56" fill="currentColor" stroke="none"><path d="M28 5C15.3 5 5 15.3 5 28s10.3 23 23 23 23-10.3 23-23S40.7 5 28 5zm-9.6 14.1h19.2c1.9 0 3.1 2.1 2.1 3.8L29.7 41.6c-.8 1.4-2.7 1.4-3.5 0L16.3 22.9c-1-1.7.2-3.8 2.1-3.8zm9.6 3.4h-7.1l7.1 12.6V22.5zm0 0v12.6l7.1-12.6H28z"/></svg></div>
  <div class="stat-value" id="statIncome">0</div>
- <div class="stat-label" data-i18n="income_short">TON ДОХОД</div>
+ <div class="stat-label" data-i18n="income_short">ДОХОД · GRAM</div>
  </div>
  </div>
 
@@ -1468,7 +1478,8 @@ body::before {
  </button>
  </div>
  <button class="button" id="regBtn" onclick="register()" style="display:none;">
- ⚡️ <span data-i18n="join_btn">АКТИВИРОВАТЬ ЗА</span> <span id="regBtnPrice">5</span> <span class="cur-suffix">TON</span>
+ ⚡️ <span data-i18n="join_btn">АКТИВИРОВАТЬ ЗА</span> <span id="regBtnPrice">5</span> <span class="cur-suffix">GRAM</span>
+ <small class="transfer-note" data-i18n="transfer_note">К отправке 5,2 GRAM, включая запас 0,2. Комиссия сети может отличаться.</small>
  </button>
  </div>
  </div>
@@ -1492,7 +1503,7 @@ body::before {
  <div class="tree-summary">
  <div class="tree-summary-item"><div class="tree-summary-value" id="treeActiveRefs">0</div><div class="tree-summary-label">Active partners</div></div>
  <div class="tree-summary-item"><div class="tree-summary-value" id="treeOpenSlots">3</div><div class="tree-summary-label">Open slots</div></div>
- <div class="tree-summary-item"><div class="tree-summary-value" id="treeEarned">0 TON</div><div class="tree-summary-label">Earned</div></div>
+ <div class="tree-summary-item"><div class="tree-summary-value" id="treeEarned">0 GRAM</div><div class="tree-summary-label">Earned</div></div>
  </div>
  <button class="button secondary full-tree-btn" id="fullTreeBtn" onclick="toggleFullTree()">
  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v1.5M12 8.5H6v1.5M12 8.5h6v1.5M6 14v3M18 14v3"/></svg>
@@ -1552,7 +1563,7 @@ body::before {
  <input class="input-field calc-row-input" id="calcLevels" type="number" value="3" min="1" max="8" oninput="calculateIncome()" />
  </div>
  <div class="calc-result">
- <div class="calc-result-value" id="calcResult">0 TON</div>
+ <div class="calc-result-value" id="calcResult">0 GRAM</div>
  <div class="calc-result-label" data-i18n="potential_income">ПОТЕНЦИАЛЬНЫЙ ДОХОД В МЕСЯЦ</div>
  </div>
  </div>
@@ -1589,7 +1600,7 @@ body::before {
  <div class="admin-stat">
  <div>
  <div class="admin-stat-info" data-i18n="contract_balance">БАЛАНС КОНТРАКТА</div>
- <div class="admin-stat-val" id="adminBalance">— TON</div>
+ <div class="admin-stat-val" id="adminBalance">— GRAM</div>
  </div>
  <div style="font-size:34px">💰</div>
  </div>
@@ -1599,7 +1610,7 @@ body::before {
  <div class="admin-stat">
  <div>
  <div class="admin-stat-info" data-i18n="my_earnings">МОЙ ЗАРАБОТОК</div>
- <div class="admin-stat-val" id="admin24h">— TON</div>
+ <div class="admin-stat-val" id="admin24h">— GRAM</div>
  </div>
  <div style="font-size:34px">📈</div>
  </div>
@@ -1649,13 +1660,9 @@ body::before {
 const CONTRACT_ADDRESS = 'EQD9w0u-1pXUF3YWHA8b5YRG_CdDhjlyZAJ37uoT1YvljZLb';
 const BOT_USERNAME = 'tonforce_bot';
 const OWNER_WALLET_RAW = '0:e598cd4dc0b5aaa47ab9a5e452c0f0e8729408d36121ffcc60b1e48a82028941';
-const TONCENTER_KEY = '105893705d1e384d248d96788d322fa38ab967bfe6eaa1077039b43ed4b89977';
 const BOT_API_URL = 'https://web-production-7d6ce.up.railway.app';
-// Обозначение валюты. TON переименован в Gram (та же монета).
-// Показываем "TON (Gram)" чтобы никто не путался. Чтобы позже оставить только "Gram" —
-// поменяйте CUR на 'Gram'. CUR — короткая подпись у крупных сумм, CUR_MINI — компактная.
-const CUR = 'TON (Gram)';
-const CUR_MINI = 'TON';
+const CUR = 'GRAM';
+const CUR_MINI = CUR;
 
 const LEVELS = [
  { level: 1, price: 5,     name: '💵 Starter',  nameRu: 'Стартер',     nameUa: 'Стартер',     income: 15,    slots: 2,   tier: 'starter' },
@@ -1680,8 +1687,8 @@ function getLevelName(lvlObj) {
 const I18N = {
  ru: {
  connect:'CONNECT', not_connected:'Не подключено', welcome:'TONFORCE • МАТРИЦА 3×8', hero_sub:'Сила сети. Свобода дохода.', hero_copy:'Матричная программа на блокчейне TON с 8 уровнями и автоматическим распределением выплат через смарт-контракт.', badge_matrix:'⚡ Матрица 3×8', badge_days:'📅 365 дней', badge_onchain:'🔗 On-chain выплаты',
- participants:'УЧАСТНИКОВ', my_level:'УРОВЕНЬ', referrals:'РЕФЕРАЛОВ', join:'ПРИСОЕДИНИТЬСЯ', total_income:'ОБЩИЙ ДОХОД', active_partners_short:'АКТИВНЫХ', income_short:'TON ДОХОД',
- ref_id:'ID РЕФЕРЕРА', join_btn:'АКТИВИРОВАТЬ ЗА', my_levels:'МОИ УРОВНИ', ref_tree:'ДЕРЕВО РЕФЕРАЛОВ',
+ participants:'УЧАСТНИКОВ', my_level:'УРОВЕНЬ', referrals:'РЕФЕРАЛОВ', join:'ПРИСОЕДИНИТЬСЯ', total_income:'ОБЩИЙ ДОХОД', active_partners_short:'АКТИВНЫХ', income_short:'ДОХОД · GRAM',
+ ref_id:'ID РЕФЕРЕРА', transfer_note:'К отправке 5,2 GRAM, включая запас 0,2. Комиссия сети может отличаться.', join_btn:'АКТИВИРОВАТЬ ЗА', my_levels:'МОИ УРОВНИ', ref_tree:'ДЕРЕВО РЕФЕРАЛОВ',
  my_ref_link:'МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА', share_earn:'ПОДЕЛИТЕСЬ И ЗАРАБАТЫВАЙТЕ', copy_link:'СКОПИРОВАТЬ ССЫЛКУ', share_link:'ПОДЕЛИТЬСЯ',
  top_refs:'ТОП РЕФЕРЕРОВ', lb_loading:'Загрузка...', my_history:'ИСТОРИЯ ТРАНЗАКЦИЙ',
  history_empty:'Подключите кошелёк', calc_title:'КАЛЬКУЛЯТОР ДОХОДА',
@@ -1689,7 +1696,7 @@ const I18N = {
  how_works:'КАК ЭТО РАБОТАЕТ',
  rule_1:'▸ Матрица 3×8 — каждый привлекает до 3 рефералов', rule_2:'▸ 8 уровней с умножением цены ×3',
  rule_3:'▸ Уровень активен 365 дней', rule_4:'▸ Выплаты идут вверх по дереву автоматически',
- rule_5:'▸ Всё на TON блокчейне', rebrand_note:'<b>TON теперь называется Gram</b> — это та же монета. Все суммы в приложении одинаковы, ничего делать не нужно.',
+ rule_5:'▸ Всё на TON блокчейне', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
  prices:'ЦЕНЫ УРОВНЕЙ', admin:'АДМИН ПАНЕЛЬ', total_users:'ВСЕГО УЧАСТНИКОВ', contract_balance:'БАЛАНС КОНТРАКТА',
  my_earnings:'МОЙ ЗАРАБОТОК', contract_addr:'АДРЕС КОНТРАКТА', copy_addr:'СКОПИРОВАТЬ АДРЕС',
  nav_matrix:'МАТРИЦА', nav_tree:'ДЕРЕВО', nav_top:'ТОП', nav_history:'ИСТОРИЯ', nav_info:'КАЛЬК', nav_admin:'АДМИН', nav_more:'ЕЩЁ', write_tg:'Написать в Telegram', tree_you_sub:'Вы', tree_partner:'Партнёр', tree_open_slot:'Свободно', invite_tg:'Пригласить', tree_active:'Активен', show_full_tree:'ПОКАЗАТЬ ВСЁ ДЕРЕВО', hide_full_tree:'СКРЫТЬ ДЕРЕВО', full_tree:'ВСЯ СТРУКТУРА', ft_loading:'Загрузка структуры...', ft_empty:'Пока нет партнёров в структуре', ft_error:'Не удалось загрузить дерево', ft_level:'Уровень', ft_people:'чел.', no_contact:'Контакт реферала пока неизвестен. Адрес скопирован. Он появится для связи после того, как реферал зайдёт в приложение.', no_contact_short:'Контакт неизвестен',
@@ -1703,8 +1710,8 @@ const I18N = {
  },
  en: {
  connect:'CONNECT', not_connected:'Not connected', welcome:'TONFORCE • 3×8 MATRIX', hero_sub:'Network. Power. Freedom.', hero_copy:'A matrix program on the TON blockchain with 8 levels and automatic payout distribution via smart contract.', badge_matrix:'⚡ Matrix 3×8', badge_days:'📅 365 days', badge_onchain:'🔗 On-chain payouts',
- participants:'PARTICIPANTS', my_level:'LEVEL', referrals:'REFERRALS', join:'JOIN', total_income:'TOTAL INCOME', active_partners_short:'ACTIVE', income_short:'TON INCOME',
- ref_id:'REFERRER ID', join_btn:'ACTIVATE FOR', my_levels:'MY LEVELS', ref_tree:'REFERRAL TREE',
+ participants:'PARTICIPANTS', my_level:'LEVEL', referrals:'REFERRALS', join:'JOIN', total_income:'TOTAL INCOME', active_partners_short:'ACTIVE', income_short:'INCOME · GRAM',
+ ref_id:'REFERRER ID', transfer_note:'Sending 5.2 GRAM including a 0.2 reserve. Network fees may vary.', join_btn:'ACTIVATE FOR', my_levels:'MY LEVELS', ref_tree:'REFERRAL TREE',
  my_ref_link:'MY REFERRAL LINK', share_earn:'SHARE & EARN', copy_link:'COPY LINK', share_link:'SHARE',
  top_refs:'TOP REFERRERS', lb_loading:'Loading...', my_history:'TRANSACTION HISTORY',
  history_empty:'Connect wallet', calc_title:'INCOME CALCULATOR',
@@ -1712,7 +1719,7 @@ const I18N = {
  how_works:'HOW IT WORKS',
  rule_1:'▸ Matrix 3×8 — each invites up to 3 refs', rule_2:'▸ 8 levels with ×3 price multiplier',
  rule_3:'▸ Level active for 365 days', rule_4:'▸ Payouts flow up the tree automatically',
- rule_5:'▸ All on TON blockchain', rebrand_note:'<b>TON is now called Gram</b> — it is the same coin. All amounts stay the same, nothing to do.',
+ rule_5:'▸ All on TON blockchain', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
  prices:'LEVEL PRICES', admin:'ADMIN PANEL', total_users:'TOTAL USERS', contract_balance:'CONTRACT BALANCE',
  my_earnings:'MY EARNINGS', contract_addr:'CONTRACT ADDRESS', copy_addr:'COPY ADDRESS',
  nav_matrix:'MATRIX', nav_tree:'TREE', nav_top:'TOP', nav_history:'HISTORY', nav_info:'CALC', nav_admin:'ADMIN', nav_more:'MORE', write_tg:'Message on Telegram', tree_you_sub:'You', tree_partner:'Partner', tree_open_slot:'Open slot', invite_tg:'Invite', tree_active:'Active', show_full_tree:'SHOW FULL TREE', hide_full_tree:'HIDE TREE', full_tree:'FULL STRUCTURE', ft_loading:'Loading structure...', ft_empty:'No partners in structure yet', ft_error:'Failed to load tree', ft_level:'Level', ft_people:'ppl', no_contact:'Referral contact is not available yet. Address copied. It will appear once the referral opens the app.', no_contact_short:'No contact yet',
@@ -1726,8 +1733,8 @@ const I18N = {
  },
  ua: {
  connect:'CONNECT', not_connected:'Не підключено', welcome:'TONFORCE • МАТРИЦЯ 3×8', hero_sub:'Сила мережі. Свобода доходу.', hero_copy:'Матрична програма на блокчейні TON з 8 рівнями та автоматичним розподілом виплат через смарт-контракт.', badge_matrix:'⚡ Матриця 3×8', badge_days:'📅 365 днів', badge_onchain:'🔗 On-chain виплати',
- participants:'УЧАСНИКІВ', my_level:'РІВЕНЬ', referrals:'РЕФЕРАЛІВ', join:'ПРИЄДНАТИСЯ', total_income:'ЗАГАЛЬНИЙ ДОХІД', active_partners_short:'АКТИВНИХ', income_short:'TON ДОХІД',
- ref_id:'ID РЕФЕРЕРА', join_btn:'АКТИВУВАТИ ЗА', my_levels:'МОЇ РІВНІ', ref_tree:'ДЕРЕВО РЕФЕРАЛІВ',
+ participants:'УЧАСНИКІВ', my_level:'РІВЕНЬ', referrals:'РЕФЕРАЛІВ', join:'ПРИЄДНАТИСЯ', total_income:'ЗАГАЛЬНИЙ ДОХІД', active_partners_short:'АКТИВНИХ', income_short:'ДОХІД · GRAM',
+ ref_id:'ID РЕФЕРЕРА', transfer_note:'До відправлення 5,2 GRAM із запасом 0,2. Комісія мережі може відрізнятися.', join_btn:'АКТИВУВАТИ ЗА', my_levels:'МОЇ РІВНІ', ref_tree:'ДЕРЕВО РЕФЕРАЛІВ',
  my_ref_link:'МОЄ РЕФЕРАЛЬНЕ ПОСИЛАННЯ', share_earn:'ПОДІЛІТЬСЯ ТА ЗАРОБЛЯЙТЕ', copy_link:'СКОПІЮВАТИ', share_link:'ПОДІЛИТИСЯ',
  top_refs:'ТОП РЕФЕРЕРІВ', lb_loading:'Завантаження...', my_history:'ІСТОРІЯ ТРАНЗАКЦІЙ',
  history_empty:'Підключіть гаманець', calc_title:'КАЛЬКУЛЯТОР ДОХОДУ',
@@ -1735,7 +1742,7 @@ const I18N = {
  how_works:'ЯК ЦЕ ПРАЦЮЄ',
  rule_1:'▸ Матриця 3×8 — кожен запрошує до 3 рефералів', rule_2:'▸ 8 рівнів з множенням ціни ×3',
  rule_3:'▸ Рівень активний 365 днів', rule_4:'▸ Виплати йдуть вгору автоматично',
- rule_5:'▸ Все на TON блокчейні', rebrand_note:'<b>TON тепер називається Gram</b> — це та сама монета. Усі суми однакові, нічого робити не потрібно.',
+ rule_5:'▸ Все на TON блокчейні', rebrand_note:'<b>Gram (GRAM)</b> · TON Connect',
  prices:'ЦІНИ РІВНІВ', admin:'АДМІН ПАНЕЛЬ', total_users:'ВСЬОГО УЧАСНИКІВ', contract_balance:'БАЛАНС КОНТРАКТУ',
  my_earnings:'МІЙ ЗАРОБІТОК', contract_addr:'АДРЕСА КОНТРАКТУ', copy_addr:'СКОПІЮВАТИ',
  nav_matrix:'МАТРИЦЯ', nav_tree:'ДЕРЕВО', nav_top:'ТОП', nav_history:'ІСТОРІЯ', nav_info:'КАЛЬК', nav_admin:'АДМІН', nav_more:'ЩЕ', write_tg:'Написати в Telegram', tree_you_sub:'Ви', tree_partner:'Партнер', tree_open_slot:'Вільно', invite_tg:'Запросити', tree_active:'Активний', show_full_tree:'ПОКАЗАТИ ВСЕ ДЕРЕВО', hide_full_tree:'СХОВАТИ ДЕРЕВО', full_tree:'УСЯ СТРУКТУРА', ft_loading:'Завантаження структури...', ft_empty:'Поки немає партнерів у структурі', ft_error:'Не вдалося завантажити дерево', ft_level:'Рівень', ft_people:'осіб', no_contact:'Контакт реферала поки невідомий. Адресу скопійовано. Він з’явиться після того, як реферал зайде в додаток.', no_contact_short:'Контакт невідомий',
@@ -1777,12 +1784,28 @@ let tg = window.Telegram?.WebApp;
 let walletAddress = null;
 let userState = { registered: false, id: 0, referrerID: 0, referralCount: 0, levels: Array(8).fill(0) };
 let totalUsers = 1;
-if (tg) {
- tg.ready(); tg.expand();
- tg.setHeaderColor('#07101f');
- tg.setBackgroundColor('#07101f');
+function walletError() {
+  showToast(({ru:'Проверьте сеть и повторите подключение кошелька', ua:'Перевірте мережу й повторіть підключення гаманця'})[currentLang] || 'Check your connection and retry the wallet', 'error');
 }
-const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({ manifestUrl: 'https://tonforce.app/tonconnect-manifest.json?v=2' });
+try {
+  tg?.ready();
+  tg?.expand();
+  tg?.setHeaderColor('#07101f');
+  tg?.setBackgroundColor('#07101f');
+} catch { /* Older Telegram clients may lack theme methods. */ }
+
+let tonConnectUI;
+let connecting = false;
+try {
+  tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+    manifestUrl: 'https://tonforce.app/tonconnect-manifest.json',
+    actionsConfiguration: {
+      returnStrategy: 'back',
+      ...(tg?.initData ? { twaReturnUrl: 'https://t.me/' + BOT_USERNAME + '?startapp' } : {})
+    }
+  });
+  tonConnectUI.connectionRestored.catch(walletError);
+} catch { walletError(); }
 // Обновляет статус-индикатор подключения в шапке
 function setConnStatus(online, label) {
  const el = document.getElementById('connStatus');
@@ -1813,9 +1836,10 @@ function closeMoreMenu() {
  backdrop.classList.remove('open');
  if (btn) btn.classList.remove('active');
 }
-tonConnectUI.onStatusChange(wallet => {
+tonConnectUI?.onStatusChange(wallet => {
  if (wallet) {
  walletAddress = wallet.account.address;
+ document.getElementById('regBtn').disabled = true;
 
  // КРИТИЧНО: сбрасываем userState от предыдущего кошелька — иначе UI покажет
  // данные старого юзера (или owner-а) пока loadUserData асинхронно не отработает
@@ -1832,7 +1856,7 @@ tonConnectUI.onStatusChange(wallet => {
  // Статус-индикатор вверху справа → онлайн + короткий адрес
  setConnStatus(true, shortAddr);
  // Под лого — имя из Telegram (если есть) или адрес
- document.getElementById('userInfo').innerHTML = '⚡ ' + myName;
+ document.getElementById('userInfo').textContent = '⚡ ' + myName;
  showToast(t('wallet_connected'), 'success');
  if (walletAddress.toLowerCase() === OWNER_WALLET_RAW.toLowerCase()) {
    document.getElementById('navAdmin').classList.remove('hidden');
@@ -1859,15 +1883,36 @@ tonConnectUI.onStatusChange(wallet => {
  showPage('matrix');
  renderDashboard(); renderTree();
  }
-});
-async function connectWallet() { if (walletAddress) { await tonConnectUI.disconnect(); return; } await tonConnectUI.openModal(); }
+}, walletError);
+async function connectWallet() {
+  if (!tonConnectUI) return walletError();
+  if (connecting) return;
+  connecting = true;
+  try {
+    if (tonConnectUI.connected) await tonConnectUI.disconnect();
+    else await tonConnectUI.openModal();
+  } catch { walletError(); }
+  finally { connecting = false; }
+}
+
+// Space anonymous reads without embedding a provider key in the browser.
+let nextRead = 0;
+async function publicRead(url, options) {
+  const now = Date.now();
+  const slot = Math.max(now, nextRead);
+  nextRead = slot + 1100;
+  if (slot > now) await new Promise(resolve => setTimeout(resolve, slot - now));
+  return fetch(url, options);
+}
 async function addrToSliceBoc(addr) { const a = new TonWeb.utils.Address(addr); const cell = new TonWeb.boc.Cell(); cell.bits.writeAddress(a); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
-async function callGet(method, stack) { try { const res = await fetch('https://toncenter.com/api/v2/runGetMethod', { method:'POST', headers:{'Content-Type':'application/json','X-API-Key':TONCENTER_KEY}, body: JSON.stringify({address: CONTRACT_ADDRESS, method, stack}) }); if (!res.ok) return null; return await res.json(); } catch(e) { return null; } }
+async function callGet(method, stack) { try { const res = await publicRead('https://toncenter.com/api/v2/runGetMethod', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({address: CONTRACT_ADDRESS, method, stack}) }); if (!res.ok) return null; return await res.json(); } catch(e) { return null; } }
 async function getMethodWithAddress(method, addr, extraStack = []) { const sliceB64 = await addrToSliceBoc(addr); const stack = [["tvm.Slice", sliceB64], ...extraStack]; return await callGet(method, stack); }
 function parseStackNum(res, idx = 0) { if (!res?.ok || !res.result?.stack?.[idx]) return 0; const item = res.result.stack[idx]; const val = item[1]; if (typeof val === 'string') { const s = val.startsWith('-') ? val.slice(1) : val; const isHex = s.startsWith('0x'); let num = parseInt(isHex ? s : val, isHex ? 16 : 10); if (val.startsWith('-')) num = -num; return num || 0; } return parseInt(val) || 0; }
 async function loadUserData() {
  if (!walletAddress) return;
+ const account = walletAddress;
  const totalRes = await callGet('getTotalUsers', []);
+ if (account !== walletAddress) return;
  totalUsers = parseStackNum(totalRes) || 1;
  const statUsersEl = document.getElementById('statUsers'); if (statUsersEl) statUsersEl.textContent = totalUsers.toLocaleString();
  const adminUsersEl = document.getElementById('adminUsers'); if (adminUsersEl) adminUsersEl.textContent = totalUsers.toLocaleString();
@@ -1876,14 +1921,20 @@ async function loadUserData() {
  else {
  try {
  const existsRes = await getMethodWithAddress('isUserExists', walletAddress);
+ if (!existsRes?.ok || !existsRes.result?.stack?.length || existsRes.result.exit_code !== 0) throw Error();
  isRegistered = parseStackNum(existsRes) !== 0;
  if (isRegistered) {
  userID = parseStackNum(await getMethodWithAddress('getUserID', walletAddress));
  refCount = parseStackNum(await getMethodWithAddress('getUserReferralCount', walletAddress));
  for (let lvl = 1; lvl <= 8; lvl++) levels[lvl - 1] = parseStackNum(await getMethodWithAddress('getLevelExpiredFor', walletAddress, [["num", String(lvl)]]));
  }
- } catch(e) {}
+ } catch {
+   if (account === walletAddress) showToast(({ru:'Не удалось проверить регистрацию. Переподключите кошелёк.',ua:'Не вдалося перевірити реєстрацію. Повторіть підключення.'})[currentLang] || 'Registration check failed. Reconnect to retry.', 'error');
+   return;
  }
+ }
+ if (account !== walletAddress) return;
+ document.getElementById('regBtn').disabled = false;
  userState.registered = isRegistered; userState.id = userID; userState.referralCount = refCount; userState.levels = levels;
  const activeLvl = levels.filter(e => e > Date.now() / 1000).length;
  const income = estimateIncome(refCount, activeLvl, isRegistered);
@@ -1914,7 +1965,7 @@ function formatTon(v) {
 async function loadHistory() {
  if (!walletAddress) { document.getElementById('historyList').innerHTML = `<div class="empty-state"><div class="empty-state-icon">📜</div><div>${t('history_empty')}</div></div>`; return; }
  try {
- const res = await fetch(`https://toncenter.com/api/v2/getTransactions?address=${encodeURIComponent(walletAddress)}&limit=20&api_key=${TONCENTER_KEY}`);
+ const res = await publicRead(`https://toncenter.com/api/v2/getTransactions?address=${encodeURIComponent(walletAddress)}&limit=20`);
  const data = await res.json();
  if (!data.ok || !data.result?.length) { document.getElementById('historyList').innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div>—</div></div>`; return; }
  document.getElementById('historyList').innerHTML = data.result.slice(0, 20).map(tx => {
@@ -2506,24 +2557,24 @@ function shareRefLink() {
   const descriptions = {
     ru: `🚀 TonForce — матричная программа на блокчейне TON
 
-💎 8 уровней: от 5 до 10935 TON
-🤝 Матрица 3×3 — выплаты автоматически в TON
+💎 8 уровней: от 5 до 10935 GRAM
+🤝 Матрица 3×8 — выплаты автоматически в GRAM
 ⏰ 365 дней активность пакета
 🔗 On-chain — никаких посредников
 
 Присоединяйся:`,
     en: `🚀 TonForce — matrix program on TON blockchain
 
-💎 8 levels: from 5 to 10,935 TON
-🤝 3×3 matrix — automatic payouts in TON
+💎 8 levels: from 5 to 10,935 GRAM
+🤝 3×8 matrix — automatic payouts in GRAM
 ⏰ 365 days package activity
 🔗 On-chain — no middlemen
 
 Join now:`,
     ua: `🚀 TonForce — матрична програма на блокчейні TON
 
-💎 8 рівнів: від 5 до 10 935 TON
-🤝 Матриця 3×3 — виплати автоматично в TON
+💎 8 рівнів: від 5 до 10 935 GRAM
+🤝 Матриця 3×8 — виплати автоматично в GRAM
 ⏰ 365 днів активності пакета
 🔗 On-chain — жодних посередників
 
@@ -2590,7 +2641,7 @@ function renderPriceTable() {
   el.innerHTML = LEVELS.map((lvl) => `<div class="info-line"><span class="lbl">L${lvl.level} · ${getLevelName(lvl)}</span><span class="val">${lvl.price} ${CUR_MINI}</span></div>`).join('');
 }
 function calculateIncome() { const refs = parseInt(document.getElementById('calcRefs').value) || 0; const lvls = parseInt(document.getElementById('calcLevels').value) || 0; let total = 0; for (let i = 1; i <= Math.min(lvls, 8); i++) total += LEVELS[i - 1].price * refs; document.getElementById('calcResult').textContent = total.toFixed(2) + ' ' + CUR; }
-async function register() { if (!walletAddress) { showToast(t('need_wallet'), 'error'); return; } const refID = parseInt(document.getElementById('refInput').value) || 1; const btn = document.getElementById('regBtn'); btn.disabled = true; const oldText = btn.innerHTML; btn.innerHTML = '⏳ ...'; try { const cell = await buildCell(0xc670f579, refID); const regAmount = LEVELS[0].price + 0.2; await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{address: CONTRACT_ADDRESS, amount: String(Math.floor(regAmount * 1e9)), payload: cell}] }); showToast(t('tx_sent'), 'success'); saveMyTelegramData(); if (tg?.sendData && refID > 1) { try { const payload = JSON.stringify({ action: 'registered', wallet: walletAddress, referrerID: refID, telegram: tg.initDataUnsafe?.user || null, ts: Date.now() }); setTimeout(() => { try { tg.sendData(payload); } catch(e) {} }, 30000); } catch(e) {} } setTimeout(() => loadUserData(), 8000); setTimeout(() => loadUserData(), 16000); setTimeout(() => loadUserData(), 25000); } catch(e) { showToast(t('tx_error'), 'error'); } btn.disabled = false; btn.innerHTML = oldText; }
+async function register() { if (!walletAddress) { showToast(t('need_wallet'), 'error'); return; } const refID = parseInt(document.getElementById('refInput').value) || 1; const btn = document.getElementById('regBtn'); btn.disabled = true; const oldText = btn.innerHTML; btn.innerHTML = '⏳ ...'; try { const cell = await buildCell(0xc670f579, refID); const regAmount = LEVELS[0].price + 0.2; await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{address: CONTRACT_ADDRESS, amount: String(Math.floor(regAmount * 1e9)), payload: cell}] }); showToast(t('tx_sent'), 'success'); saveMyTelegramData(); setTimeout(() => loadUserData(), 8000); setTimeout(() => loadUserData(), 16000); setTimeout(() => loadUserData(), 25000); } catch(e) { showToast(t('tx_error'), 'error'); } btn.disabled = false; btn.innerHTML = oldText; }
 async function buyLevel(level) { if (!walletAddress) { showToast(t('need_wallet'), 'error'); return; } const price = LEVELS[level - 1].price; try { const cell = await buildCellLevel(0x03398cc8, level); await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{address: CONTRACT_ADDRESS, amount: String(Math.floor((price + 0.2) * 1e9)), payload: cell}] }); showToast(t('tx_sent'), 'success'); setTimeout(() => loadUserData(), 8000); setTimeout(() => loadUserData(), 16000); setTimeout(() => loadUserData(), 25000); } catch(e) { showToast(t('tx_error'), 'error'); } }
 async function buildCell(op, referrerID) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(referrerID, 32); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
 async function buildCellLevel(op, level) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(level, 8); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
@@ -2643,28 +2694,22 @@ function saveMyTelegramData() {
   // Локально (для оффлайна)
   rememberUserName(walletAddress, user);
   // На бэкенд (чтобы был виден всем юзерам, не только в этом браузере)
-  registerWithBackend(walletAddress, user);
+  if (tg.initData) void registerWithBackend(walletAddress, tg.initData);
 }
 
-// Отправляет данные на бот: связка wallet ↔ telegram username ↔ фото
-async function registerWithBackend(wallet, tgUser) {
-  if (!BOT_API_URL || !wallet || !tgUser) return;
+// This sync is optional and does not prove control of the address.
+async function registerWithBackend(wallet, initData) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
-    await fetch(BOT_API_URL.replace(/\/$/, '') + '/api/register-user', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        wallet: wallet,
-        tg_id: tgUser.id,
-        username: tgUser.username || null,
-        first_name: tgUser.first_name || null,
-        last_name: tgUser.last_name || null,
-        photo_url: tgUser.photo_url || null,
-      })
+    const response = await fetch(BOT_API_URL + '/api/register-user', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ wallet, initData }), signal: controller.signal, redirect: 'error'
     });
-  } catch(e) {
-    // Тихо игнорируем — бэкенд опционален, локальная копия работает в любом случае
-  }
+    if (!response.ok || (await response.json()).ok !== true) throw Error();
+  } catch {
+    if (wallet === walletAddress) showToast(({ru:'Профиль Telegram не синхронизирован',ua:'Профіль Telegram не синхронізовано'})[currentLang] || 'Telegram profile was not synced');
+  } finally { clearTimeout(timeout); }
 }
 async function syncNamesFromBackend() { if (!BOT_API_URL) return; try { const res = await fetch(BOT_API_URL.replace(/\/$/, '') + '/api/names', { method: 'GET' }); if (!res.ok) return; const remote = await res.json(); const local = loadNamesRegistry(); for (const [wallet, data] of Object.entries(remote)) { const existing = local[wallet]; if (!existing || (data.saved_at || 0) > (existing.saved_at || 0)) local[wallet] = { username: data.username || existing?.username || null, first_name: data.first_name || existing?.first_name || null, tg_id: data.tg_id || existing?.tg_id || null, photo_url: data.photo_url || existing?.photo_url || null, saved_at: data.saved_at || Date.now() }; } saveNamesRegistry(local); if (walletAddress) renderTree(); const lbPage = document.getElementById('pageLeaderboard'); if (lbPage && !lbPage.classList.contains('hidden')) renderLeaderboard(); } catch(e) {} }
 document.addEventListener('DOMContentLoaded', () => {
@@ -2675,7 +2720,7 @@ document.addEventListener('DOMContentLoaded', () => {
  if (regPriceEl) regPriceEl.textContent = LEVELS[0].price;
  const params = new URLSearchParams(window.location.search);
  // start_param из Telegram WebApp API работает для обоих форматов (?start= и ?startapp=)
- const startParam = tg?.initDataUnsafe?.start_param || params.get('startapp') || params.get('start') || '';
+ const startParam = tg?.initDataUnsafe?.start_param || params.get('tgWebAppStartParam') || new URLSearchParams(window.location.hash.slice(1)).get('tgWebAppStartParam') || params.get('startapp') || params.get('start') || '';
  if (!startParam) return;
 
  let refID = 1;
