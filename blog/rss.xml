@@ -5,8 +5,16 @@
   <link>https://tonforce.app/blog/</link>
   <description>Новости и обновления децентрализованной матричной платформы TonForce</description>
   <language>ru</language>
-  <lastBuildDate>Fri, 01 Jan 2027 14:22:54 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 15:32:59 +0000</lastBuildDate>
   <atom:link href="https://tonforce.app/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Как проверить смарт-контракт в сети TON и понять комиссию GRAM</title>
+    <link>https://tonforce.app/blog/ton-contract-check-gram-fees.html</link>
+    <guid isPermaLink="true">https://tonforce.app/blog/ton-contract-check-gram-fees.html</guid>
+    <description>Что показывает блокчейн-обозреватель, как различать цену и сетевую комиссию и что нужно знать о рисках.</description>
+    <category>Гайд</category>
+    <pubDate>Fri, 01 Jan 2027 14:37:00 +0000</pubDate>
+  </item>
   <item>
     <title>Почему блокчейн TON становится одной из самых быстрорастущих экосистем Web3</title>
     <link>https://tonforce.app/blog/%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83-%D0%B1%D0%BB%D0%BE%D0%BA%D1%87%D0%B5%D0%B9%D0%BD-ton-%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%81%D1%8F-%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9-%D0%B8%D0%B7-%D1%81%D0%B0%D0%BC%D1%8B%D1%85-%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%BE%D1%80%D0%B0%D1%81%D1%82%D1%83%D1%89%D0%B8%D1%85-%D1%8D%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC-web3.html</link>

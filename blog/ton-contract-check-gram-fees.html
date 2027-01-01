@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Как проверить смарт-контракт в сети TON и понять комиссию GRAM | TonForce</title>
+<meta name="description" content="Что показывает блокчейн-обозреватель, как различать цену и сетевую комиссию и что нужно знать о рисках." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<link rel="canonical" href="https://tonforce.app/blog/ton-contract-check-gram-fees.html" />
+<link rel="alternate" hreflang="ru" href="https://tonforce.app/blog/ton-contract-check-gram-fees.html" />
+<link rel="alternate" hreflang="en" href="https://tonforce.app/en/blog/ton-contract-check-gram-fees.html" />
+<link rel="alternate" hreflang="uk" href="https://tonforce.app/ua/blog/ton-contract-check-gram-fees.html" />
+<link rel="alternate" hreflang="x-default" href="https://tonforce.app/blog/ton-contract-check-gram-fees.html" />
+
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://tonforce.app/blog/ton-contract-check-gram-fees.html" />
+<meta property="og:title" content="Как проверить смарт-контракт в сети TON и понять комиссию GRAM" />
+<meta property="og:description" content="Что показывает блокчейн-обозреватель, как различать цену и сетевую комиссию и что нужно знать о рисках." />
+<meta property="og:image" content="https://tonforce.app/og-image.jpg" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="article:published_time" content="2027-01-01T14:37:00Z" />
+<meta property="article:section" content="Гайд" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Как проверить смарт-контракт в сети TON и понять комиссию GRAM" />
+<meta name="twitter:description" content="Что показывает блокчейн-обозреватель, как различать цену и сетевую комиссию и что нужно знать о рисках." />
+<meta name="twitter:image" content="https://tonforce.app/og-image.jpg" />
+
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/blog/blog.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "\u041a\u0430\u043a \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0441\u043c\u0430\u0440\u0442-\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u0432 \u0441\u0435\u0442\u0438 TON \u0438 \u043f\u043e\u043d\u044f\u0442\u044c \u043a\u043e\u043c\u0438\u0441\u0441\u0438\u044e GRAM",
+  "description": "\u0427\u0442\u043e \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0431\u043b\u043e\u043a\u0447\u0435\u0439\u043d-\u043e\u0431\u043e\u0437\u0440\u0435\u0432\u0430\u0442\u0435\u043b\u044c, \u043a\u0430\u043a \u0440\u0430\u0437\u043b\u0438\u0447\u0430\u0442\u044c \u0446\u0435\u043d\u0443 \u0438 \u0441\u0435\u0442\u0435\u0432\u0443\u044e \u043a\u043e\u043c\u0438\u0441\u0441\u0438\u044e \u0438 \u0447\u0442\u043e \u043d\u0443\u0436\u043d\u043e \u0437\u043d\u0430\u0442\u044c \u043e \u0440\u0438\u0441\u043a\u0430\u0445.",
+  "image": "https://tonforce.app/og-image.jpg",
+  "datePublished": "2027-01-01T14:37:00Z",
+  "dateModified": "2027-01-01T14:37:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TonForce",
+    "url": "https://tonforce.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TonForce",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tonforce.app/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tonforce.app/blog/ton-contract-check-gram-fees.html"
+  },
+  "inLanguage": "ru"
+}
+</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="TonForce">
+      <img src="/logo-white.png" alt="TonForce" width="36" height="36" />
+      <span>TONFORCE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#about">О проекте</a></li>
+      <li><a href="/#security">Безопасность</a></li>
+      <li><a href="/#levels">Уровни</a></li>
+      <li><a href="/blog/">Блог</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <a href="/blog/" class="active" aria-current="page" hreflang="ru">RU</a>
+        <a href="/en/blog/"  hreflang="en">EN</a>
+        <a href="/ua/blog/"  hreflang="uk">UA</a>
+      </div>
+      <a href="https://t.me/tonforce_bot/tonforce" class="btn" target="_blank" rel="noopener">
+        🚀 Запустить
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="post-page">
+    <div class="container">
+      <a href="/blog/" class="post-back">← Назад к блогу</a>
+
+      <div class="post-header">
+        <div class="post-meta">
+          <span class="post-tag">Гайд</span>
+          <span>📅 1 января 2027</span>
+          <span>⏱ 3 мин</span>
+        </div>
+        <h1 class="post-title">Как проверить смарт-контракт в сети TON и понять комиссию GRAM</h1>
+        <p class="post-lead">Что показывает блокчейн-обозреватель, как различать цену и сетевую комиссию и что нужно знать о рисках.</p>
+      </div>
+
+      <div class="post-cover">
+        <img src="/images/blog/ton-contract-check-gram-fees.webp" alt="Как проверить смарт-контракт в сети TON и понять комиссию GRAM" loading="lazy" />
+      </div>
+
+      <div class="post-content">
+        <p><strong>Важно:</strong> открытые данные блокчейна помогают проверить факты, но не доказывают безопасность проекта или будущую доходность.</p>
+<h2>TON и GRAM: в чём разница?</h2>
+<p>TON — название блокчейна, Gram (GRAM) — его нативная монета для переводов и сетевых комиссий.</p>
+<h2>Что показывает обозреватель блокчейна?</h2>
+<p>По адресу контракта можно увидеть состояние аккаунта, баланс, код и историю транзакций. Сравните адрес с официальным источником и проверьте сеть. Изучение истории помогает понять, что произошло с переводами, но не гарантирует будущих результатов.</p>
+<h2>Из чего складываются расходы?</h2>
+<p>Стоимость услуги или участия и комиссия сети — разные вещи. Комиссия зависит от исполнения операции, сообщений и использования ресурсов сети. В кошельке проверьте общую сумму, получателя и назначение перевода.</p>
+<h2>Что означает подключение через TON Connect?</h2>
+<p>TON Connect связывает приложение с кошельком без передачи приложению приватных ключей. Подключение само по себе не переводит средства. Запрос на транзакцию требует отдельного подтверждения в кошельке. Никому не передавайте секретную фразу.</p>
+<h2>Что важно знать о TonForce?</h2>
+<p>На <a href="/#security">странице проверки контракта</a> опубликован адрес для самостоятельной проверки. Участие оплачивается в GRAM, выплаты зависят от платежей других участников. Возможна потеря всей внесённой суммы. Открытый код и внутренний технический обзор не гарантируют безопасность или доход.</p>
+<h2>Источники</h2>
+<ul>
+<li><a href="https://docs.ton.org/onboarding/explorers">Обозреватели TON</a></li>
+<li><a href="https://docs.ton.org/foundations/fees">Сетевые комиссии</a></li>
+<li><a href="https://docs.ton.org/applications/ton-connect/overview">TON Connect</a></li>
+<li><a href="https://ton.org/media">Официальное наименование Gram</a></li>
+</ul>
+      </div>
+
+      <div class="post-share">
+        <div class="post-share-label">Поделиться статьёй</div>
+        <div class="post-share-buttons">
+          <a href="https://t.me/share/url?url=https%3A//tonforce.app/blog/ton-contract-check-gram-fees.html&text=%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%BC%D0%B0%D1%80%D1%82-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20%D0%B2%20%D1%81%D0%B5%D1%82%D0%B8%20TON%20%D0%B8%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8E%20GRAM" target="_blank" rel="noopener" class="share-btn share-tg">Telegram</a>
+          <a href="https://twitter.com/intent/tweet?url=https%3A//tonforce.app/blog/ton-contract-check-gram-fees.html&text=%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%BC%D0%B0%D1%80%D1%82-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20%D0%B2%20%D1%81%D0%B5%D1%82%D0%B8%20TON%20%D0%B8%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8E%20GRAM" target="_blank" rel="noopener" class="share-btn share-tw">Twitter / X</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//tonforce.app/blog/ton-contract-check-gram-fees.html" target="_blank" rel="noopener" class="share-btn share-fb">Facebook</a>
+          <a href="https://vk.com/share.php?url=https%3A//tonforce.app/blog/ton-contract-check-gram-fees.html&title=%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%BC%D0%B0%D1%80%D1%82-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20%D0%B2%20%D1%81%D0%B5%D1%82%D0%B8%20TON%20%D0%B8%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8E%20GRAM" target="_blank" rel="noopener" class="share-btn share-vk">VK</a>
+          <a href="https://api.whatsapp.com/send?text=%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%BC%D0%B0%D1%80%D1%82-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D0%BA%D1%82%20%D0%B2%20%D1%81%D0%B5%D1%82%D0%B8%20TON%20%D0%B8%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%B8%D1%81%D1%81%D0%B8%D1%8E%20GRAM%20https%3A//tonforce.app/blog/ton-contract-check-gram-fees.html" target="_blank" rel="noopener" class="share-btn share-wa">WhatsApp</a>
+          <button onclick="copyLink(this)" class="share-btn share-copy" data-url="https://tonforce.app/blog/ton-contract-check-gram-fees.html" data-copied="✓ Скопировано" data-original="🔗 Скопировать ссылку">🔗 Скопировать ссылку</button>
+        </div>
+      </div>
+
+      <div class="post-comments">
+        <div class="post-comments-title">💬 Комментарии</div>
+        <div id="disqus_thread"></div>
+        <script>
+          var disqus_config = function () {
+            this.page.url = "https://tonforce.app/blog/ton-contract-check-gram-fees.html";
+            this.page.identifier = "ton-contract-check-gram-fees-ru";
+          };
+          (function() {
+            var d = document, s = d.createElement('script');
+            s.src = 'https://tonforce.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+          })();
+        </script>
+        <noscript>Please enable JavaScript to view comments powered by Disqus.</noscript>
+      </div>
+    </div>
+  </article>
+
+  <section class="related-posts">
+    <div class="container">
+      <h2><span class="gradient">Похожие статьи</span></h2>
+      <div class="posts-grid">
+        <a href="%D0%BF%D0%BE%D1%87%D0%B5%D0%BC%D1%83-%D0%B1%D0%BB%D0%BE%D0%BA%D1%87%D0%B5%D0%B9%D0%BD-ton-%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%81%D1%8F-%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9-%D0%B8%D0%B7-%D1%81%D0%B0%D0%BC%D1%8B%D1%85-%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%BE%D1%80%D0%B0%D1%81%D1%82%D1%83%D1%89%D0%B8%D1%85-%D1%8D%D0%BA%D0%BE%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC-web3.html" class="post-card">
+          <div class="post-card-image"><img src="/images/blog/chatgpt-image-28-трав.-2026-р.-23_55_49.png" alt="Почему блокчейн TON становится одной из самых быстрорастущих экосистем Web3" loading="lazy" /></div>
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              <span class="post-card-tag">Истории успеха</span>
+              <span>2026-05-28</span>
+            </div>
+            <h3 class="post-card-title">Почему блокчейн TON становится одной из самых быстрорастущих экосистем Web3</h3>
+            <div class="post-card-readmore">Читать дальше</div>
+          </div>
+        </a>
+        <a href="%F0%9F%9A%80-%D1%80%D0%B5%D1%84%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D1%81-ton-force-%F0%9F%9A%80.html" class="post-card">
+          <div class="post-card-image"><img src="/images/blog/chatgpt-image-28-трав.-2026-р.-23_40_03.png" alt="🚀 РЕФЕРАЛЬНЫЙ КОНКУРС TON FORCE 🚀" loading="lazy" /></div>
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              <span class="post-card-tag">Анонс</span>
+              <span>2026-05-28</span>
+            </div>
+            <h3 class="post-card-title">🚀 РЕФЕРАЛЬНЫЙ КОНКУРС TON FORCE 🚀</h3>
+            <div class="post-card-readmore">Читать дальше</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-links">
+      <a href="/">TonForce</a>
+      <a href="/blog/">Блог</a>
+      <a href="/#about">О проекте</a>
+      <a href="/#security">Безопасность</a>
+      <a href="https://t.me/tonforce_bot" target="_blank" rel="noopener">Telegram Bot</a>
+      <a href="https://t.me/chat_tonforce" target="_blank" rel="noopener">Telegram Chat</a>
+      <a href="https://github.com/spsonlys/tonforce" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© 2026 TonForce. Decentralized Matrix on TON Blockchain.</div>
+  </div>
+</footer>
+
+<script>
+function copyLink(btn) {
+  var url = btn.getAttribute('data-url');
+  var copiedText = btn.getAttribute('data-copied');
+  var originalText = btn.getAttribute('data-original');
+  navigator.clipboard.writeText(url).then(function() {
+    btn.classList.add('copied');
+    btn.textContent = copiedText;
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.textContent = originalText;
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

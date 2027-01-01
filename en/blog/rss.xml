@@ -5,8 +5,16 @@
   <link>https://tonforce.app/en/blog/</link>
   <description>News and updates from the TonForce decentralized matrix platform</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 14:22:54 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 15:32:59 +0000</lastBuildDate>
   <atom:link href="https://tonforce.app/en/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>How to check a TON smart contract and understand GRAM fees</title>
+    <link>https://tonforce.app/en/blog/ton-contract-check-gram-fees.html</link>
+    <guid isPermaLink="true">https://tonforce.app/en/blog/ton-contract-check-gram-fees.html</guid>
+    <description>What an explorer shows, how to distinguish costs from network fees, and what public data cannot prove.</description>
+    <category>Guide</category>
+    <pubDate>Fri, 01 Jan 2027 14:37:00 +0000</pubDate>
+  </item>
   <item>
     <title>TonForce v4 launched on TON Mainnet</title>
     <link>https://tonforce.app/en/blog/launch-tonforce-v4.html</link>

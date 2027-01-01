@@ -5,8 +5,16 @@
   <link>https://tonforce.app/ua/blog/</link>
   <description>Новини та оновлення децентралізованої матричної платформи TonForce</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 01 Jan 2027 14:22:54 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 15:32:59 +0000</lastBuildDate>
   <atom:link href="https://tonforce.app/ua/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Як перевірити смартконтракт у мережі TON та зрозуміти комісію GRAM</title>
+    <link>https://tonforce.app/ua/blog/ton-contract-check-gram-fees.html</link>
+    <guid isPermaLink="true">https://tonforce.app/ua/blog/ton-contract-check-gram-fees.html</guid>
+    <description>Що показує оглядач блокчейну, як відрізнити вартість від мережевої комісії та які ризики слід врахувати.</description>
+    <category>Гайд</category>
+    <pubDate>Fri, 01 Jan 2027 14:37:00 +0000</pubDate>
+  </item>
   <item>
     <title>Чому Telegram Mini Apps стають новим трендом у Web3</title>
     <link>https://tonforce.app/ua/blog/%D1%87%D0%BE%D0%BC%D1%83-telegram-mini-apps-%D1%81%D1%82%D0%B0%D1%8E%D1%82%D1%8C-%D0%BD%D0%BE%D0%B2%D0%B8%D0%BC-%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%BC-%D1%83-web3.html</link>
