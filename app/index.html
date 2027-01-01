@@ -854,7 +854,14 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
   bottom:calc(8px + env(safe-area-inset-bottom)); left:6px; right:6px; margin:auto;
   padding:5px 3px; border-radius:17px; width:auto; max-width:580px; gap:0;
 }
-.bottom-nav .nav-item { min-height:56px; justify-content:center; color:var(--muted); font-size:clamp(10px,2.8vw,12px); padding:6px 0; }
+.start-intro { color:var(--muted); font-size:15px; line-height:1.55; margin:0 2px 16px; }
+.start-step { display:grid; grid-template-columns:38px minmax(0,1fr); gap:12px; align-items:start; padding:15px; }
+.start-index { color:var(--cyan); font:700 14px/1.6 ui-monospace,Consolas,monospace; }
+.start-step h2 { font-size:16px; line-height:1.35; margin:0 0 5px; }
+.start-step p { color:#c7d5e5; font-size:14px; line-height:1.5; }
+.start-step .start-note { margin-top:8px; color:#f0c889; }
+.start-actions { display:grid; gap:9px; margin:16px 0 10px; }
+.bottom-nav .nav-item { min-height:56px; justify-content:center; color:var(--muted); font-size:clamp(9px,2.5vw,11px); padding:6px 0; }
 .nav-item.active { background:#1a3956; color:var(--cyan); }
 .bottom-nav .nav-item .nav-label { white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
 .toast, .toast.success, .toast.error { background:#233850; color:white; white-space:normal; font-size:14px; max-width:92vw; width:max-content; border-radius:14px; box-shadow:none; pointer-events:none; bottom:calc(90px + env(safe-area-inset-bottom)); }
@@ -896,7 +903,16 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
    <button id="retrySync" class="quiet" onclick="saveMyTelegramData()" data-i18n="retry" hidden></button>
   </div>
  </section>
- <div id="pageMatrix" class="page">
+ <div id="pageStart" class="page hidden">
+ <div class="section-title"><span data-i18n="start_title"></span></div>
+ <p class="start-intro" data-i18n="start_intro"></p>
+ <article class="card start-step"><div class="start-index">01</div><div><h2 data-i18n="step_wallet"></h2><p data-i18n="step_wallet_text"></p></div></article>
+ <article class="card start-step"><div class="start-index">02</div><div><h2 data-i18n="step_connect"></h2><p data-i18n="step_connect_text"></p></div></article>
+ <article class="card start-step"><div class="start-index">03</div><div><h2 data-i18n="step_funds"></h2><p data-i18n="step_funds_text"></p><p class="start-note" data-i18n="start_no_provider"></p></div></article>
+ <article class="card start-step"><div class="start-index">04</div><div><h2 data-i18n="step_matrix"></h2><p data-i18n="step_matrix_text"></p></div></article>
+ <div class="start-actions"><button class="button" onclick="connectWallet()" data-i18n="start_connect"></button><button class="button secondary" onclick="showPage('matrix')" data-i18n="start_matrix"></button></div>
+</div>
+<div id="pageMatrix" class="page">
   <div class="hero" id="heroBlock">
    <div class="orbit" aria-hidden="true">
     <svg viewBox="0 0 280 224" fill="none" stroke="#22608b">
@@ -1119,6 +1135,10 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/><path d="M9.5 20v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5"/></svg></span>
  <span class="nav-label" data-i18n="nav_matrix">МАТРИЦА</span>
  </button>
+ <button class="nav-item" data-page="start" onclick="showPage('start')" aria-label="Start in TON">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>
+  <span class="nav-label" data-i18n="nav_start">Старт</span>
+ </button>
  <button class="nav-item" data-page="tree" onclick="showPage('tree')">
  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v3.2M12 10.6 5.8 15.8M12 10.6l6.2 5.2"/></svg></span>
  <span class="nav-label" data-i18n="nav_tree">ДЕРЕВО</span>
@@ -1279,7 +1299,21 @@ const I18N = {
     "included": "В сумму входит запас 0,2 GRAM.",
     "fee": "Комиссия сети может отличаться.",
     "network": "Сеть TON",
-    "how_link": "Как это работает"
+    "how_link": "Как это работает",
+    "nav_start": "Старт",
+    "start_title": "Первый шаг в TON",
+    "start_intro": "Короткий маршрут: подготовить кошелёк, разобраться с комиссией и понять условия матрицы.",
+    "step_wallet": "1. Подготовьте кошелёк",
+    "step_wallet_text": "Используйте совместимый с TON кошелёк, к которому у вас есть доступ. Никому не передавайте секретную фразу.",
+    "step_connect": "2. Подключите кошелёк",
+    "step_connect_text": "Подключение показывает адрес в приложении. Оно само по себе не отправляет платёж.",
+    "step_funds": "3. Подготовьте средства",
+    "step_funds_text": "Покупка TON пока не встроена. Пополните кошелёк через выбранный вами сервис и учитывайте возможную сетевую комиссию.",
+    "step_matrix": "4. Ознакомьтесь с матрицей",
+    "step_matrix_text": "Первый уровень стоит 5 GRAM. Приложение отправляет 5,2 GRAM, включая запас 0,2 GRAM. Сетевая комиссия может отличаться. Участие добровольное, выплаты не гарантированы.",
+    "start_connect": "Подключить кошелёк",
+    "start_matrix": "Посмотреть матрицу",
+    "start_no_provider": "Покупка внутри TonForce пока недоступна."
   },
   "en": {
     "connect": "Connect wallet",
@@ -1393,7 +1427,21 @@ const I18N = {
     "included": "Includes a 0.2 GRAM reserve.",
     "fee": "Network fees may vary.",
     "network": "TON network",
-    "how_link": "How it works"
+    "how_link": "How it works",
+    "nav_start": "Start",
+    "start_title": "Your first steps on TON",
+    "start_intro": "A short path to prepare a wallet, understand network fees, and review the matrix terms.",
+    "step_wallet": "1. Prepare a wallet",
+    "step_wallet_text": "Use a TON-compatible wallet you control. Never share your recovery phrase.",
+    "step_connect": "2. Connect your wallet",
+    "step_connect_text": "Connecting displays your address in the app. It does not send a payment by itself.",
+    "step_funds": "3. Prepare funds",
+    "step_funds_text": "TON purchases are not built in yet. Fund your wallet through a service you choose and account for possible network fees.",
+    "step_matrix": "4. Review the matrix",
+    "step_matrix_text": "Level one costs 5 GRAM. The app sends 5.2 GRAM, including a 0.2 GRAM reserve. Network fees may vary. Participation is optional and payouts are not guaranteed.",
+    "start_connect": "Connect wallet",
+    "start_matrix": "View matrix",
+    "start_no_provider": "Buying inside TonForce is not available yet."
   },
   "ua": {
     "connect": "Підключити гаманець",
@@ -1507,7 +1555,21 @@ const I18N = {
     "included": "Сума містить запас 0,2 GRAM.",
     "fee": "Комісія мережі може відрізнятися.",
     "network": "Мережа TON",
-    "how_link": "Як це працює"
+    "how_link": "Як це працює",
+    "nav_start": "Старт",
+    "start_title": "Перший крок у TON",
+    "start_intro": "Короткий маршрут: підготувати гаманець, зрозуміти комісію та умови матриці.",
+    "step_wallet": "1. Підготуйте гаманець",
+    "step_wallet_text": "Використовуйте сумісний із TON гаманець, до якого маєте доступ. Не передавайте нікому секретну фразу.",
+    "step_connect": "2. Підключіть гаманець",
+    "step_connect_text": "Підключення показує адресу в застосунку. Саме по собі воно не надсилає платіж.",
+    "step_funds": "3. Підготуйте кошти",
+    "step_funds_text": "Купівля TON поки не вбудована. Поповніть гаманець через обраний сервіс і враховуйте можливу комісію мережі.",
+    "step_matrix": "4. Ознайомтеся з матрицею",
+    "step_matrix_text": "Перший рівень коштує 5 GRAM. Застосунок надсилає 5,2 GRAM, включно із запасом 0,2 GRAM. Комісія мережі може відрізнятися. Участь добровільна, виплати не гарантовані.",
+    "start_connect": "Підключити гаманець",
+    "start_matrix": "Переглянути матрицю",
+    "start_no_provider": "Купівля в TonForce поки недоступна."
   }
 };
 
