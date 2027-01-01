@@ -65,7 +65,7 @@ body.welcome { background:radial-gradient(ellipse at 50% 25%,#0b2a46,transparent
 .orbit svg { height:100%; width:100%; position:absolute; }
 .orbit .brand-mark { width:clamp(96px,19.5vh,158px); }
 .hero h1 { font-size:43px; letter-spacing:-1.7px; line-height:1.2; margin:0 0 7px; }
-body:not(.welcome) .hero :is(.orbit,h1) { display:none; }
+body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
 .hero p { color:#afc4dc; }
 .costs { margin:14px 0; padding:18px 14px 15px; border:1px solid #25435e; border-radius:21px; background:linear-gradient(125deg,#12283e,#0c192a); }
 .welcome .costs { margin:26px 0 18px; }
@@ -75,6 +75,9 @@ body:not(.welcome) .hero :is(.orbit,h1) { display:none; }
 .facts b { display:block; font-size:24px; letter-spacing:-.6px; color:white; margin-top:4px; }
 .facts small { font-size:15px; color:#82ceff; letter-spacing:.1px; }
 .costs p { border-top:1px solid #294258; padding-top:13px; font-size:13px; margin-top:15px; }
+#activation { margin-top:12px; }
+#activation details { font-size:14px; color:var(--muted); text-align:center; }
+#activation summary { cursor:pointer; color:var(--cyan); padding:12px 0; min-height:44px; }
 .hero aside { font-size:14px; color:#bed0e3; line-height:1.5; text-wrap:pretty; }
 .welcome #joinCard { padding:7px 0 0; }
 .welcome #connectPrompt .button { color:#031727; background:#46bcff; min-height:57px; font-size:17px; border-radius:16px; }
@@ -906,7 +909,7 @@ body:not(.welcome) .hero :is(.orbit,h1) { display:none; }
    <p data-i18n="welcome"></p>
    <div class="costs">
     <div class="facts">
-     <div><span data-i18n="first_level"></span><b>5 <small>GRAM</small></b></div>
+     <div><span data-i18n="first_level"></span><b><span id="regBtnPrice">5</span> <small>GRAM</small></b></div>
      <div><span data-i18n="sending"></span><b><span data-i18n="start_total"></span> <small>GRAM</small></b></div>
     </div>
     <p><span data-i18n="included"></span><br><span data-i18n="fee"></span></p>
@@ -954,8 +957,12 @@ body:not(.welcome) .hero :is(.orbit,h1) { display:none; }
   </div>
   <div id="activation" hidden>
    <button class="button" id="regBtn" onclick="register()">
-    <span data-i18n="join_btn"></span> <span id="regBtnPrice">5</span> <span class="cur-suffix">GRAM</span>
+    <span data-i18n="join_btn"></span>
    </button>
+   <details>
+    <summary data-i18n="payout_info"></summary>
+    <p data-i18n="hero_copy"></p>
+   </details>
 
   </div>
  </div>
@@ -1173,7 +1180,8 @@ const I18N = {
     "active_partners_short": "Рефералы",
     "income_short": "Оценка",
     "ref_id": "ID РЕФЕРЕРА",
-    "join_btn": "Активировать за",
+    "join_btn": "Активировать уровень",
+    "payout_info": "Условия выплат и риски",
     "my_levels": "Мои уровни",
     "ref_tree": "ДЕРЕВО РЕФЕРАЛОВ",
     "my_ref_link": "МОЯ РЕФЕРАЛЬНАЯ ССЫЛКА",
@@ -1286,7 +1294,8 @@ const I18N = {
     "active_partners_short": "Referrals",
     "income_short": "Estimate",
     "ref_id": "REFERRER ID",
-    "join_btn": "Activate for",
+    "join_btn": "Activate level",
+    "payout_info": "Payout conditions and risks",
     "my_levels": "My levels",
     "ref_tree": "REFERRAL TREE",
     "my_ref_link": "MY REFERRAL LINK",
@@ -1399,7 +1408,8 @@ const I18N = {
     "active_partners_short": "Реферали",
     "income_short": "Оцінка",
     "ref_id": "ID РЕФЕРЕРА",
-    "join_btn": "Активувати за",
+    "join_btn": "Активувати рівень",
+    "payout_info": "Умови виплат і ризики",
     "my_levels": "Мої рівні",
     "ref_tree": "ДЕРЕВО РЕФЕРАЛІВ",
     "my_ref_link": "МОЄ РЕФЕРАЛЬНЕ ПОСИЛАННЯ",
@@ -2486,7 +2496,7 @@ async function syncNamesFromBackend() { if (!BOT_API_URL) return; try { const re
 document.addEventListener('DOMContentLoaded', () => {
  document.querySelectorAll('.cur-suffix').forEach(el => el.textContent = CUR_MINI);
  setLang(currentLang); renderPriceTable(); calculateIncome(); renderTree(); syncNamesFromBackend(); updateNavigationVisibility();
- // Подставляем цену уровня 1 в кнопку регистрации (динамически из LEVELS[0])
+ // Подставляем цену уровня 1 в карточку (динамически из LEVELS[0])
  const regPriceEl = document.getElementById('regBtnPrice');
  if (regPriceEl) regPriceEl.textContent = LEVELS[0].price;
  const params = new URLSearchParams(window.location.search);
