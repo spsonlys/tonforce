@@ -39,3 +39,13 @@
 @media(hover:hover) and (pointer:fine){.hero-rework .price-card:hover{transform:translateY(-2px);border-color:#476a91}.hero-rework .cta:hover{transform:translateY(-1px)}}
 .hero-rework .cta:focus-visible,.hero-rework a:focus-visible{outline:2px solid #f4f8ff;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-art::after{animation:none}.hero-rework .price-card,.hero-rework .cta{transition:none;transform:none}}
+
+/* Direct, neutral navigation to the project chat. No automatic Telegram open. */
+@keyframes tonforce-chat-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.project-chat-tab{position:fixed;z-index:12;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 16px;border-radius:13px 13px 4px 13px;color:#eaf7ff;background:#152b44;border:1px solid #5792bf;box-shadow:0 8px 24px #0005;font-size:14px;font-weight:800;max-width:calc(100vw - 28px);animation:tonforce-chat-in .42s 1.15s ease-out both}
+.project-chat-tab svg{flex:none;color:#7bd1ff}
+.project-chat-tab:hover{background:#1e3a5a;color:#fff}
+.project-chat-tab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body{padding-bottom:66px}
+@media(max-width:760px){.project-chat-tab{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;min-height:44px;padding:9px 12px}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.project-chat-tab{animation:none}}
