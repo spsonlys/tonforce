@@ -70,7 +70,7 @@
       {% if posts %}
       <div class="posts-grid">
         {% for post in posts %}
-        <a href="{{ post.slug }}.html" class="post-card">
+        <a href="{{ post.slug | urlencode }}.html" class="post-card">
           {% if post.cover_image %}
           <div class="post-card-image"><img src="{{ post.cover_image }}" alt="{{ post.title }}" loading="lazy" /></div>
           {% else %}
