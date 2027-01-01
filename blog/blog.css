@@ -99,6 +99,13 @@ a:focus-visible,button:focus-visible {outline:2px solid var(--accent-1);outline-
 .share-copy.copied {color:var(--green);border-color:var(--green)}
 .post-comments {margin-bottom:56px}
 .post-comments-title {font-size:20px;font-weight:800;color:var(--text);margin-bottom:20px;letter-spacing:-.025em}
+.comment-consent {color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:16px}
+.comment-consent p {margin:0 0 12px}
+.comment-consent a {color:var(--accent-1);text-decoration:underline}
+.comment-consent-actions {display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.comment-consent .btn {cursor:pointer;font-family:inherit;white-space:normal}
+.comment-consent [hidden] {display:none!important}
+#comments-status:empty {display:none}
 .related-posts {border-top:1px solid var(--border);padding:32px 0 0}
 .related-posts h2 {font-size:clamp(25px,3vw,34px);font-weight:800;line-height:1.2;letter-spacing:-.035em;margin-bottom:6px}
 .related-posts h2 .gradient {color:var(--text)}

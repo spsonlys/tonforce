@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/blog/blog.css" />
+<link rel="stylesheet" href="/blog/blog.css?v=20270101-consent" />
 
 <script type="application/ld+json">
 {
@@ -161,20 +161,24 @@
 
       <div class="post-comments">
         <div class="post-comments-title">💬 Коментарі</div>
+        <div class="comment-consent" id="comment-consent" data-declined="Коментарі не завантажено. Ви можете змінити вибір." data-error="Не вдалося завантажити коментарі. Спробуйте ще раз.">
+          <p>Коментарі надає Disqus. Під час завантаження сервіс може використовувати cookies та обробляти дані про ваш пристрій і відвідування, зокрема для реклами. Вибір діє лише на цій сторінці. <a href="https://help.disqus.com/en/articles/1717103-disqus-privacy-policy" target="_blank" rel="noopener noreferrer">Політика конфіденційності Disqus</a>.</p>
+          <div class="comment-consent-actions" id="comment-consent-actions">
+            <button type="button" class="btn btn-outline" id="comments-allow">Дозволити коментарі</button>
+            <button type="button" class="btn btn-outline" id="comments-decline">Відмовитися</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="comments-revoke" hidden>Вимкнути коментарі</button>
+          <p id="comments-status" role="status" aria-live="polite"></p>
+        </div>
         <div id="disqus_thread"></div>
         <script>
           var disqus_config = function () {
             this.page.url = 'https://tonforce.app/ua/blog/security-audit-results.html';
             this.page.identifier = 'security-audit-results-uk';
           };
-          (function() {
-            var d = document, s = d.createElement('script');
-            s.src = 'https://tonforce.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-          })();
         </script>
-        <noscript>Please enable JavaScript to view comments powered by Disqus.</noscript>
+        <script src="/blog/comments-consent.js?v=20270101" defer></script>
+        <noscript>Для завантаження коментарів Disqus потрібен JavaScript.</noscript>
       </div>
     </div>
   </article>
