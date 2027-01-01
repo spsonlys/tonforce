@@ -867,9 +867,8 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
  .demo-card { padding:17px; }
  .demo-label { color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
  .demo-flow { display:grid; gap:9px; margin:16px 0; }
- .demo-step { display:grid; grid-template-columns:46px minmax(0,1fr); align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#111f30; color:#e8f0f8; font-size:14px; line-height:1.4; }
- .demo-art { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; color:#72d7ff; background:#17324a; }
- .demo-art svg { width:28px; height:28px; }
+ .demo-step { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#111f30; color:#e8f0f8; font-size:14px; line-height:1.4; }
+ .demo-art-img { display:block; width:72px; height:72px; object-fit:contain; }
  .demo-arrow { color:var(--cyan); text-align:center; line-height:1; }
  .home-demo-button { width:100%; margin-top:10px; }
  .demo-disclaimer { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
@@ -925,13 +924,13 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
    <div class="demo-label" data-i18n="demo_badge"></div><h2 data-i18n="demo_title"></h2>
    <p class="start-intro" data-i18n="demo_intro"></p>
    <div class="demo-flow" aria-label="Демонстрационный путь участника">
-    <div class="demo-step"><span class="demo-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="7" r="3"/><circle cx="7" cy="24" r="3"/><circle cx="25" cy="24" r="3"/><path d="M16 10v5M16 15 8 21M16 15l8 6"/></svg></span><span data-i18n="demo_step_one"></span></div>
+    <div class="demo-step"><img class="demo-art-img" src="assets/demo-step-1.png" alt="" loading="lazy" decoding="async"><span data-i18n="demo_step_one"></span></div>
     <span class="demo-arrow" aria-hidden="true">↓</span>
-    <div class="demo-step"><span class="demo-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M10 12h12M10 17h7"/><circle cx="22" cy="22" r="4"/><path d="m20.5 22 1 1 2-2"/></svg></span><span data-i18n="demo_step_two"></span></div>
+    <div class="demo-step"><img class="demo-art-img" src="assets/demo-step-2.png" alt="" loading="lazy" decoding="async"><span data-i18n="demo_step_two"></span></div>
     <span class="demo-arrow" aria-hidden="true">↓</span>
-    <div class="demo-step"><span class="demo-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="12" height="18" rx="2.5"/><path d="M6.5 11h6"/><path d="M18 16h9M23 12l4 4-4 4"/></svg></span><span data-i18n="demo_step_three"></span></div>
+    <div class="demo-step"><img class="demo-art-img" src="assets/demo-step-3.png" alt="" loading="lazy" decoding="async"><span data-i18n="demo_step_three"></span></div>
     <span class="demo-arrow" aria-hidden="true">↓</span>
-    <div class="demo-step"><span class="demo-art" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 10 5.5v7c0 6-4 10-10 13-6-3-10-7-10-13v-7L16 3Z"/><circle cx="16" cy="12" r="2"/><circle cx="10.5" cy="20" r="1.6"/><circle cx="21.5" cy="20" r="1.6"/><path d="M15 14l-3.5 4.5M17 14l3.5 4.5"/></svg></span><span data-i18n="demo_step_four"></span></div>
+    <div class="demo-step"><img class="demo-art-img" src="assets/demo-step-4.png" alt="" loading="lazy" decoding="async"><span data-i18n="demo_step_four"></span></div>
    </div>
    <p class="demo-disclaimer" data-i18n="demo_notice"></p>
    <div class="start-actions"><button class="button secondary" onclick="setStartMode('real')" data-i18n="demo_to_real"></button></div>
