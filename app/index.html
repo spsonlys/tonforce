@@ -1680,7 +1680,8 @@ function setConnStatus(online) {
 function updateNavigationVisibility() {
  const nav = document.getElementById('bottomNav');
  if (!nav) return;
- nav.classList.toggle('hidden', !walletAddress);
+ // Keep the beginner demo reachable before wallet connection.
+ nav.classList.remove('hidden');
 }
 function toggleMoreMenu() {
  const menu = document.getElementById('navMoreMenu');
