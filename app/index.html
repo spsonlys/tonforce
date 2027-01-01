@@ -861,6 +861,15 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
 .start-step p { color:#c7d5e5; font-size:14px; line-height:1.5; }
 .start-step .start-note { margin-top:8px; color:#f0c889; }
 .start-actions { display:grid; gap:9px; margin:16px 0 10px; }
+ .start-mode { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; margin:0 0 16px; border:1px solid var(--line); border-radius:14px; background:#101d2c; }
+ .start-mode button { min-height:44px; border:0; border-radius:10px; color:var(--muted); background:transparent; font:600 14px/1.2 inherit; cursor:pointer; }
+ .start-mode button[aria-pressed="true"] { color:#f4f8fc; background:#244565; box-shadow:0 1px 4px #0005; }
+ .demo-card { padding:17px; }
+ .demo-label { color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+ .demo-flow { display:grid; gap:9px; margin:16px 0; }
+ .demo-flow div { padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#111f30; color:#e8f0f8; font-size:14px; line-height:1.4; }
+ .demo-arrow { color:var(--cyan); text-align:center; line-height:1; }
+ .demo-disclaimer { color:var(--muted); font-size:13px; line-height:1.5; margin:0; }
 .bottom-nav .nav-item { min-height:56px; justify-content:center; color:var(--muted); font-size:clamp(9px,2.5vw,11px); padding:6px 0; }
 .nav-item.active { background:#1a3956; color:var(--cyan); }
 .bottom-nav .nav-item .nav-label { white-space:normal; overflow-wrap:anywhere; line-height:1.25; }
@@ -904,15 +913,28 @@ body:not(.welcome) .hero :is(.orbit,h1,aside) { display:none; }
   </div>
  </section>
  <div id="pageStart" class="page hidden">
- <div class="section-title"><span data-i18n="start_title"></span></div>
- <p class="start-intro" data-i18n="start_intro"></p>
- <article class="card start-step"><div class="start-index">01</div><div><h2 data-i18n="step_wallet"></h2><p data-i18n="step_wallet_text"></p></div></article>
- <article class="card start-step"><div class="start-index">02</div><div><h2 data-i18n="step_connect"></h2><p data-i18n="step_connect_text"></p></div></article>
- <article class="card start-step"><div class="start-index">03</div><div><h2 data-i18n="step_funds"></h2><p data-i18n="step_funds_text"></p><p class="start-note" data-i18n="start_no_provider"></p></div></article>
- <article class="card start-step"><div class="start-index">04</div><div><h2 data-i18n="step_matrix"></h2><p data-i18n="step_matrix_text"></p></div></article>
- <div class="start-actions"><button class="button" onclick="connectWallet()" data-i18n="start_connect"></button><button class="button secondary" onclick="showPage('matrix')" data-i18n="start_matrix"></button></div>
-</div>
-<div id="pageMatrix" class="page">
+  <div class="section-title"><span data-i18n="start_title"></span></div>
+  <div class="start-mode" role="group" aria-label="Режим просмотра">
+   <button type="button" id="startDemoTab" aria-pressed="true" onclick="setStartMode('demo')" data-i18n="start_demo_tab"></button>
+   <button type="button" id="startRealTab" aria-pressed="false" onclick="setStartMode('real')" data-i18n="start_real_tab"></button>
+  </div>
+  <section id="startDemoView" class="card demo-card">
+   <div class="demo-label" data-i18n="demo_badge"></div><h2 data-i18n="demo_title"></h2>
+   <p class="start-intro" data-i18n="demo_intro"></p>
+   <div class="demo-flow" aria-label="Демонстрационный путь участника"><div data-i18n="demo_step_one"></div><span class="demo-arrow" aria-hidden="true">↓</span><div data-i18n="demo_step_two"></div><span class="demo-arrow" aria-hidden="true">↓</span><div data-i18n="demo_step_three"></div><span class="demo-arrow" aria-hidden="true">↓</span><div data-i18n="demo_step_four"></div></div>
+   <p class="demo-disclaimer" data-i18n="demo_notice"></p>
+   <div class="start-actions"><button class="button secondary" onclick="setStartMode('real')" data-i18n="demo_to_real"></button></div>
+  </section>
+  <div id="startRealView" hidden>
+   <p class="start-intro" data-i18n="start_intro"></p>
+   <article class="card start-step"><div class="start-index">01</div><div><h2 data-i18n="step_wallet"></h2><p data-i18n="step_wallet_text"></p></div></article>
+   <article class="card start-step"><div class="start-index">02</div><div><h2 data-i18n="step_connect"></h2><p data-i18n="step_connect_text"></p></div></article>
+   <article class="card start-step"><div class="start-index">03</div><div><h2 data-i18n="step_funds"></h2><p data-i18n="step_funds_text"></p><p class="start-note" data-i18n="start_no_provider"></p></div></article>
+   <article class="card start-step"><div class="start-index">04</div><div><h2 data-i18n="step_matrix"></h2><p data-i18n="step_matrix_text"></p></div></article>
+   <div class="start-actions"><button class="button" onclick="connectWallet()" data-i18n="start_connect"></button><button class="button secondary" onclick="showPage('matrix')" data-i18n="start_matrix"></button></div>
+  </div>
+ </div>
+ <div id="pageMatrix" class="page">
   <div class="hero" id="heroBlock">
    <div class="orbit" aria-hidden="true">
     <svg viewBox="0 0 280 224" fill="none" stroke="#22608b">
@@ -1302,6 +1324,7 @@ const I18N = {
     "how_link": "Как это работает",
     "nav_start": "Старт",
     "start_title": "Первый шаг в TON",
+     "start_demo_tab": "Демо", "start_real_tab": "Реальный режим", "demo_badge": "Учебный пример", "demo_title": "Как проходит путь участника", "demo_intro": "Посмотрите условный пример: от выбора действия до распределения платежа по правилам смарт-контракта.", "demo_step_one": "Участник открывает матрицу и знакомится с условиями", "demo_step_two": "В демо он выбирает условный уровень", "demo_step_three": "На экране показан пример платежа и его маршрута", "demo_step_four": "Смарт-контракт распределяет реальный платёж по своим правилам", "demo_notice": "Это только демонстрация: здесь нет подключения кошелька, настоящего счёта, оплаты или выплат.", "demo_to_real": "Перейти к реальным условиям",
     "start_intro": "Короткий маршрут: подготовить кошелёк, разобраться с комиссией и понять условия матрицы.",
     "step_wallet": "1. Подготовьте кошелёк",
     "step_wallet_text": "Используйте совместимый с TON кошелёк, к которому у вас есть доступ. Никому не передавайте секретную фразу.",
@@ -1430,6 +1453,7 @@ const I18N = {
     "how_link": "How it works",
     "nav_start": "Start",
     "start_title": "Your first steps on TON",
+     "start_demo_tab": "Demo", "start_real_tab": "Real mode", "demo_badge": "Learning example", "demo_title": "How the participant journey works", "demo_intro": "See a fictional example, from choosing an action to payment distribution under the smart contract rules.", "demo_step_one": "A participant opens the matrix and reviews its terms", "demo_step_two": "In the demo, they choose a sample level", "demo_step_three": "The screen shows an example payment and its route", "demo_step_four": "The smart contract distributes a real payment according to its rules", "demo_notice": "This is a simulation only: no wallet connection, real account, payment, or payout is involved.", "demo_to_real": "Review real terms",
     "start_intro": "A short path to prepare a wallet, understand network fees, and review the matrix terms.",
     "step_wallet": "1. Prepare a wallet",
     "step_wallet_text": "Use a TON-compatible wallet you control. Never share your recovery phrase.",
@@ -1558,6 +1582,7 @@ const I18N = {
     "how_link": "Як це працює",
     "nav_start": "Старт",
     "start_title": "Перший крок у TON",
+     "start_demo_tab": "Демо", "start_real_tab": "Реальний режим", "demo_badge": "Навчальний приклад", "demo_title": "Як працює шлях учасника", "demo_intro": "Подивіться умовний приклад: від вибору дії до розподілу платежу за правилами смартконтракту.", "demo_step_one": "Учасник відкриває матрицю та ознайомлюється з умовами", "demo_step_two": "У демо він обирає умовний рівень", "demo_step_three": "На екрані показано приклад платежу та його маршрут", "demo_step_four": "Смартконтракт розподіляє реальний платіж за власними правилами", "demo_notice": "Це лише демонстрація: тут немає підключення гаманця, реального рахунку, оплати чи виплат.", "demo_to_real": "Перейти до реальних умов",
     "start_intro": "Короткий маршрут: підготувати гаманець, зрозуміти комісію та умови матриці.",
     "step_wallet": "1. Підготуйте гаманець",
     "step_wallet_text": "Використовуйте сумісний із TON гаманець, до якого маєте доступ. Не передавайте нікому секретну фразу.",
@@ -2477,7 +2502,8 @@ async function register() { if (!walletAddress) { showToast(t('need_wallet'), 'e
 async function buyLevel(level) { if (!walletAddress) { showToast(t('need_wallet'), 'error'); return; } const price = LEVELS[level - 1].price; try { const cell = await buildCellLevel(0x03398cc8, level); await tonConnectUI.sendTransaction({ validUntil: Math.floor(Date.now() / 1000) + 600, messages: [{address: CONTRACT_ADDRESS, amount: String(Math.floor((price + 0.2) * 1e9)), payload: cell}] }); showToast(t('tx_sent'), 'success'); setTimeout(() => loadUserData(), 8000); setTimeout(() => loadUserData(), 16000); setTimeout(() => loadUserData(), 25000); } catch(e) { showToast(t('tx_error'), 'error'); } }
 async function buildCell(op, referrerID) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(referrerID, 32); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
 async function buildCellLevel(op, level) { const cell = new TonWeb.boc.Cell(); cell.bits.writeUint(op, 32); cell.bits.writeUint(level, 8); const boc = await cell.toBoc(false); return TonWeb.utils.bytesToBase64(boc); }
-function showPage(name) { ['matrix', 'tree', 'leaderboard', 'history', 'info', 'admin'].forEach(p => { const page = document.getElementById('page' + capitalize(p)); if (page) page.classList.add('hidden'); }); document.getElementById('page' + capitalize(name)).classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); const directBtn = document.querySelector(`.nav-item[data-page="${name}"]`); if (directBtn) directBtn.classList.add('active'); window.scrollTo(0, 0); if (name === 'leaderboard') renderLeaderboard(); if (name === 'history') loadHistory(); if (name === 'info') calculateIncome(); }
+function setStartMode(mode) { const demo = mode !== 'real'; document.getElementById('startDemoView').hidden = !demo; document.getElementById('startRealView').hidden = demo; document.getElementById('startDemoTab').setAttribute('aria-pressed', String(demo)); document.getElementById('startRealTab').setAttribute('aria-pressed', String(!demo)); }
+function showPage(name) { ['matrix', 'tree', 'leaderboard', 'history', 'info', 'admin', 'start'].forEach(p => { const page = document.getElementById('page' + capitalize(p)); if (page) page.classList.add('hidden'); }); document.getElementById('page' + capitalize(name)).classList.remove('hidden'); document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); const directBtn = document.querySelector(`.nav-item[data-page="${name}"]`); if (directBtn) directBtn.classList.add('active'); window.scrollTo(0, 0); if (name === 'leaderboard') renderLeaderboard(); if (name === 'history') loadHistory(); if (name === 'info') calculateIncome(); }
 function showToast(msg, type = '') { const el = document.getElementById('toast'); el.textContent = msg; el.className = `toast show ${type}`; clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2800); }
 function shortenAddr(addr) {
   if (!addr) return '';
