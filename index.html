@@ -172,6 +172,22 @@ summary{cursor:pointer;font-weight:700;font-size:20px}
 details p{padding-top:12px}
 footer{padding:40px 0 70px}
 footer .brand{margin-right:auto;color:white}
+@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mascot-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.hero-copy{animation:hero-enter .65s cubic-bezier(.2,.7,.2,1) both}
+.price-card{animation:hero-enter .72s .1s cubic-bezier(.2,.7,.2,1) both;transition:transform .22s ease,border-color .22s ease}
+.price-card:hover{transform:translateY(-2px);border-color:#52769b}
+.price-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 16px}
+.price-heading h2{font-size:28px;margin:6px 0 0}
+.mascot{display:block;width:64px;height:70px;flex:0 0 auto;animation:mascot-float 4.8s ease-in-out .8s infinite}
+.cta{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(47,183,255,.18)}
+.cta:active{transform:translateY(0)}
+.cta:focus-visible{outline:3px solid #f4f8ff;outline-offset:3px}
+.levels div,.steps article,.panel{transition:transform .2s ease,border-color .2s ease}
+.levels div:hover,.steps article:hover,.panel:hover{transform:translateY(-2px);border-color:#52769b}
+@media(max-width:760px){.price-heading h2{font-size:24px;margin:5px 0 0}.mascot{width:58px;height:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:1000px){
 nav{gap:16px;flex-wrap:wrap}
 header{flex-wrap:wrap;padding:16px 0;gap:14px}
@@ -225,7 +241,18 @@ footer .brand{width:100%}
    <p class="risk">Выплаты зависят от платежей участников. Можно потерять всю внесённую сумму. Перевод подтверждается только в вашем кошельке.</p>
   </div>
   <section class="price-card" aria-label="Первый уровень">
-   <small>СТАРТ</small><h2>Первый уровень</h2>
+   <div class="price-heading"><div><small>СТАРТ</small><h2>Первый уровень</h2></div><svg class="mascot" viewBox="0 0 88 96" aria-hidden="true">
+<path d="M8 94c1-18 9-29 24-34l12-4 12 4c15 5 23 16 24 34H8Z" fill="#10233a" stroke="#345575" stroke-width="2"/>
+<path d="M30 60l14 11 14-11-5-8H35l-5 8Z" fill="#0a1728"/>
+<path d="M26 61l18 14 18-14-3 28H29l-3-28Z" fill="#122d4b"/>
+<path d="M37 76v11m14-11v11" stroke="#63caff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M18 43c-5-6-7-13-5-19 5 2 9 5 12 9-1-8 1-15 6-21 4 5 7 10 8 15 4-10 10-16 18-18 1 8-1 14-4 20 6-3 12-4 18-2-3 7-7 12-13 16 1 14-8 25-21 25S15 55 18 43Z" fill="#1688d7" stroke="#63caff" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M20 43c4-7 11-10 17-9 5 1 9 4 11 8 3-5 8-8 14-8 5 0 9 2 13 6-1 13-10 24-24 24-15 0-26-8-31-21Z" fill="#f4f8ff"/>
+<ellipse cx="33" cy="43" rx="5.5" ry="7" fill="#fff"/><ellipse cx="57" cy="43" rx="5.5" ry="7" fill="#fff"/>
+<circle cx="34" cy="44" r="2.7" fill="#09101b"/><circle cx="56" cy="44" r="2.7" fill="#09101b"/>
+<path d="M37 52c4-3 10-3 14 0l-7 9-7-9Z" fill="#ffbf4b" stroke="#db8d31" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M38 66l6 5 6-5" fill="none" stroke="#63caff" stroke-width="2"/>
+</svg></div>
    <dl>
     <div><dt>Цена</dt><dd>5 GRAM</dd></div>
     <div><dt>Срок</dt><dd>365 дней</dd></div>
