@@ -114,7 +114,19 @@ header{justify-content:space-between;min-height:88px;border-bottom:1px solid var
 nav,.langs,footer{font-size:14px;font-weight:600;color:var(--muted)}
 .langs{gap:12px;font-size:12px}
 [aria-current]{color:var(--blue);border-bottom:2px solid}
-.hero{position:relative;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;padding:70px 0 60px}
+.hero{position:relative;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:7%;padding:64px 0 52px}
+.hero-copy{min-width:0}
+.price-card{min-width:0;max-width:490px;width:100%;justify-self:end;background:#14243a;border:1px solid #344d6c;border-radius:28px;padding:30px}
+.price-card h2{font-size:28px;margin:8px 0 18px}
+.price-card dl{margin:0}
+.price-card dl div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #344d6c}
+.price-card dl div:last-child{border-bottom:0}
+.price-card dt{color:#d3deec;font-size:15px}
+.price-card dd{margin:0;text-align:right;font-size:24px;font-weight:800;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-card dl div:first-child dd,.price-card dl div:last-child dd{color:var(--blue)}
+.price-card p{font-size:14px;line-height:1.5;margin-top:12px}
+.next-levels{padding:12px 0 38px;border:0;color:#f4f8ff;font-weight:800;font-size:clamp(20px,2.2vw,25px);line-height:1.4;max-width:none}
+
 .eye,small{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
 .eye:before{content:"";display:inline-block;width:7px;height:7px;background:#57debb;border-radius:50%;box-shadow:0 0 14px #57debb;margin-right:10px}
 h1,h2,h3,p,figure{margin:0}
@@ -126,7 +138,7 @@ p{color:var(--muted);max-width:58ch}
 .actions{margin:32px 0 20px;flex-wrap:wrap;font-size:15px;font-weight:700}
 .cta,button{display:inline-flex;align-items:center;gap:14px;border-radius:12px;background:#62c5ff;color:#061526;font:inherit;font-weight:800;padding:16px 23px;cursor:pointer;border:0}
 .cta:hover,button:hover{background:#a6e1ff;color:#081828}
-.hero .risk{font-size:14px;color:#c3cddd}
+.hero .risk{font-size:14px;color:#c3cddd;line-height:1.5}
 figure{position:relative;background:radial-gradient(ellipse at 50% 53%,#12468a66,transparent 68%)}
 figure:before{content:"";position:absolute;inset:-12%;background:linear-gradient(#68baff15 1px,transparent 1px),linear-gradient(90deg,#68baff15 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,#000,transparent 72%)}
 figure svg{display:block;width:100%;position:relative}
@@ -169,6 +181,15 @@ nav{order:3;width:100%}
 .strip div{padding-left:8%}
 }
 @media(max-width:760px){
+nav{display:none}
+.hero{align-items:start}
+.price-card{justify-self:stretch;max-width:none;border-radius:28px;padding:18px}
+.price-card h2{font-size:24px;margin:5px 0 16px}
+.price-card dl div{padding:13px 0}
+.price-card dt{font-size:14px}
+.price-card dd{font-size:18px}
+.next-levels{padding:12px 0 24px;font-size:20px}
+
 .hero,.split,.steps{grid-template-columns:1fr;gap:30px}
 h1{font-size:clamp(40px,10.4vw,65px);margin:18px 0}
 .hero p{font-size:16px}
@@ -196,41 +217,24 @@ footer .brand{width:100%}
 <main>
 <div class="wrap">
  <div id="about" class="hero">
-  <div>
-   <div class="eye">Telegram Mini App</div>
-   <h1>A matrix 3×8<br><em>on TON</em></h1>
-   <p>Each TonForce participant can have up to three direct referrals. A smart contract routes payments across eight levels.</p>
+  <div class="hero-copy">
+   <div class="eye">JOIN TONFORCE</div>
+   <h1>Start with<br><em>level one</em></h1>
+   <p>Review the terms, then open the Mini App and connect your wallet.</p>
    <div class="actions"><a class="cta" href="https://t.me/tonforce_bot?startapp"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3Q23 2 22 6L19 21 12 16 9 19 9 15 18 7 7 14Z"/></svg>Open in Telegram</a><a href="#how">How it works ↓</a></div>
-   <p class="risk">Payouts depend on payments by other participants. You can lose the full amount you send.</p>
+   <p class="risk">Payouts depend on payments from participants. You can lose the full amount sent. Confirm the transfer in your wallet.</p>
   </div>
-  <figure><svg viewBox="0 0 560 418" aria-hidden="true">
-<defs>
- <linearGradient id="face" x2=".85" y2="1"><stop stop-color="#abf3ff"/><stop offset=".42" stop-color="#309efe"/><stop offset="1" stop-color="#1640b8"/></linearGradient>
- <linearGradient id="edge"><stop stop-color="#286bc3"/><stop offset=".5" stop-color="#9cffff"/><stop offset=".51" stop-color="#3c8afe"/><stop offset="1" stop-color="#15367c"/></linearGradient>
- <g id="node">
- <path d="M-50 0V14L0 44 50 14V0" fill="url(#edge)"/>
- <path d="M-50 0 0-30 50 0 0 30Z" fill="url(#face)" stroke="#91eaff" stroke-width="1.5"/>
- <path d="M-31 0 0-18 31 0 0 18Z" fill="#0f3d96" stroke="#afefff"/>
- <path d="M0-13 5-4 21 0 5 4 0 13-5 4-21 0-5-4Z" fill="white"/>
- </g>
-</defs>
-<g stroke="#377ec9" stroke-dasharray="4 7" fill="none" opacity=".62"><ellipse cx="280" cy="91" rx="113" ry="63"/><ellipse cx="280" cy="91" rx="142" ry="82"/></g>
-<g stroke="#65cfff" stroke-width="2" fill="none">
- <path d="M280 100V226M280 130C280 178 92 145 92 221M280 130C280 178 468 145 468 221"/>
- <g transform="translate(92 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
- <g transform="translate(280 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
- <g transform="translate(468 222)"><path d="M0 0V86M0 45Q0 65-58 86V103M0 45Q0 65 58 86V103"/><use href="#node"/><use href="#node" transform="translate(0 88) scale(.46)"/><use href="#node" transform="translate(-58 105) scale(.46)"/><use href="#node" transform="translate(58 105) scale(.46)"/></g>
-</g>
-<use href="#node" transform="translate(280 82) scale(1.55)"/>
-<g fill="#92cfff" text-anchor="middle" font-family="monospace" font-size="14"><text x="92" y="389">01</text><text x="280" y="389">02</text><text x="468" y="389">03</text></g>
-</svg><figcaption>Three branches below one participant</figcaption></figure>
+  <section class="price-card" aria-label="First level">
+   <small>START</small><h2>First level</h2>
+   <dl>
+    <div><dt>Price</dt><dd>5 GRAM</dd></div>
+    <div><dt>Term</dt><dd>365 days</dd></div>
+    <div><dt>Amount sent</dt><dd>5,2 GRAM</dd></div>
+   </dl>
+   <p>Includes a 0.2 GRAM reserve. The actual network fee may vary.</p>
+  </section>
  </div>
- <div class="strip" id="features">
- <div><strong>5 GRAM</strong><span>First level</span></div>
- <div><strong>5.2 GRAM</strong><span>Amount sent</span></div>
- <div><strong>8</strong><span>Levels</span></div>
- <div><strong>365 days</strong><span>Level duration</span></div>
- </div>
+ <p class="next-levels" id="features">Next: levels 2–8, with each level costing three times more.</p>
  <section id="how">
   <small>01 / TonForce</small><h2>How participation works</h2>
   <div class="steps">
