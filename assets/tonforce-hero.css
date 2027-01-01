@@ -98,3 +98,10 @@ body{padding-bottom:66px}
   .hero-rework .price-card dd{font-size:16px}
 }
 @media(max-width:350px){.hero-rework .price-card dl{grid-template-columns:1fr 1fr}.hero-rework .price-card dl div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid #385271;padding:9px 0 0}.hero-rework .price-card dd{font-size:16px}}
+
+/* Level cards appear in DOM order once as they enter the viewport; prices do not change. */
+@keyframes tonforce-level-enter{from{opacity:.72;translate:0 15px}to{opacity:1;translate:0 0}}
+#levels .levels > div.level-entered{animation:tonforce-level-enter .38s var(--tonforce-level-delay,0ms) ease-out both}
+#levels .levels > div{transition:border-color .18s ease,box-shadow .18s ease}
+@media(hover:hover) and (pointer:fine){#levels .levels > div:hover{border-color:#557aa0;box-shadow:0 5px 20px #07142345}}
+@media(prefers-reduced-motion:reduce){#levels .levels > div.level-entered{animation:none}#levels .levels > div{transition:none}}
