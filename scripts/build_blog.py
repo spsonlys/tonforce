@@ -24,7 +24,9 @@ import os
 import re
 import shutil
 import sys
-from datetime import datetime, timezone
+import subprocess
+from datetime import date, datetime, timezone
+from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -47,10 +49,9 @@ def parse_frontmatter(text):
     # parts[0] starts with "---\n..."
     yaml_block = parts[0][3:].lstrip("\n")
     body = parts[1].lstrip("\n")
-    try:
-        metadata = yaml.safe_load(yaml_block) or {}
-    except yaml.YAMLError:
-        metadata = {}
+    metadata = yaml.safe_load(yaml_block) or {}
+    if not isinstance(metadata, dict):
+        raise ValueError("Post frontmatter must be a mapping")
     return metadata, body
 
 # ─── Configuration ─────────────────────────────────────────────────
@@ -192,7 +193,7 @@ def iso_date(date_obj):
             date_obj = datetime.fromisoformat(date_obj.replace("Z", "+00:00"))
         except ValueError:
             return date_obj
-    return date_obj.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return parse_date(date_obj).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def rss_date(date_obj):
@@ -202,16 +203,20 @@ def rss_date(date_obj):
             date_obj = datetime.fromisoformat(date_obj.replace("Z", "+00:00"))
         except ValueError:
             return date_obj
-    return date_obj.strftime("%a, %d %b %Y %H:%M:%S +0000")
+    return parse_date(date_obj).strftime("%a, %d %b %Y %H:%M:%S +0000")
 
 
 def parse_date(value):
     """Return datetime from various input forms."""
-    if isinstance(value, datetime):
-        return value
     if isinstance(value, str):
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
-    return value
+        value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    elif isinstance(value, date) and not isinstance(value, datetime):
+        value = datetime(value.year, value.month, value.day)
+    if not isinstance(value, datetime):
+        raise ValueError("Post date must be a valid ISO date")
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 def share_text(title, lang):
@@ -235,6 +240,8 @@ def load_posts_for_lang(lang_code):
                 meta, body = parse_frontmatter(text)
                 if meta.get("published") is False:
                     continue
+                if not meta.get("title") or "date" not in meta:
+                    raise ValueError("Published posts need title and date")
                 slug = md_file.stem
                 # Convert Markdown body → HTML
                 html_body = markdown.markdown(
@@ -245,7 +252,7 @@ def load_posts_for_lang(lang_code):
                     "slug": slug,
                     "title": meta.get("title", "Untitled"),
                     "lead": meta.get("lead", ""),
-                    "date": parse_date(meta.get("date", datetime.now())),
+                    "date": parse_date(meta["date"]),
                     "category": meta.get("category", "announcements"),
                     "cover_emoji": meta.get("cover_emoji", "📝"),
                     "cover_image": meta.get("cover_image"),
@@ -255,7 +262,7 @@ def load_posts_for_lang(lang_code):
                     "is_legacy": False,
                 })
             except Exception as e:
-                print(f"⚠️  Error parsing {md_file}: {e}", file=sys.stderr)
+                raise ValueError(f"Error parsing {md_file}: {e}") from e
 
     # 2. Legacy posts (existing HTML files, metadata from JSON)
     if LEGACY_CONFIG.exists():
@@ -269,12 +276,20 @@ def load_posts_for_lang(lang_code):
 
     # Sort by date desc
     posts.sort(key=lambda p: p["date"], reverse=True)
+    slugs = [p["slug"] for p in posts]
+    if len(slugs) != len(set(slugs)):
+        raise ValueError(f"Duplicate published slug in {lang_code}")
     return posts
 
 
 # ─── Render ────────────────────────────────────────────────────────
 
-def render_post(env, post, lang_code, all_posts):
+def post_url_for(lang_code, slug):
+    """Canonical URL with UTF-8 path segment encoded."""
+    return f"{SITE_URL}/{LANGUAGES[lang_code]['path']}/{quote(slug, safe='')}.html"
+
+
+def render_post(env, post, lang_code, all_posts, all_posts_by_lang):
     """Render single post HTML."""
     lang_cfg = LANGUAGES[lang_code]
     labels = I18N[lang_code]
@@ -284,13 +299,13 @@ def render_post(env, post, lang_code, all_posts):
     related = [p for p in all_posts if p["slug"] != post["slug"]][:2]
 
     blog_base = f"/{lang_cfg['path']}/"
-    post_url = f"{SITE_URL}{blog_base}{post['slug']}.html"
+    post_url = post_url_for(lang_code, post["slug"])
 
-    # hreflang alternates
+    # Only real, published versions of this slug; use the language's canonical code.
     alt_links = {
-        "ru": f"{SITE_URL}/blog/{post['slug']}.html",
-        "en": f"{SITE_URL}/en/blog/{post['slug']}.html",
-        "ua": f"{SITE_URL}/ua/blog/{post['slug']}.html",
+        LANGUAGES[code]["html_lang"]: post_url_for(code, post["slug"])
+        for code, available in all_posts_by_lang.items()
+        if any(other["slug"] == post["slug"] for other in available)
     }
 
     return tpl.render(
@@ -346,7 +361,7 @@ def render_rss(env, posts, lang_code):
     for p in posts[:20]:  # last 20
         rss_posts.append({
             **p,
-            "url": f"{SITE_URL}{blog_base}{p['slug']}.html",
+            "url": post_url_for(lang_code, p["slug"]),
             "rss_date": rss_date(p["date"]),
         })
 
@@ -363,44 +378,43 @@ def render_rss(env, posts, lang_code):
 
 # ─── Sitemap ───────────────────────────────────────────────────────
 
-def build_sitemap(all_posts_by_lang):
-    """Generate sitemap.xml from static pages + posts."""
-    static_urls = [
-        ("/", "1.0", "weekly"),
-        ("/en/", "0.9", "weekly"),
-        ("/ua/", "0.9", "weekly"),
-        ("/blog/", "0.8", "daily"),
-        ("/en/blog/", "0.7", "daily"),
-        ("/ua/blog/", "0.7", "daily"),
-    ]
+def git_lastmod(path):
+    """Use the actual committed change date; omit lastmod when history is unavailable."""
+    try:
+        out = subprocess.check_output(
+            ["git", "log", "-1", "--format=%cs", "--", path],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        return out if re.fullmatch(r"\d{4}-\d{2}-\d{2}", out) else None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
+
+def build_sitemap(all_posts_by_lang):
+    """Generate a canonical, XML-safe sitemap with real modification dates."""
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    for path, priority, freq in static_urls:
-        lines.append("  <url>")
-        lines.append(f"    <loc>{SITE_URL}{path}</loc>")
-        lines.append(f"    <lastmod>{today}</lastmod>")
-        lines.append(f"    <changefreq>{freq}</changefreq>")
-        lines.append(f"    <priority>{priority}</priority>")
+    def add_url(url, modified=None):
+        lines.extend(["  <url>", f"    <loc>{escape(url)}</loc>"])
+        if modified:
+            lines.append(f"    <lastmod>{modified}</lastmod>")
         lines.append("  </url>")
+
+    for path, filename in [("/", "index.html"), ("/en/", "en/index.html"), ("/ua/", "ua/index.html")]:
+        # Homepage CSS and scripts are included because they change the rendered page.
+        candidates = [git_lastmod(filename), git_lastmod("assets/tonforce-hero.css"), git_lastmod("assets/tonforce-levels.js")]
+        add_url(f"{SITE_URL}{path}", max(filter(None, candidates), default=None))
 
     for lang_code, posts in all_posts_by_lang.items():
         blog_base = f"/{LANGUAGES[lang_code]['path']}/"
+        latest = max((parse_date(p["date"]).date().isoformat() for p in posts), default=None)
+        add_url(f"{SITE_URL}{blog_base}", latest)
         for post in posts:
-            url = f"{SITE_URL}{blog_base}{post['slug']}.html"
-            lastmod = post["date"].strftime("%Y-%m-%d") if isinstance(post["date"], datetime) else today
-            lines.append("  <url>")
-            lines.append(f"    <loc>{url}</loc>")
-            lines.append(f"    <lastmod>{lastmod}</lastmod>")
-            lines.append("    <changefreq>monthly</changefreq>")
-            lines.append("    <priority>0.6</priority>")
-            lines.append("  </url>")
+            add_url(post_url_for(lang_code, post["slug"]), parse_date(post["date"]).date().isoformat())
 
     lines.append("</urlset>")
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n"
 
 
 # ─── Main ──────────────────────────────────────────────────────────
@@ -409,20 +423,20 @@ def main():
     print("🔨 TonForce Blog Builder")
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
-        autoescape=select_autoescape(["html", "xml"]),
+        autoescape=select_autoescape(["html", "xml", "html.j2", "xml.j2"]),
         trim_blocks=True,
         lstrip_blocks=True,
     )
 
-    all_posts_by_lang = {}
+    # Load all languages before rendering so hreflang is reciprocal and correct.
+    all_posts_by_lang = {code: load_posts_for_lang(code) for code in LANGUAGES}
 
     for lang_code in LANGUAGES.keys():
         lang_cfg = LANGUAGES[lang_code]
         out_dir = ROOT / lang_cfg["path"]
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        posts = load_posts_for_lang(lang_code)
-        all_posts_by_lang[lang_code] = posts
+        posts = all_posts_by_lang[lang_code]
         print(f"\n  [{lang_code.upper()}] Found {len(posts)} posts")
 
         # Render each non-legacy post
@@ -430,7 +444,7 @@ def main():
             if post["is_legacy"]:
                 continue
             out_file = out_dir / f"{post['slug']}.html"
-            html = render_post(env, post, lang_code, posts)
+            html = render_post(env, post, lang_code, posts, all_posts_by_lang)
             out_file.write_text(html, encoding="utf-8")
             print(f"    ✓ {out_file.relative_to(ROOT)}")
 
