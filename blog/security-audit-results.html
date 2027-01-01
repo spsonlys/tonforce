@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/blog/blog.css" />
+<link rel="stylesheet" href="/blog/blog.css?v=20270101-consent" />
 
 <script type="application/ld+json">
 {
@@ -161,20 +161,24 @@
 
       <div class="post-comments">
         <div class="post-comments-title">💬 Комментарии</div>
+        <div class="comment-consent" id="comment-consent" data-declined="Комментарии не загружены. Вы можете изменить выбор." data-error="Не удалось загрузить комментарии. Попробуйте ещё раз.">
+          <p>Комментарии предоставляет Disqus. При загрузке сервис может использовать cookies и обрабатывать данные о вашем устройстве и посещении, в том числе для рекламы. Выбор действует только на этой странице. <a href="https://help.disqus.com/en/articles/1717103-disqus-privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности Disqus</a>.</p>
+          <div class="comment-consent-actions" id="comment-consent-actions">
+            <button type="button" class="btn btn-outline" id="comments-allow">Разрешить комментарии</button>
+            <button type="button" class="btn btn-outline" id="comments-decline">Отказаться</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="comments-revoke" hidden>Отключить комментарии</button>
+          <p id="comments-status" role="status" aria-live="polite"></p>
+        </div>
         <div id="disqus_thread"></div>
         <script>
           var disqus_config = function () {
             this.page.url = 'https://tonforce.app/blog/security-audit-results.html';
             this.page.identifier = 'security-audit-results-ru';
           };
-          (function() {
-            var d = document, s = d.createElement('script');
-            s.src = 'https://tonforce.disqus.com/embed.js';
-            s.setAttribute('data-timestamp', +new Date());
-            (d.head || d.body).appendChild(s);
-          })();
         </script>
-        <noscript>Please enable JavaScript to view comments powered by Disqus.</noscript>
+        <script src="/blog/comments-consent.js?v=20270101" defer></script>
+        <noscript>Для загрузки комментариев Disqus нужен JavaScript.</noscript>
       </div>
     </div>
   </article>
