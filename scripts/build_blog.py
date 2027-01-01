@@ -89,7 +89,7 @@ I18N = {
         "footer_security": "Безопасность",
         "footer_blog": "Блог",
         "footer_brand": "TonForce",
-        "footer_copy": "© 2026 TonForce. Decentralized Matrix on TON Blockchain.",
+        "footer_copy": "© 2027 TonForce. Децентрализованная матрица в блокчейне TON.",
         "no_posts": "Скоро здесь появятся статьи.",
         "rss_description": "Новости и обновления децентрализованной матричной платформы TonForce",
         "categories": {
@@ -123,7 +123,7 @@ I18N = {
         "footer_security": "Security",
         "footer_blog": "Blog",
         "footer_brand": "TonForce",
-        "footer_copy": "© 2026 TonForce. Decentralized Matrix on TON Blockchain.",
+        "footer_copy": "© 2027 TonForce. Decentralized matrix on the TON blockchain.",
         "no_posts": "Posts will appear here soon.",
         "rss_description": "News and updates from the TonForce decentralized matrix platform",
         "categories": {
@@ -157,7 +157,7 @@ I18N = {
         "footer_security": "Безпека",
         "footer_blog": "Блог",
         "footer_brand": "TonForce",
-        "footer_copy": "© 2026 TonForce. Decentralized Matrix on TON Blockchain.",
+        "footer_copy": "© 2027 TonForce. Децентралізована матриця в блокчейні TON.",
         "no_posts": "Незабаром тут з'являться статті.",
         "rss_description": "Новини та оновлення децентралізованої матричної платформи TonForce",
         "categories": {
