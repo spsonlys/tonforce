@@ -5,8 +5,16 @@
   <link>https://tonforce.app/en/blog/</link>
   <description>News and updates from the TonForce decentralized matrix platform</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 18:18:15 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 06:22:35 +0000</lastBuildDate>
   <atom:link href="https://tonforce.app/en/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>TON wallet security: 7 rules to avoid phishing and losing GRAM</title>
+    <link>https://tonforce.app/en/blog/ton-wallet-security-phishing.html</link>
+    <guid isPermaLink="true">https://tonforce.app/en/blog/ton-wallet-security-phishing.html</guid>
+    <description>A practical checklist for spotting fake websites, checking signing requests and protecting access to your wallet.</description>
+    <category>Guide</category>
+    <pubDate>Sat, 02 Jan 2027 06:18:00 +0000</pubDate>
+  </item>
   <item>
     <title>How to check a TON smart contract and understand GRAM fees</title>
     <link>https://tonforce.app/en/blog/ton-contract-check-gram-fees.html</link>

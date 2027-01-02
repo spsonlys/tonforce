@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM | TonForce</title>
+<meta name="description" content="Практичний чекліст: як розпізнати підроблений сайт, перевірити запит на підпис і зберегти доступ до гаманця." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+<link rel="canonical" href="https://tonforce.app/ua/blog/ton-wallet-security-phishing.html" />
+<link rel="alternate" hreflang="ru" href="https://tonforce.app/blog/ton-wallet-security-phishing.html" />
+<link rel="alternate" hreflang="en" href="https://tonforce.app/en/blog/ton-wallet-security-phishing.html" />
+<link rel="alternate" hreflang="uk" href="https://tonforce.app/ua/blog/ton-wallet-security-phishing.html" />
+<link rel="alternate" hreflang="x-default" href="https://tonforce.app/blog/ton-wallet-security-phishing.html" />
+
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://tonforce.app/ua/blog/ton-wallet-security-phishing.html" />
+<meta property="og:title" content="Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM" />
+<meta property="og:description" content="Практичний чекліст: як розпізнати підроблений сайт, перевірити запит на підпис і зберегти доступ до гаманця." />
+<meta property="og:image" content="https://tonforce.app/og-image.jpg" />
+<meta property="og:locale" content="uk_UA" />
+<meta property="article:published_time" content="2027-01-02T06:18:00Z" />
+<meta property="article:section" content="Гайд" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM" />
+<meta name="twitter:description" content="Практичний чекліст: як розпізнати підроблений сайт, перевірити запит на підпис і зберегти доступ до гаманця." />
+<meta name="twitter:image" content="https://tonforce.app/og-image.jpg" />
+
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/blog/blog.css?v=20270101-consent" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "\u0411\u0435\u0437\u043f\u0435\u043a\u0430 \u0433\u0430\u043c\u0430\u043d\u0446\u044f TON: 7 \u043f\u0440\u0430\u0432\u0438\u043b \u0437\u0430\u0445\u0438\u0441\u0442\u0443 \u0432\u0456\u0434 \u0444\u0456\u0448\u0438\u043d\u0433\u0443 \u0442\u0430 \u0432\u0442\u0440\u0430\u0442\u0438 GRAM",
+  "description": "\u041f\u0440\u0430\u043a\u0442\u0438\u0447\u043d\u0438\u0439 \u0447\u0435\u043a\u043b\u0456\u0441\u0442: \u044f\u043a \u0440\u043e\u0437\u043f\u0456\u0437\u043d\u0430\u0442\u0438 \u043f\u0456\u0434\u0440\u043e\u0431\u043b\u0435\u043d\u0438\u0439 \u0441\u0430\u0439\u0442, \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438 \u0437\u0430\u043f\u0438\u0442 \u043d\u0430 \u043f\u0456\u0434\u043f\u0438\u0441 \u0456 \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u0434\u043e\u0441\u0442\u0443\u043f \u0434\u043e \u0433\u0430\u043c\u0430\u043d\u0446\u044f.",
+  "image": "https://tonforce.app/og-image.jpg",
+  "datePublished": "2027-01-02T06:18:00Z",
+  "dateModified": "2027-01-02T06:18:00Z",
+  "author": {
+    "@type": "Organization",
+    "name": "TonForce",
+    "url": "https://tonforce.app/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TonForce",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://tonforce.app/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://tonforce.app/ua/blog/ton-wallet-security-phishing.html"
+  },
+  "inLanguage": "uk"
+}
+</script>
+</head>
+<body>
+
+<nav class="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="/ua/" class="nav-logo" aria-label="TonForce">
+      <img src="/logo.png" alt="TonForce" width="40" height="40" />
+      <span>TonForce</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/ua/#about">Про проєкт</a></li>
+      <li><a href="/ua/#security">Безпека</a></li>
+      <li><a href="/ua/#levels">Рівні</a></li>
+      <li><a href="/ua/blog/">Блог</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <a href="/blog/"  hreflang="ru">RU</a>
+        <a href="/en/blog/"  hreflang="en">EN</a>
+        <a href="/ua/blog/" class="active" aria-current="page" hreflang="uk">UA</a>
+      </div>
+      <a href="https://t.me/tonforce_bot/tonforce" class="btn" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11 21 3Q23 2 22 6L19 21 12 16 9 19 9 15 18 7 7 14Z"/></svg>
+        Відкрити в Telegram
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <article class="post-page">
+    <div class="container">
+      <a href="/ua/blog/" class="post-back">← Назад до блогу</a>
+
+      <div class="post-header">
+        <div class="post-meta">
+          <span class="post-tag">Гайд</span>
+          <span>📅 2 січня 2027</span>
+          <span>⏱ 5 хв</span>
+        </div>
+        <h1 class="post-title">Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM</h1>
+        <p class="post-lead">Практичний чекліст: як розпізнати підроблений сайт, перевірити запит на підпис і зберегти доступ до гаманця.</p>
+      </div>
+
+      <div class="post-cover">
+        <img src="/images/blog/ton-wallet-security-phishing.webp" alt="Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM" loading="lazy" />
+      </div>
+
+      <div class="post-content">
+        <p>Некастодіальний криптогаманець дає змогу самостійно розпоряджатися монетами. Проте оманливе посилання або необережний підпис можуть призвести до втрати коштів. Ось сім правил, корисних під час роботи з будь-яким застосунком у мережі TON.</p>
+<h2>1. Зберігайте фразу відновлення офлайн</h2>
+<p>Фраза відновлення дає змогу відновити ключі некастодіального гаманця. Вона може складатися з 12 або 24 слів залежно від типу гаманця. Не надсилайте її в Telegram, не вводьте на сайтах для «перевірки» гаманця та не зберігайте як знімок екрана. Запишіть її на папері й тримайте в захищеному місці. Публічну адресу гаманця можна повідомити для отримання переказу, а секретну фразу — ні.</p>
+<h2>2. Перевіряйте адресу сайту, а не лише його вигляд</h2>
+<p>Фішингові сторінки можуть копіювати логотипи, кольори та інтерфейси знайомих сервісів. Одну замінену літеру в домені легко не помітити. Відкривайте сервіс із перевіреної закладки, а не з випадкової реклами, повідомлення від незнайомця чи QR-коду невідомого походження.</p>
+<h2>3. Розрізняйте підключення та підпис</h2>
+<p>TON Connect дає застосунку змогу запитати підключення гаманця без отримання приватних ключів. Однак підключений застосунок може окремо попросити підписати дані або підтвердити транзакцію. Перевіряйте кожен запит і відхиляйте ті дії, яких не мали наміру дозволяти.</p>
+<h2>4. Звіряйте отримувача, суму та комісію</h2>
+<p>Перед підтвердженням переказу перевірте мережу, повну адресу отримувача, актив, суму та призначення запиту. Не покладайтеся лише на перші й останні символи адреси. Мережева комісія та надіслана сума — різні величини; оцінка на екрані може відрізнятися від остаточних витрат.</p>
+<h2>5. Не довіряйте незнайомим токенам і бонусам</h2>
+<p>Несподіваний токен або NFT в історії гаманця не означає, що вам належить винагорода. Не переходьте за посиланнями в його описі та не підписуйте запити для «активації» чи «отримання призу». Обіцянки гарантованого прибутку й вимоги спочатку заплатити заради виплати — серйозні ознаки небезпеки.</p>
+<h2>6. Перевіряйте операції в оглядачі блокчейну</h2>
+<p>Історія гаманця зручна, але корисно додатково переглянути статус транзакції, адреси та рух монет в оглядачі TON. Успішна транзакція підтверджує факт виконання операції, а не надійність отримувача. Докладніше в <a href="/ua/blog/ton-contract-check-gram-fees.html">посібнику з перевірки смартконтрактів і комісій GRAM</a>.</p>
+<h2>7. Знайте, що робити за підозри на злам</h2>
+<p>Відхиліть незнайомі запити та відключіть підозрілі застосунки. Якщо секретну фразу отримав хтось сторонній, відключення застосунків не усуває ризик. Створіть новий гаманець із новою фразою на надійному пристрої та, якщо це безпечно, перенесіть активи, що залишилися. Не довіряйте тим, хто за плату обіцяє скасувати вже підтверджений переказ.</p>
+<h2>Короткий чекліст перед підписом</h2>
+<ul>
+<li>Я сам відкрив перевірений сайт.</li>
+<li>Я розумію, що саме підтверджую.</li>
+<li>Адресу отримувача, суму та мережу перевірено.</li>
+<li>Мене ніхто не квапить і не обіцяє гарантованого доходу.</li>
+<li>Я можу відмовитися, якщо щось викликає сумнів.</li>
+</ul>
+<p>Захист гаманця не усуває фінансові ризики проєкту. Виплати в матричних проєктах, включно з TonForce, залежать від платежів учасників, і можна втратити всю внесену суму. Навіть відкритий код не гарантує повернення коштів.</p>
+<h2>Джерела</h2>
+<ul>
+<li><a href="https://docs.ton.org/contracts/standard/wallets/how-it-works">Як працюють гаманці TON</a></li>
+<li><a href="https://docs.ton.org/contracts/standard/wallets/mnemonics">Фрази відновлення TON</a></li>
+<li><a href="https://docs.ton.org/applications/ton-connect/core-concepts">Безпека TON Connect</a></li>
+<li><a href="https://docs.ton.org/onboarding/explorers">Оглядачі блокчейну TON</a></li>
+</ul>
+      </div>
+
+      <div class="post-share">
+        <div class="post-share-label">Поділитися статтею</div>
+        <div class="post-share-buttons">
+          <a href="https://t.me/share/url?url=https%3A//tonforce.app/ua/blog/ton-wallet-security-phishing.html&text=%D0%91%D0%B5%D0%B7%D0%BF%D0%B5%D0%BA%D0%B0%20%D0%B3%D0%B0%D0%BC%D0%B0%D0%BD%D1%86%D1%8F%20TON%3A%207%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D1%82%D1%83%20%D0%B2%D1%96%D0%B4%20%D1%84%D1%96%D1%88%D0%B8%D0%BD%D0%B3%D1%83%20%D1%82%D0%B0%20%D0%B2%D1%82%D1%80%D0%B0%D1%82%D0%B8%20GRAM" target="_blank" rel="noopener" class="share-btn share-tg">Telegram</a>
+          <a href="https://twitter.com/intent/tweet?url=https%3A//tonforce.app/ua/blog/ton-wallet-security-phishing.html&text=%D0%91%D0%B5%D0%B7%D0%BF%D0%B5%D0%BA%D0%B0%20%D0%B3%D0%B0%D0%BC%D0%B0%D0%BD%D1%86%D1%8F%20TON%3A%207%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D1%82%D1%83%20%D0%B2%D1%96%D0%B4%20%D1%84%D1%96%D1%88%D0%B8%D0%BD%D0%B3%D1%83%20%D1%82%D0%B0%20%D0%B2%D1%82%D1%80%D0%B0%D1%82%D0%B8%20GRAM" target="_blank" rel="noopener" class="share-btn share-tw">Twitter / X</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A//tonforce.app/ua/blog/ton-wallet-security-phishing.html" target="_blank" rel="noopener" class="share-btn share-fb">Facebook</a>
+          <a href="https://vk.com/share.php?url=https%3A//tonforce.app/ua/blog/ton-wallet-security-phishing.html&title=%D0%91%D0%B5%D0%B7%D0%BF%D0%B5%D0%BA%D0%B0%20%D0%B3%D0%B0%D0%BC%D0%B0%D0%BD%D1%86%D1%8F%20TON%3A%207%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D1%82%D1%83%20%D0%B2%D1%96%D0%B4%20%D1%84%D1%96%D1%88%D0%B8%D0%BD%D0%B3%D1%83%20%D1%82%D0%B0%20%D0%B2%D1%82%D1%80%D0%B0%D1%82%D0%B8%20GRAM" target="_blank" rel="noopener" class="share-btn share-vk">VK</a>
+          <a href="https://api.whatsapp.com/send?text=%D0%91%D0%B5%D0%B7%D0%BF%D0%B5%D0%BA%D0%B0%20%D0%B3%D0%B0%D0%BC%D0%B0%D0%BD%D1%86%D1%8F%20TON%3A%207%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%20%D0%B7%D0%B0%D1%85%D0%B8%D1%81%D1%82%D1%83%20%D0%B2%D1%96%D0%B4%20%D1%84%D1%96%D1%88%D0%B8%D0%BD%D0%B3%D1%83%20%D1%82%D0%B0%20%D0%B2%D1%82%D1%80%D0%B0%D1%82%D0%B8%20GRAM%20https%3A//tonforce.app/ua/blog/ton-wallet-security-phishing.html" target="_blank" rel="noopener" class="share-btn share-wa">WhatsApp</a>
+          <button onclick="copyLink(this)" class="share-btn share-copy" data-url="https://tonforce.app/ua/blog/ton-wallet-security-phishing.html" data-copied="✓ Скопійовано" data-original="🔗 Копіювати посилання">🔗 Копіювати посилання</button>
+        </div>
+      </div>
+
+      <div class="post-comments">
+        <div class="post-comments-title">💬 Коментарі</div>
+        <div class="comment-consent" id="comment-consent" data-declined="Коментарі не завантажено. Ви можете змінити вибір." data-error="Не вдалося завантажити коментарі. Спробуйте ще раз.">
+          <p>Коментарі надає Disqus. Під час завантаження сервіс може використовувати cookies та обробляти дані про ваш пристрій і відвідування, зокрема для реклами. Вибір діє лише на цій сторінці. <a href="https://help.disqus.com/en/articles/1717103-disqus-privacy-policy" target="_blank" rel="noopener noreferrer">Політика конфіденційності Disqus</a>.</p>
+          <div class="comment-consent-actions" id="comment-consent-actions">
+            <button type="button" class="btn btn-outline" id="comments-allow">Дозволити коментарі</button>
+            <button type="button" class="btn btn-outline" id="comments-decline">Відмовитися</button>
+          </div>
+          <button type="button" class="btn btn-outline" id="comments-revoke" hidden>Вимкнути коментарі</button>
+          <p id="comments-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="disqus_thread"></div>
+        <script>
+          var disqus_config = function () {
+            this.page.url = "https://tonforce.app/ua/blog/ton-wallet-security-phishing.html";
+            this.page.identifier = "ton-wallet-security-phishing-ua";
+          };
+        </script>
+        <script src="/blog/comments-consent.js?v=20270101" defer></script>
+        <noscript>Для завантаження коментарів Disqus потрібен JavaScript.</noscript>
+      </div>
+    </div>
+  </article>
+
+  <section class="related-posts">
+    <div class="container">
+      <h2><span class="gradient">Схожі статті</span></h2>
+      <div class="posts-grid">
+        <a href="ton-contract-check-gram-fees.html" class="post-card">
+          <div class="post-card-image"><img src="/images/blog/ton-contract-check-gram-fees.webp" alt="Як перевірити смартконтракт у мережі TON та зрозуміти комісію GRAM" loading="lazy" /></div>
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              <span class="post-card-tag">Гайд</span>
+              <span>2027-01-01</span>
+            </div>
+            <h3 class="post-card-title">Як перевірити смартконтракт у мережі TON та зрозуміти комісію GRAM</h3>
+            <div class="post-card-readmore">Читати далі</div>
+          </div>
+        </a>
+        <a href="%D1%87%D0%BE%D0%BC%D1%83-telegram-mini-apps-%D1%81%D1%82%D0%B0%D1%8E%D1%82%D1%8C-%D0%BD%D0%BE%D0%B2%D0%B8%D0%BC-%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%BE%D0%BC-%D1%83-web3.html" class="post-card">
+          <div class="post-card-image"><img src="/images/blog/chatgpt-image-29-трав.-2026-р.-00_06_31.png" alt="Чому Telegram Mini Apps стають новим трендом у Web3" loading="lazy" /></div>
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              <span class="post-card-tag">Історії успіху</span>
+              <span>2026-05-29</span>
+            </div>
+            <h3 class="post-card-title">Чому Telegram Mini Apps стають новим трендом у Web3</h3>
+            <div class="post-card-readmore">Читати далі</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-links">
+      <a href="/ua/">TonForce</a>
+      <a href="/ua/blog/">Блог</a>
+      <a href="/ua/#about">Про проєкт</a>
+      <a href="/ua/#security">Безпека</a>
+      <a href="https://t.me/tonforce_bot" target="_blank" rel="noopener">Telegram Bot</a>
+      <a href="https://t.me/chat_tonforce" target="_blank" rel="noopener">Telegram Chat</a>
+      <a href="https://github.com/spsonlys/tonforce" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div>© 2027 TonForce. Децентралізована матриця в блокчейні TON.</div>
+  </div>
+</footer>
+
+<script>
+function copyLink(btn) {
+  var url = btn.getAttribute('data-url');
+  var copiedText = btn.getAttribute('data-copied');
+  var originalText = btn.getAttribute('data-original');
+  navigator.clipboard.writeText(url).then(function() {
+    btn.classList.add('copied');
+    btn.textContent = copiedText;
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.textContent = originalText;
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

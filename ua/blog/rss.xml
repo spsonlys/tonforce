@@ -5,8 +5,16 @@
   <link>https://tonforce.app/ua/blog/</link>
   <description>Новини та оновлення децентралізованої матричної платформи TonForce</description>
   <language>uk</language>
-  <lastBuildDate>Fri, 01 Jan 2027 18:18:15 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 06:22:35 +0000</lastBuildDate>
   <atom:link href="https://tonforce.app/ua/blog/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>Безпека гаманця TON: 7 правил захисту від фішингу та втрати GRAM</title>
+    <link>https://tonforce.app/ua/blog/ton-wallet-security-phishing.html</link>
+    <guid isPermaLink="true">https://tonforce.app/ua/blog/ton-wallet-security-phishing.html</guid>
+    <description>Практичний чекліст: як розпізнати підроблений сайт, перевірити запит на підпис і зберегти доступ до гаманця.</description>
+    <category>Гайд</category>
+    <pubDate>Sat, 02 Jan 2027 06:18:00 +0000</pubDate>
+  </item>
   <item>
     <title>Як перевірити смартконтракт у мережі TON та зрозуміти комісію GRAM</title>
     <link>https://tonforce.app/ua/blog/ton-contract-check-gram-fees.html</link>
